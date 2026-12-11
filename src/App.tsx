@@ -1,0 +1,313 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AnimatePresence } from "motion/react";
+import { SearchX } from "lucide-react";
+import { ALL_TERMS, TERM_MAP, TERMS_BY_MODULE } from "./data/all-terms";
+import { MODULES } from "./data/modules";
+import type { GlossaryTerm, ModuleId, ModuleMeta, ViewId } from "./types/glossary";
+import { localizeModule, localizeTerm } from "./utils/localize";
+import { createTermSearch, type TermSearchMatch } from "./utils/search";
+import { useI18n } from "./i18n";
+import { ToastProvider } from "./components/layout/ToastNotification";
+import { TopNavbar } from "./components/layout/TopNavbar";
+import { HeroBanner } from "./components/layout/HeroBanner";
+import { ModuleIcon } from "./components/layout/ModuleIcon";
+import { TermCard } from "./components/glossary/TermCard";
+import { TermDetailModal } from "./components/glossary/TermDetailModal";
+import { VersusPanel } from "./components/glossary/VersusPanel";
+import { PromptMixerDrawer } from "./components/prompt-mixer/PromptMixerDrawer";
+
+/**
+ * App 全局状态中枢：
+ * - 视图切换（6 大模块 / 全部 / 对照实验室），与 URL ?module= 同步
+ * - 大白话实时搜索（Fuse.js，索引随语言重建），覆盖模块视图
+ * - 全局标注开关（关闭后卡片 hover 仍可局部显示）
+ * - 术语详情弹窗，与 URL #hash 同步（如 ?module=styles#bento-grid）
+ * - Prompt 配方车勾选状态
+ * - 渐近式二级分组（模块内按 group 小节渲染）
+ */
+export default function App() {
+  const { locale, t } = useI18n();
+  const [view, setView] = useState<ViewId>("all");
+  const [query, setQuery] = useState("");
+  const [annotations, setAnnotations] = useState(true);
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const [mixerIds, setMixerIds] = useState<string[]>([]);
+
+  // 本地化数据：随语言切换重建
+  const localizedModules = useMemo(
+    () => MODULES.map((m) => localizeModule(m, locale)),
+    [locale],
+  );
+  const localizedByModule = useMemo(() => {
+    const out = {} as Record<ModuleId, GlossaryTerm[]>;
+    for (const m of MODULES) {
+      out[m.id] = TERMS_BY_MODULE[m.id].map((term) => localizeTerm(term, locale));
+    }
+    return out;
+  }, [locale]);
+  const allLocalized = useMemo(() => ALL_TERMS.map((term) => localizeTerm(term, locale)), [locale]);
+
+  // 初始化：解析 ?module= 与 #term-id 深链
+  useEffect(() => {
+    const m = new URLSearchParams(window.location.search).get("module");
+    if (m && (m === "versus" || MODULES.some((mod) => mod.id === m))) setView(m as ViewId);
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash && TERM_MAP.has(hash)) setDetailId(hash);
+  }, []);
+
+  const changeView = useCallback((v: ViewId) => {
+    setView(v);
+    const params = new URLSearchParams(window.location.search);
+    if (v === "all") params.delete("module");
+    else params.set("module", v);
+    const qs = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`,
+    );
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const openDetail = useCallback((id: string) => {
+    setDetailId(id);
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}#${id}`,
+    );
+  }, []);
+
+  const closeDetail = useCallback(() => {
+    setDetailId(null);
+    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+  }, []);
+
+  const toggleMixer = useCallback((id: string) => {
+    setMixerIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }, []);
+
+  const search = useMemo(() => createTermSearch(allLocalized), [allLocalized]);
+  const results = useMemo(() => (query.trim() ? search(query) : null), [query, search]);
+  const detailTerm = useMemo(
+    () => (detailId ? (allLocalized.find((term) => term.id === detailId) ?? null) : null),
+    [detailId, allLocalized],
+  );
+
+  return (
+    <ToastProvider>
+      <div className="min-h-dvh">
+        <TopNavbar
+          modules={localizedModules}
+          view={view}
+          onView={changeView}
+          query={query}
+          onQuery={setQuery}
+          annotations={annotations}
+          onAnnotations={() => setAnnotations((a) => !a)}
+          resultCount={results?.length ?? null}
+        />
+
+        {query.trim() === "" && view === "all" && <HeroBanner onView={changeView} />}
+
+        <main>
+          {results ? (
+            <SearchResults
+              results={results}
+              query={query}
+              annotationsOn={annotations}
+              mixerIds={mixerIds}
+              onOpenDetail={openDetail}
+              onToggleMixer={toggleMixer}
+              onReset={() => setQuery("")}
+            />
+          ) : view === "versus" ? (
+            <VersusPanel />
+          ) : (
+            <>
+              {(view === "all" ? localizedModules : [localizedModules.find((m) => m.id === view)!]).map(
+                (meta) => (
+                  <ModuleSection
+                    key={meta.id}
+                    meta={meta}
+                    terms={localizedByModule[meta.id]}
+                    annotationsOn={annotations}
+                    mixerIds={mixerIds}
+                    onOpenDetail={openDetail}
+                    onToggleMixer={toggleMixer}
+                  />
+                ),
+              )}
+              {view === "all" && <VersusPanel />}
+            </>
+          )}
+        </main>
+
+        <footer className="border-t border-slate-200/70 py-10">
+          <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
+            <p className="font-serif text-sm italic text-slate-400">
+              {t("VibeAtlas — 把「我想要那种感觉」翻译成 AI 能执行的术语。", "VibeAtlas — translating “I want that vibe” into terms AI can execute.")}
+            </p>
+            <p className="mt-2 text-xs text-slate-400">
+              {t("纯静态 · 数据全部本地 · Vite + React 19 + Tailwind CSS v4", "Static · all-local data · Vite + React 19 + Tailwind CSS v4")}
+            </p>
+          </div>
+        </footer>
+
+        <PromptMixerDrawer
+          selectedIds={mixerIds}
+          onRemove={toggleMixer}
+          onClear={() => setMixerIds([])}
+          onAddMany={(ids) =>
+            setMixerIds((prev) => [...prev, ...ids.filter((id) => !prev.includes(id))])
+          }
+        />
+
+        <AnimatePresence>
+          {detailTerm && <TermDetailModal key="term-detail" term={detailTerm} onClose={closeDetail} />}
+        </AnimatePresence>
+      </div>
+    </ToastProvider>
+  );
+}
+
+/* ================= 区块组件 ================= */
+
+interface SectionHandlers {
+  annotationsOn: boolean;
+  mixerIds: string[];
+  onOpenDetail: (id: string) => void;
+  onToggleMixer: (id: string) => void;
+}
+
+/** 模块区块：按 group 渐近式二级分组（如 3.1 / 3.2 小节） */
+function ModuleSection({
+  meta,
+  terms,
+  annotationsOn,
+  mixerIds,
+  onOpenDetail,
+  onToggleMixer,
+}: {
+  meta: ModuleMeta;
+  terms: GlossaryTerm[];
+} & SectionHandlers) {
+  const { t } = useI18n();
+  const groups = useMemo(() => {
+    const map = new Map<string, GlossaryTerm[]>();
+    for (const term of terms) {
+      const arr = map.get(term.group) ?? [];
+      arr.push(term);
+      map.set(term.group, arr);
+    }
+    return [...map.entries()];
+  }, [terms]);
+
+  return (
+    <section id={`module-${meta.id}`} className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <header className="flex flex-wrap items-end justify-between gap-3 pb-5 pt-10">
+        <div className="flex items-start gap-4">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-slate-900 text-sky-400 shadow-sm">
+            <ModuleIcon name={meta.icon} size={20} />
+          </div>
+          <div>
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+              <span className="font-serif text-base italic text-slate-300">{meta.no}</span>
+              <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{meta.name}</h2>
+              <span className="text-xs font-medium uppercase tracking-wider text-slate-400">{meta.enName}</span>
+            </div>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-500">{meta.description}</p>
+          </div>
+        </div>
+        <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-500">
+          {t(`${terms.length} 个术语`, `${terms.length} terms`)}
+        </span>
+      </header>
+
+      {groups.map(([groupName, items], gi) => (
+        <div key={groupName}>
+          {/* 二级分组小节头：渐近式编号 3.1 / 3.2 */}
+          <div className="flex items-center gap-3 pb-4 pt-6">
+            <span className="font-mono text-xs text-slate-300 dark:text-slate-600">
+              {meta.no}.{gi + 1}
+            </span>
+            <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300">{groupName}</h3>
+            <span className="h-px flex-1 bg-slate-200/80 dark:bg-white/10" />
+            <span className="text-[10px] tabular-nums text-slate-400">{items.length}</span>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {items.map((term) => (
+              <TermCard
+                key={term.id}
+                term={term}
+                annotationsOn={annotationsOn}
+                inMixer={mixerIds.includes(term.id)}
+                onOpenDetail={() => onOpenDetail(term.id)}
+                onToggleMixer={() => onToggleMixer(term.id)}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function SearchResults({
+  results,
+  query,
+  annotationsOn,
+  mixerIds,
+  onOpenDetail,
+  onToggleMixer,
+  onReset,
+}: {
+  results: TermSearchMatch[];
+  query: string;
+  onReset: () => void;
+} & SectionHandlers) {
+  const { t } = useI18n();
+  return (
+    <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
+      <header className="flex flex-wrap items-center justify-between gap-3 pb-5 pt-10">
+        <h2 className="text-lg font-bold text-slate-900">
+          {t(`「${query}」的搜索结果`, `Results for “${query}”`)}
+          <span className="ml-2 text-sm font-medium text-slate-400">
+            {t(`${results.length} 个术语`, `${results.length} terms`)}
+          </span>
+        </h2>
+        <button
+          onClick={onReset}
+          className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition hover:border-slate-300"
+        >
+          {t("清空搜索", "Clear search")}
+        </button>
+      </header>
+      {results.length === 0 ? (
+        <div className="grid place-items-center rounded-3xl border border-dashed border-slate-300 bg-white/60 py-20 text-center">
+          <SearchX size={28} className="text-slate-300" />
+          <p className="mt-3 text-sm font-medium text-slate-600">
+            {t(`没有匹配「${query}」的术语`, `No terms match “${query}”`)}
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            {t("试试大白话：毛玻璃 / 小红点 / 灰色占位 / 侧边抽屉 / 吸顶", "Try plain words: frosted glass / red dot / gray placeholder / side drawer / sticky")}
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {results.map((r) => (
+            <TermCard
+              key={r.term.id}
+              term={r.term}
+              annotationsOn={annotationsOn}
+              matchedFields={r.matchedFieldKeys}
+              inMixer={mixerIds.includes(r.term.id)}
+              onOpenDetail={() => onOpenDetail(r.term.id)}
+              onToggleMixer={() => onToggleMixer(r.term.id)}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
