@@ -205,3 +205,20 @@
     animation: none;
   }
 }
+
+/* —— Marquee：内容 ×2 + translateX(-50%) 无缝循环 —— */
+.fx-marquee {
+  animation: fx-marquee-scroll 32s linear infinite;
+}
+
+@keyframes fx-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee {
+    animation: none;
+  }
+}

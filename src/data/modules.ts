@@ -20,7 +20,7 @@ export const MODULES: ModuleMeta[] = [
     name: "流行视觉风格",
     enName: "Styles",
     icon: "Sparkles",
-    subtitle: "13 种当下最流行的风格",
+    subtitle: "15 种当下最流行的风格",
     description:
       "写 Prompt 时直接点名风格，比『好看点』『高级感』精准一百倍。每个画布都可以摸。",
   },

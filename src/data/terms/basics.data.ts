@@ -2,6 +2,7 @@ import type { GlossaryTerm } from "../../types/glossary";
 
 const G_SPACE = "空间、层级与遮挡";
 const G_OUTLINE = "轮廓、材质与分割";
+const G_A11Y = "无障碍与输入工效";
 
 /** 模块 01 · 基础视觉基元（渐近式分组：先空间遮挡，后轮廓材质） */
 export const BASICS_TERMS: GlossaryTerm[] = [
@@ -317,6 +318,71 @@ export const BASICS_TERMS: GlossaryTerm[] = [
       basic:
         "给横向滚动的标签栏加右侧渐隐遮罩：mask-image 线性渐变，最后 40px 透明渐隐。",
       pro: "实现边缘渐隐：滚动容器 mask-image: linear-gradient(to right, black calc(100%-40px), transparent)；根据 scrollLeft 动态控制左右两侧渐隐的显隐（到头就不渐隐）；渐隐带宽 24~48px；配合隐藏滚动条；本站顶部导航栏即应用此效果。",
+    },
+  },
+
+  {
+    id: "reduced-motion",
+    moduleId: "basics",
+    group: G_A11Y,
+    enName: "Reduced Motion",
+    cnName: "减弱动效",
+    tag: "尊重系统的静止开关",
+    colloquialAliases: ["减弱动效", "减少动画", "prefers-reduced-motion", "防眩晕模式"],
+    oneLiner: "用户在系统里开了『减弱动态效果』，页面就该把大位移动画换成淡入或直接静止——前庭障碍用户的刚需。",
+    backendAnalogy: "像配置中心的降级开关：下游声明『我承受不了大流量』，上游必须切温和模式，而不是假装没看见。",
+    whenToUse: "所有视差、自动轮播、弹跳、大面积位移；媒体查询 prefers-reduced-motion 一票否决。",
+    pitfalls: "不是删掉所有动画——淡入淡出通常可保留；两种状态都要测；JS 动画要读 matchMedia，不能只靠 CSS。",
+    anatomy: ["@media (prefers-reduced-motion)", "位移 / 缩放 → 淡入或静止", "JS 侧 matchMedia 同步", "自动播放类一律暂停"],
+    annotations: [
+      { label: "拨开关对比两种模式", positionClass: "top-3 left-3" },
+      { label: "淡入可保留，位移要停", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* JS: matchMedia("(prefers-reduced-motion: reduce)") */`,
+    prompts: {
+      basic: "全站尊重 prefers-reduced-motion：大位移与弹跳动画换成淡入，自动轮播暂停。",
+      pro: "实现 Reduced Motion 策略：CSS 媒体查询把位移/缩放类动画降为淡入或静止；JS 动画读 matchMedia 并监听变化；自动播放（轮播/跑马灯/视差）一律暂停；保留 opacity 过渡维持状态可读；两种模式都进测试清单。",
+    },
+  },
+  {
+    id: "touch-target",
+    moduleId: "basics",
+    group: G_A11Y,
+    enName: "Touch Target",
+    cnName: "触控目标",
+    tag: "手指不是鼠标",
+    colloquialAliases: ["触控目标", "点击热区", "44px 规则", "手指友好尺寸"],
+    oneLiner: "指尖接触面约 7~9mm：可点元素至少 44×44px（Apple HIG）/ 48dp（Material），图标小就用 padding 撑热区。",
+    backendAnalogy: "像接口的容错设计：参数边界留余量，调用方才不容易传错；热区就是给手指的容错余量。",
+    whenToUse: "一切移动端可点元素：图标按钮、列表行、关闭叉、分页圆点。",
+    pitfalls: "视觉可以小，热区必须大（padding 或伪元素扩区）；相邻目标间距 ≥8px 防误触；别做 hover 才能发现的可点元素。",
+    anatomy: ["≥44×44px 热区", "视觉尺寸与热区解耦", "相邻间距 ≥8px", "图标按钮用 padding 撑大"],
+    annotations: [
+      { label: "开热区透视看真相", positionClass: "top-3 left-3" },
+      { label: "视觉 16px，热区 44px", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `/* 视觉 16px 的图标，热区撑到 44px */
+.icon-btn {
+  padding: 14px;           /* 16 + 14×2 = 44 */
+  margin: -14px;           /* 视觉占位不变 */
+}
+/* 或伪元素扩区 */
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+}`,
+    prompts: {
+      basic: "移动端所有可点元素热区 ≥44×44px：小图标用 padding 撑大，相邻目标间距 ≥8px。",
+      pro: "执行 Touch Target 规范：一切可点元素热区 ≥44×44px（Material 48dp），视觉尺寸与热区解耦（padding 或 ::after 扩区）；相邻目标净间距 ≥8px；列表整行可点而非只有文字；关闭叉 / 圆点 / 图标按钮全部达标；用热区透视层自查一遍。",
     },
   },
 ];

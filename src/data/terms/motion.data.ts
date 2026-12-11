@@ -2,6 +2,7 @@ import type { GlossaryTerm } from "../../types/glossary";
 
 const G_STATE = "组件交互状态机";
 const G_PHYSICS = "动效物理与加载美学";
+const G_SHOW = "入场与叙事动效";
 
 /** 模块 05 · 微交互与状态反馈（渐近式分组：先状态机，后动效物理） */
 export const MOTION_TERMS: GlossaryTerm[] = [
@@ -302,6 +303,131 @@ for await (const chunk of stream) {
       basic:
         "AI 回答改为流式输出：逐字出现 + 末尾闪烁光标，提供停止生成按钮。",
       pro: "实现流式输出对比演示：整段模式（loading 2s 后一次性渲染）vs 流式模式（chunk 追加 + 末尾光标 steps 闪烁）；停止按钮中断流并保留已生成部分；完成后光标消失；按 SSE chunk 模拟而非逐字符定时；reduced-motion 退化为分段淡入。",
+    },
+  },
+
+  {
+    id: "stagger-reveal",
+    moduleId: "motion",
+    group: G_SHOW,
+    enName: "Stagger Reveal",
+    cnName: "交错入场",
+    tag: "排队进场",
+    colloquialAliases: ["交错入场", "依次浮现", "瀑布式出现", "列表逐个弹出"],
+    oneLiner: "一组元素不一起蹦出来，而是按 40~80ms 的间隔依次上浮淡入，视线被自然引导着扫完整组。",
+    backendAnalogy: "像消息队列逐条消费：同一批消息按序出场，每一条都被看见，而不是一拥而上。",
+    whenToUse: "首屏特性列表、搜索结果、仪表盘卡片组；配合进入视口触发（whileInView）。",
+    pitfalls: "间隔超过 120ms 就显得拖沓；元素超过 10 个只给前几个做 stagger；必须尊重 prefers-reduced-motion。",
+    anatomy: ["每项延迟 i × 60ms", "位移 12~24px + 淡入", "只播一次（once: true）", "reduced-motion 直接呈现"],
+    annotations: [
+      { label: "每项间隔 60ms", positionClass: "top-3 left-3" },
+      { label: "点重播感受节奏", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `/* motion/react */
+const list = {
+  show: { transition: { staggerChildren: 0.06 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0 },
+};
+/* 纯 CSS: animation-delay: calc(var(--i) * 60ms) */`,
+    prompts: {
+      basic: "给特性列表加交错入场：每项上浮 16px + 淡入，间隔 60ms，进入视口触发一次。",
+      pro: "实现 Stagger Reveal：motion 的 staggerChildren: 0.06，子项 opacity 0→1 + y 16→0（240ms ease-out）；whileInView 且 once: true；超过 10 项只 stagger 前 8 项其余直接呈现；prefers-reduced-motion 时跳过位移只保留淡入；间隔可调但默认不超过 80ms。",
+    },
+  },
+  {
+    id: "count-up",
+    moduleId: "motion",
+    group: G_SHOW,
+    enName: "Count-Up",
+    cnName: "数字滚动",
+    tag: "里程表动画",
+    colloquialAliases: ["数字滚动", "计数器动画", "数字翻牌", "里程表效果"],
+    oneLiner: "关键指标从 0 滚到目标值，800~1500ms 内完成，让『大数字』的存在感翻倍。",
+    backendAnalogy: "像压测报告最后汇总那一下：过程数据早就有了，滚动只是把结论『演』给你看。",
+    whenToUse: "官网统计区（用户数 / uptime）、仪表盘 KPI 首次加载；进入视口再开始。",
+    pitfalls: "必须 tabular-nums 否则宽度抖动；别超过 2s；频繁刷新的实时数字不要滚动；reduced-motion 直接显示终值。",
+    anatomy: ["easeOut 缓动（先快后慢）", "tabular-nums 等宽数字", "进入视口触发一次", "千分位格式化保留"],
+    annotations: [
+      { label: "easeOut：先快后慢", positionClass: "top-3 left-3" },
+      { label: "等宽数字防抖动", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+function tick(now) {
+  const p = Math.min((now - start) / 1200, 1);
+  el.textContent = fmt(target * easeOut(p));
+  if (p < 1) requestAnimationFrame(tick);
+}
+/* 数字容器: font-variant-numeric: tabular-nums */`,
+    prompts: {
+      basic: "给统计区加数字滚动：从 0 滚到目标值，1200ms easeOut，tabular-nums 等宽数字，进入视口触发一次。",
+      pro: "实现 Count-Up：rAF 驱动 easeOutCubic，时长 1200ms；Intl.NumberFormat 保留千分位与小数位；font-variant-numeric: tabular-nums 防宽度抖动；IntersectionObserver 进入视口触发且只播一次；实时刷新的数字不滚动；prefers-reduced-motion 直接渲染终值。",
+    },
+  },
+  {
+    id: "marquee",
+    moduleId: "motion",
+    group: G_SHOW,
+    enName: "Marquee",
+    cnName: "跑马灯",
+    tag: "无限滚动展示带",
+    colloquialAliases: ["跑马灯", "滚动 logo 墙", "无缝轮播带", "走马灯"],
+    oneLiner: "一排 logo 或标签匀速横移、首尾无缝衔接：内容复制两份 + translateX(-50%) 循环即可。",
+    backendAnalogy: "像环形缓冲区：写指针追着读指针跑，队列永远不空也不溢出。",
+    whenToUse: "官网『客户都在用』logo 墙、技术栈标签带；纯装饰位，别放需要点击的内容。",
+    pitfalls: "必须 hover 暂停（WCAG 2.2.2）；内容复制两份才无缝；30~60s 一圈，太快像弹窗广告；reduced-motion 停下。",
+    anatomy: ["内容 ×2 份拼接", "translateX(0 → -50%) 线性循环", "hover 暂停", "两端渐隐遮罩"],
+    annotations: [
+      { label: "内容 ×2 才无缝", positionClass: "top-3 left-3" },
+      { label: "悬停即暂停", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}`,
+    prompts: {
+      basic: "做一条客户 logo 跑马灯：内容复制两份，translateX(0→-50%) 32s 线性循环，hover 暂停，两端渐隐。",
+      pro: "实现 Marquee logo 墙：轨道 width: max-content，内容 ×2 份（第二份 aria-hidden），translateX(-50%) 32s linear infinite；hover 与 focus-within 暂停；两端 mask-image 渐隐 32px；prefers-reduced-motion 静止并允许横向滚动；纯装饰不放可点内容。",
+    },
+  },
+  {
+    id: "view-transitions",
+    moduleId: "motion",
+    group: G_SHOW,
+    enName: "View Transitions",
+    cnName: "视图过渡",
+    tag: "共享元素变形",
+    colloquialAliases: ["视图过渡", "共享元素动画", "页面切换变形", "列表到详情动画"],
+    oneLiner: "列表里的卡片『长成』详情页的主角：同一元素在两个视图间平滑变形，而不是硬切。",
+    backendAnalogy: "像物化视图切换：底层是同一份数据，投影方式变了，用户看到连续变换而非重建。",
+    whenToUse: "列表 → 详情、缩略图 → 大图、Tab 内容切换；motion 的 layoutId 或原生 View Transitions API。",
+    pitfalls: "共享元素 layoutId 必须全局唯一；变形期间禁止布局抖动；低端机与 reduced-motion 降级为淡入淡出。",
+    anatomy: ["同一 layoutId 跨视图", "位置 / 尺寸自动补间", "其余内容淡入淡出", "可中断可回退"],
+    annotations: [
+      { label: "点卡片看它『长成』详情", positionClass: "top-3 left-3" },
+      { label: "layoutId 共享元素", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `/* motion/react：两个视图共享 layoutId */
+<motion.div layoutId="card-1" />   // 列表里
+<motion.div layoutId="card-1" />   // 详情里
+/* 原生 API */
+document.startViewTransition(() => renderDetail());`,
+    prompts: {
+      basic: "给列表到详情加共享元素过渡：motion 的 layoutId 让卡片平滑变形为详情主视觉，其余内容淡入。",
+      pro: "实现 View Transitions：列表卡与详情主视觉共享唯一 layoutId（spring stiffness 300 damping 30）；其余内容 AnimatePresence 淡入淡出 150ms；返回时原路变形回列表；变形期间锁定滚动；prefers-reduced-motion 降级为交叉淡入；原生场景可用 document.startViewTransition。",
     },
   },
 ];

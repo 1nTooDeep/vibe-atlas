@@ -262,4 +262,43 @@ export const STYLES_EN: Record<string, EnTermOverlay> = {
       pro: "Implement a CRT block: #051405 base, monospace; a repeating-linear-gradient scanline overlay (pointer-events-none); headings and key values in #4ade80 with text-shadow glow, secondary text desaturated; square double-line borders; optional typewriter animation (respecting prefers-reduced-motion); amber body text to avoid green fatigue.",
     },
   },
+
+  "spotlight-card": {
+    group: "Modern Tech & Interface Aesthetics",
+    cnName: "Spotlight Card",
+    tag: "A glow that follows the cursor",
+    colloquialAliases: ["spotlight card", "cursor-following glow", "flashlight effect", "glowing hover card"],
+    oneLiner: "A radial glow on the card follows your mouse like a flashlight — the signature premium touch of dark AI landing pages.",
+    backendAnalogy: "Like trace highlighting in a call chain: whichever segment the cursor touches lights up, everything else stays quiet.",
+    whenToUse: "Feature cards, pricing cards and bento grids on dark SaaS sites; best with 3–9 cards per screen.",
+    pitfalls: "Keep the glow at 10–20% opacity — brighter than the text is a disaster; touchscreens have no hover, fall back to a static glow; mousemove should only write CSS variables, never trigger React re-renders.",
+    anatomy: ["Radial gradient follows the cursor", "Positioned via --x / --y CSS vars", "Low-opacity brand-color light", "Border can glow in sync"],
+    annotations: [
+      { label: "Move the mouse — the glow follows", positionClass: "top-3 left-3" },
+      { label: "Glow opacity ≤ 20%", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Add a spotlight effect to dark feature cards: a radial glow follows the mouse via CSS vars --x/--y, brand color at 15% opacity, 240px radius.",
+      pro: "Implement Spotlight Cards: mousemove only updates CSS variables (no re-renders); radial-gradient(240px circle at var(--x) var(--y), brand/0.15, transparent 65%) overlays each card; a 1px border glow syncs to the same position; touch and prefers-reduced-motion fall back to a static glow; the glow must never outshine text contrast.",
+    },
+  },
+  "gradient-border": {
+    group: "Modern Tech & Interface Aesthetics",
+    cnName: "Gradient Border",
+    tag: "The border that glows",
+    colloquialAliases: ["gradient border", "glowing outline", "rainbow border", "neon edge"],
+    oneLiner: "The border is a full gradient ring: solid inner layer on padding-box, gradient outer layer on border-box — corners stay perfectly round.",
+    backendAnalogy: "Like wrapping a payload in a protocol header full of metadata: not a byte of content changes, the wrapper itself carries information.",
+    whenToUse: "The primary CTA of an AI product, Pro plan cards, focused inputs; one or two per screen keeps it premium.",
+    pitfalls: "border-image breaks rounded corners — use double backgrounds with a transparent border; gradient borders everywhere means no focal point; mark the glow copy aria-hidden.",
+    anatomy: ["Transparent border + double background", "padding-box solid / border-box gradient", "Rounded corners intact", "Optional blurred glow copy"],
+    annotations: [
+      { label: "The double-background trick", positionClass: "top-3 left-3" },
+      { label: "One or two per screen", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Give the Pro plan card a gradient border: 1.5px transparent border + double background (solid padding-box, tri-color gradient border-box), keeping 16px corners.",
+      pro: "Implement Gradient Border: border: 1.5px solid transparent; two backgrounds (padding-box panel color / border-box 135deg brand tri-gradient); optional blurred copy of the same gradient underneath (aria-hidden, pointer-events-none); hover raises glow opacity 0.4→0.7; at most two per screen; only works on dark surfaces.",
+    },
+  },
 };

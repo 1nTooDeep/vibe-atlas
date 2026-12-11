@@ -473,4 +473,74 @@ export const STYLES_TERMS: GlossaryTerm[] = [
       pro: "实现 CRT 终端风区块：底色 #051405，等宽字体；repeating-linear-gradient 扫描线覆盖层（pointer-events-none）；标题与关键值 #4ade80 + text-shadow 辉光，次要文字降饱和；直角双线描边；可加打字机逐字动画（尊重 prefers-reduced-motion）；正文用琥珀色避免荧光绿疲劳。",
     },
   },
+
+  {
+    id: "spotlight-card",
+    moduleId: "styles",
+    group: G_MODERN,
+    enName: "Spotlight Card",
+    cnName: "聚光灯卡片",
+    tag: "鼠标跟随光斑",
+    colloquialAliases: ["聚光灯卡片", "鼠标跟随高光", "光斑卡片", "手电筒效果", "hover 发光卡片"],
+    oneLiner: "卡片上叠一层跟着鼠标走的径向光斑，像拿手电筒照过去——暗色 AI 官网的标配高级感。",
+    backendAnalogy: "像给链路打上 trace 高亮：光标走到哪一段，哪一段被照亮，其余保持安静。",
+    whenToUse: "暗色 SaaS 官网的特性卡、定价卡、Bento 网格；一屏 3~9 张卡时效果最好。",
+    pitfalls: "光斑透明度压在 10%~20%，亮过文字就是灾难；触屏没有 hover，退化为静态微光；mousemove 只写 CSS 变量，别触发 React 重渲染。",
+    anatomy: ["径向渐变光斑跟随光标", "CSS 变量 --x / --y 定位", "低透明度品牌色光", "边框可同步微光"],
+    annotations: [
+      { label: "移动鼠标，光斑跟随", positionClass: "top-3 left-3" },
+      { label: "光斑透明度 ≤ 20%", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#0b1020]",
+    cssSnippet: `.spotlight {
+  position: relative;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--x) var(--y),
+    rgb(56 189 248 / 0.15),
+    transparent 65%
+  );
+}
+/* JS: el.style.setProperty("--x", e.offsetX + "px") */`,
+    prompts: {
+      basic: "给暗色特性卡加 Spotlight 聚光灯效果：径向渐变光斑跟随鼠标（CSS 变量 --x/--y），品牌色 15% 透明度，240px 半径。",
+      pro: "实现 Spotlight Card：mousemove 只更新 CSS 变量（不触发重渲染），radial-gradient(240px circle at var(--x) var(--y), 品牌色/0.15, transparent 65%) 叠在卡片上；边框用同位置 1px 微光同步；触屏与 prefers-reduced-motion 退化为静态微光；光斑不得压过文字对比度。",
+    },
+  },
+  {
+    id: "gradient-border",
+    moduleId: "styles",
+    group: G_MODERN,
+    enName: "Gradient Border",
+    cnName: "渐变描边",
+    tag: "会发光的边框",
+    colloquialAliases: ["渐变边框", "发光描边", "彩虹边框", "霓虹边框"],
+    oneLiner: "边框不是单色而是一圈渐变：内层实色走 padding-box，外层渐变走 border-box，圆角完好无损。",
+    backendAnalogy: "像给 payload 包了一层带元信息的协议头：内容一个字节没动，包装层自带信息量。",
+    whenToUse: "AI 产品的主 CTA、Pro 套餐卡、输入框聚焦态；一屏最多一两处才显贵。",
+    pitfalls: "border-image 不支持圆角，必须用双 background + 透明 border；满屏渐变边框等于没有重点；光晕副本记得 aria-hidden。",
+    anatomy: ["transparent border + 双层 background", "padding-box 实色 / border-box 渐变", "圆角完整保留", "可选 blur 光晕副本"],
+    annotations: [
+      { label: "双 background 技法", positionClass: "top-3 left-3" },
+      { label: "一屏只留一两处", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#0b1020]",
+    cssSnippet: `.gradient-border {
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(#0b1020, #0b1020) padding-box,
+    linear-gradient(135deg, #38bdf8, #818cf8, #f472b6)
+      border-box;
+}`,
+    prompts: {
+      basic: "给 Pro 套餐卡加渐变描边：1.5px 透明 border + 双 background（padding-box 实色、border-box 三色渐变），保住 16px 圆角。",
+      pro: "实现 Gradient Border：border: 1.5px solid transparent；background 双层（padding-box 面板色 / border-box 135deg 品牌三色渐变）；可选同渐变 blur(12px) 光晕副本垫底（aria-hidden、pointer-events-none）；hover 时光晕透明度 0.4→0.7；一屏最多两处；暗色底才成立。",
+    },
+  },
 ];

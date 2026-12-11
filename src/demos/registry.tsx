@@ -23,6 +23,20 @@ import AuroraDemo from "./styles/AuroraDemo";
 import FilmGrainDemo from "./styles/FilmGrainDemo";
 import HalftoneDemo from "./styles/HalftoneDemo";
 import DuotoneDemo from "./styles/DuotoneDemo";
+import SpotlightCardDemo from "./styles/SpotlightCardDemo";
+import GradientBorderDemo from "./styles/GradientBorderDemo";
+import StaggerRevealDemo from "./motion/StaggerRevealDemo";
+import CountUpDemo from "./motion/CountUpDemo";
+import MarqueeDemo from "./motion/MarqueeDemo";
+import ViewTransitionsDemo from "./motion/ViewTransitionsDemo";
+import CarouselDemo from "./components/CarouselDemo";
+import InfiniteScrollDemo from "./components/InfiniteScrollDemo";
+import ProgressIndicatorsDemo from "./components/ProgressIndicatorsDemo";
+import DropzoneDemo from "./components/DropzoneDemo";
+import BottomSheetDemo from "./components/BottomSheetDemo";
+import ReducedMotionDemo from "./basics/ReducedMotionDemo";
+import TouchTargetDemo from "./basics/TouchTargetDemo";
+
 
 import MaskOverlayDemo from "./basics/MaskOverlayDemo";
 import ZIndexDemo from "./basics/ZIndexDemo";
@@ -82,6 +96,21 @@ import RetroTerminalDemo from "./styles/RetroTerminalDemo";
  * key 与 src/data/terms/*.data.ts 中的 id 严格一致。
  */
 export const DEMO_REGISTRY: Record<string, ComponentType> = {
+  // —— v0.6 新增（13）——
+  "spotlight-card": SpotlightCardDemo,
+  "gradient-border": GradientBorderDemo,
+  "stagger-reveal": StaggerRevealDemo,
+  "count-up": CountUpDemo,
+  marquee: MarqueeDemo,
+  "view-transitions": ViewTransitionsDemo,
+  carousel: CarouselDemo,
+  "infinite-scroll": InfiniteScrollDemo,
+  "progress-indicators": ProgressIndicatorsDemo,
+  dropzone: DropzoneDemo,
+  "bottom-sheet": BottomSheetDemo,
+  "reduced-motion": ReducedMotionDemo,
+  "touch-target": TouchTargetDemo,
+
   // —— styles（10）——
   "bento-grid": BentoGridDemo,
   glassmorphism: GlassmorphismDemo,

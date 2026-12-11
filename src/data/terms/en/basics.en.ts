@@ -218,4 +218,43 @@ export const BASICS_EN: Record<string, EnTermOverlay> = {
       pro: "Implement edge fades: the scroll container gets mask-image: linear-gradient(to right, black calc(100%-40px), transparent); toggle left/right fades dynamically based on scrollLeft (no fade at the end); 24–48px band; hidden scrollbar; this site's own navbar applies it.",
     },
   },
+
+  "reduced-motion": {
+    group: "Accessibility & Input Ergonomics",
+    cnName: "Reduced Motion",
+    tag: "Honor the system's stillness switch",
+    colloquialAliases: ["reduced motion", "prefers-reduced-motion", "less animation mode", "vestibular-safe motion"],
+    oneLiner: "When users enable 'reduce motion' at the OS level, big movement should become a fade or stillness — a hard requirement for users with vestibular disorders.",
+    backendAnalogy: "Like a degradation flag in a config center: downstream declares 'I can't take heavy traffic', upstream must switch to gentle mode instead of pretending not to see it.",
+    whenToUse: "All parallax, auto-carousels, bounces and large translations; the prefers-reduced-motion query has veto power.",
+    pitfalls: "Not deleting every animation — fades usually stay; test both states; JS animations must read matchMedia, CSS alone isn't enough.",
+    anatomy: ["@media (prefers-reduced-motion)", "Translation / scale → fade or still", "matchMedia synced on the JS side", "All auto-play pauses"],
+    annotations: [
+      { label: "Flip the switch, compare modes", positionClass: "top-3 left-3" },
+      { label: "Fades stay, movement stops", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Respect prefers-reduced-motion site-wide: large translations and bounces become fades, auto-carousels pause.",
+      pro: "Implement a Reduced Motion strategy: CSS media query degrades translation/scale animations to fades or stillness; JS animations read matchMedia and listen for changes; auto-play (carousels / marquees / parallax) always pauses; keep opacity transitions for state readability; both modes enter the test checklist.",
+    },
+  },
+  "touch-target": {
+    group: "Accessibility & Input Ergonomics",
+    cnName: "Touch Target",
+    tag: "Fingers are not mice",
+    colloquialAliases: ["touch target", "tap area", "44px rule", "finger-friendly sizing"],
+    oneLiner: "A fingertip covers ~7–9mm: tappable elements need at least 44×44px (Apple HIG) / 48dp (Material); small icons get padding to expand the hit area.",
+    backendAnalogy: "Like tolerant API design: leave margin at parameter boundaries so callers don't misfire; the hit area is margin for fingers.",
+    whenToUse: "Every tappable element on mobile: icon buttons, list rows, close crosses, pagination dots.",
+    pitfalls: "Visuals can be small, hit areas must be big (padding or pseudo-element expansion); ≥8px between adjacent targets prevents mis-taps; never hide tappability behind hover.",
+    anatomy: ["≥44×44px hit area", "Visual size decoupled from hit area", "≥8px between neighbors", "Icon buttons padded out"],
+    annotations: [
+      { label: "Toggle the hit-area x-ray", positionClass: "top-3 left-3" },
+      { label: "16px visual, 44px target", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Every tappable element on mobile gets a ≥44×44px hit area: pad small icons out, keep ≥8px between neighbors.",
+      pro: "Enforce Touch Target rules: all tappables ≥44×44px (48dp Material), visual size decoupled from hit area (padding or ::after expansion); ≥8px net gap between neighbors; whole list rows tappable, not just text; close crosses / dots / icon buttons all pass; audit with a hit-area x-ray overlay.",
+    },
+  },
 };

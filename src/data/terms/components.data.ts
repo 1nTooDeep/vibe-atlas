@@ -631,4 +631,161 @@ export const COMPONENTS_TERMS: GlossaryTerm[] = [
       pro: "实现专业 Data Table：容器 overflow-auto 包裹（手机不撑爆）；表头 sticky top-0 + 底边阴影；数值列 tabular-nums 右对齐；行悬停淡入 编辑/删除 操作（操作列固定右侧）；名称列 truncate 单行省略悬停看全文；行 hover bg-slate-50；空态与加载态齐备。",
     },
   },
+
+  {
+    id: "carousel",
+    moduleId: "components",
+    group: G_NAV,
+    enName: "Carousel",
+    cnName: "轮播",
+    tag: "走马观花翻页器",
+    colloquialAliases: ["轮播图", "走马灯", "滑动卡片", "banner 轮播"],
+    oneLiner: "同一块区域横向翻页展示多张内容：箭头 + 圆点指示器 + 手势滑动三件套。",
+    backendAnalogy: "像分页查询的 UI 版：LIMIT 1 OFFSET n，圆点就是页码。",
+    whenToUse: "官网 hero 展示、移动端商品图、onboarding 引导页；内容 3~7 张最合适。",
+    pitfalls: "自动轮播必须可暂停且 hover 停；关键信息别只放第 2 张以后（到达率暴跌）；圆点要可点击、箭头要可聚焦。",
+    anatomy: ["左右箭头 + 圆点指示", "手势 / 拖拽滑动", "循环或到头停", "自动播放可暂停"],
+    annotations: [
+      { label: "圆点 = 页码，可点击", positionClass: "top-3 left-3" },
+      { label: "自动播放可暂停", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.carousel > * {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+/* 圆点: scrollTo({ left: i * width }) */`,
+    prompts: {
+      basic: "做一个 3 张内容的轮播：左右箭头 + 可点击圆点，scroll-snap 滑动，自动播放 5s 一张且 hover 暂停。",
+      pro: "实现 Carousel：scroll-snap-type: x mandatory + 每屏 scroll-snap-align: center；箭头与圆点均可键盘聚焦，aria-label 报『第 x / n 张』；自动播放 5s，hover / focus-within / prefers-reduced-motion 暂停，并提供显式暂停按钮；支持触摸拖拽；关键信息放第一张。",
+    },
+  },
+  {
+    id: "infinite-scroll",
+    moduleId: "components",
+    group: G_STATUS,
+    enName: "Infinite Scroll",
+    cnName: "无限滚动",
+    tag: "滚不到底的列表",
+    colloquialAliases: ["无限滚动", "瀑布流加载", "滚动加载更多", "虚拟列表"],
+    oneLiner: "滚近底部就自动追加下一页；配合虚拟列表只渲染视口内的行，一万条也不卡。",
+    backendAnalogy: "就是游标分页的前端形态：每次带上一页最后的 id 取下一批；虚拟列表则是只 SELECT 视口窗口那几行。",
+    whenToUse: "信息流、日志流、商品列表；目标明确『找东西』的场景改用分页。",
+    pitfalls: "页脚永远到不了——放『加载更多』按钮兜底；返回时恢复滚动位置；长列表必须虚拟化否则 DOM 爆炸。",
+    anatomy: ["IntersectionObserver 哨兵元素", "cursor 追加分页", "加载中骨架行", "虚拟窗口只渲染可见行"],
+    annotations: [
+      { label: "滚到底自动追加", positionClass: "top-3 left-3" },
+      { label: "哨兵元素触发加载", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `const io = new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) loadNextCursor();
+});
+io.observe(sentinelEl);
+/* 虚拟化: 只渲染 scrollTop 窗口内的行 */`,
+    prompts: {
+      basic: "给日志流加无限滚动：IntersectionObserver 哨兵滚近底部自动加载下一页，加载中显示骨架行。",
+      pro: "实现 Infinite Scroll：cursor 分页（带上页最后 id），IntersectionObserver rootMargin 200px 提前触发；加载中插入 3 行骨架；到底显示『没有更多』；保留『加载更多』按钮兜底键盘用户；返回时恢复滚动位置；超过 500 行启用虚拟列表只渲染视口窗口。",
+    },
+  },
+  {
+    id: "progress-indicators",
+    moduleId: "components",
+    group: G_STATUS,
+    enName: "Progress Indicators",
+    cnName: "进度指示",
+    tag: "还要等多久",
+    colloquialAliases: ["进度条", "加载圈", "转圈", "百分比进度"],
+    oneLiner: "能算出百分比用进度条（determinate），算不出用转圈（indeterminate）——选错会让等待显得更漫长。",
+    backendAnalogy: "像任务的 metrics：有 total 就报 percentage，没有就报 heartbeat；别让调用方对着黑盒干等。",
+    whenToUse: "上传 / 导出 / 构建用进度条；网络请求、未知耗时用 spinner 或骨架屏。",
+    pitfalls: "假进度条（永远卡 99%）比转圈更败好感；超过 10s 的等待给取消入口；spinner 别小于 16px。",
+    anatomy: ["determinate：0→100% 进度条", "indeterminate：循环动画", "百分比文字同步", "长任务可取消"],
+    annotations: [
+      { label: "已知总量 → 进度条", positionClass: "top-3 left-3" },
+      { label: "未知耗时 → 转圈", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `/* determinate */
+<progress value={pct} max={100} />
+/* indeterminate: 循环位移 */
+.spinner {
+  border: 2px solid #e2e8f0;
+  border-top-color: #0ea5e9;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}`,
+    prompts: {
+      basic: "给导出功能加进度反馈：已知总量用 0→100% 进度条 + 百分比文字，未知耗时用 spinner。",
+      pro: "实现 Progress Indicators：determinate 用 role=progressbar + aria-valuenow 同步百分比，宽度动画 200ms linear；indeterminate 用 ≥16px spinner 或骨架屏；超过 10s 提供取消按钮；完成态给对勾 + 结果摘要；禁止卡在 99% 的假进度；reduced-motion 用静态百分比文字。",
+    },
+  },
+  {
+    id: "dropzone",
+    moduleId: "components",
+    group: G_FORM,
+    enName: "Dropzone",
+    cnName: "拖拽上传区",
+    tag: "把文件扔进来",
+    colloquialAliases: ["拖拽上传", "文件投放区", "拖放上传框"],
+    oneLiner: "一块虚线框：文件拖进来边框变色高亮，松手即上传；点击也能打开文件选择器兜底。",
+    backendAnalogy: "像消息队列的入口：dragover 是握手，drop 是投递，校验失败进死信队列（错误提示）。",
+    whenToUse: "附件上传、头像更换、CSV 导入、AI 工具的多模态输入。",
+    pitfalls: "dragover 必须 preventDefault 否则浏览器直接打开文件；拖入子元素会触发 dragleave 闪烁（用计数器）；给键盘用户留点击入口。",
+    anatomy: ["虚线边框 + 图标引导", "dragover 高亮反馈", "类型 / 大小校验提示", "点击兜底选择文件"],
+    annotations: [
+      { label: "拖入时边框高亮", positionClass: "top-3 left-3" },
+      { label: "点击也能选文件", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `zone.addEventListener("dragover", (e) => {
+  e.preventDefault(); // 必须，否则浏览器打开文件
+  zone.classList.add("drag-over");
+});
+zone.addEventListener("drop", (e) => {
+  e.preventDefault();
+  upload(e.dataTransfer.files);
+});`,
+    prompts: {
+      basic: "做一个拖拽上传区：虚线框 + 图标引导，dragover 高亮，drop 上传，点击也能选文件。",
+      pro: "实现 Dropzone：dragover/drop 均 preventDefault；dragenter/dragleave 用计数器防子元素闪烁；接受类型与大小上限写在引导文案里，校验失败给明确错误；上传中显示文件 chip + 进度；键盘可聚焦（role=button + Enter 打开选择器）；drag-over 态边框变品牌色 + 底色微亮。",
+    },
+  },
+  {
+    id: "bottom-sheet",
+    moduleId: "components",
+    group: G_OVERLAY,
+    enName: "Bottom Sheet",
+    cnName: "底部抽屉",
+    tag: "从底部升起的半屏面板",
+    colloquialAliases: ["底部抽屉", "底部弹层", "半屏面板", "上拉面板"],
+    oneLiner: "移动端从底部滑出的半屏面板，带拖拽把手：拇指够得着，上半屏上下文还看得见。",
+    backendAnalogy: "像子进程继承父进程的环境：上半屏上下文还在，面板只是临时接管下半屏的交互。",
+    whenToUse: "移动端筛选、分享、操作菜单、详情预览；桌面端对应物是 Drawer / Modal。",
+    pitfalls: "必须能下滑关闭 + 点遮罩关闭；内容超过 90vh 改全屏；把手只是提示，整条头部都应可拖。",
+    anatomy: ["顶部拖拽把手", "圆角只在上沿", "遮罩压暗上半屏", "下滑 / 点遮罩关闭"],
+    annotations: [
+      { label: "把手提示可下拉", positionClass: "top-3 left-3" },
+      { label: "点遮罩也能关", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-100",
+    cssSnippet: `.sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  border-radius: 20px 20px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet.open { transform: translateY(0); }`,
+    prompts: {
+      basic: "做移动端底部抽屉：从底部弹簧滑出，顶部拖拽把手，上沿 20px 圆角，点遮罩关闭。",
+      pro: "实现 Bottom Sheet：motion 弹簧入场（stiffness 300 damping 30）；整条头部可拖（drag=y，下拉超 80px 或速度够快即关闭）；点遮罩 / Esc 关闭；焦点圈进面板（focus trap）；内容超 90vh 切全屏形态；上半屏遮罩 40% 黑；关闭后焦点归还触发按钮。",
+    },
+  },
 ];

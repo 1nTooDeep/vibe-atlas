@@ -233,3 +233,16 @@ Locale 扩展为 zh / zh-TW / en / ja / ko / es / fr：
 - **分享卡片**：OG + Twitter Card meta、canonical、theme-color；public/og-image.png（1200×630 品牌卡，Playwright 生成）。
 - **词条链接分享**：详情弹窗新增「复制链接」按钮，复制 origin+pathname+#term-id 深链；App 补 hashchange 监听，已打开的标签页粘贴深链也能直达词条。
 - **键盘捷径**：「/」聚焦搜索（输入态与弹窗打开时不抢占），搜索框内 Esc 清空；搜索框右侧 kbd 提示。
+
+
+---
+
+## 13. v0.6 增补：词条扩容 70 → 83（封顶解除）
+
+选词标准：AI 生成的界面里高频出现、但非前端开发者叫不出名字的效果。
+
+- **styles +2**（现代科技与界面美学）：spotlight-card 聚光灯卡片、gradient-border 渐变描边——AI SaaS 官网标配。
+- **motion +4**（新渐进分组「入场与叙事动效」）：stagger-reveal 交错入场、count-up 数字滚动、marquee 跑马灯、view-transitions 视图过渡。
+- **components +5**：carousel 轮播、infinite-scroll 无限滚动/虚拟列表、progress-indicators 进度指示、dropzone 拖拽上传区、bottom-sheet 底部抽屉。
+- **basics +2**（新渐进分组「无障碍与输入工效」）：reduced-motion 减弱动效、touch-target 触控目标——AI agent 最常违反的两条纪律。
+- 13 个新 Demo 全部可交互（光斑跟随、共享元素变形、哨兵追加、热区透视等）；四语字典 +63 key；繁中自动覆盖；OG 图与全部计数文案同步 83。

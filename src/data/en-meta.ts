@@ -15,7 +15,7 @@ export const EN_MODULES: Record<
   styles: {
     short: "Style",
     name: "Popular Visual Styles",
-    subtitle: "13 styles in vogue right now",
+    subtitle: "15 styles in vogue right now",
     description:
       "Name the style in your prompt — a hundred times more precise than 'make it pretty'. Every canvas is touchable.",
   },
