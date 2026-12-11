@@ -32,6 +32,24 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
   const { locale, setLocale, t } = useI18n();
   const [localeOpen, setLocaleOpen] = useState(false);
   const localeBox = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  // 键盘捷径：「/」聚焦搜索；搜索框内 Esc 清空（弹窗打开时不拦截）
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      const typing = el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable;
+      if (e.key === "/" && !typing && !document.querySelector('[role="dialog"]')) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      } else if (e.key === "Escape" && el === searchRef.current && searchRef.current.value !== "") {
+        e.stopPropagation();
+        onQuery("");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onQuery]);
 
   // 点击外部关闭语言菜单
   useEffect(() => {
@@ -71,6 +89,7 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
           <div className="relative min-w-0 flex-1">
             <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
+              ref={searchRef}
               value={query}
               onChange={(e) => onQuery(e.target.value)}
               placeholder={t(
@@ -79,6 +98,11 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
               )}
               className="w-full rounded-full border border-slate-200 bg-white py-2 pl-9 pr-20 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
             />
+            {query === "" && (
+              <kbd className="pointer-events-none absolute right-3 top-1/2 hidden h-5 w-5 -translate-y-1/2 place-items-center rounded border border-slate-200 bg-slate-50 font-mono text-[10px] text-slate-400 sm:grid">
+                /
+              </kbd>
+            )}
             {query !== "" && (
               <button
                 onClick={() => onQuery("")}

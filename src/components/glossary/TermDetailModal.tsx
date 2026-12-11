@@ -1,4 +1,4 @@
-import { AlertTriangle, Brain, CheckCircle2, Code2, Copy, Shapes, Sparkles, Terminal, X } from "lucide-react";
+import { AlertTriangle, Brain, CheckCircle2, Code2, Copy, Link2, Shapes, Sparkles, Terminal, X } from "lucide-react";
 import { useEffect } from "react";
 import { motion } from "motion/react";
 import { MODULE_MAP } from "../../data/modules";
@@ -82,6 +82,20 @@ export function TermDetailModal({ term, onClose }: Props) {
               )}
             </h3>
           </div>
+          <div className="flex shrink-0 gap-2">
+          <button
+            onClick={() =>
+              void copy(
+                `${window.location.origin}${window.location.pathname}#${term.id}`,
+                t("词条链接", "the term link"),
+              )
+            }
+            aria-label={t("复制链接", "Copy link")}
+            title={t("复制链接", "Copy link")}
+            className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 text-slate-400 transition hover:border-slate-300 hover:text-slate-700 dark:border-white/10 dark:text-slate-500 dark:hover:border-white/20 dark:hover:text-slate-300"
+          >
+            <Link2 size={15} />
+          </button>
           <button
             onClick={onClose}
             aria-label="关闭"
@@ -89,6 +103,7 @@ export function TermDetailModal({ term, onClose }: Props) {
           >
             <X size={16} />
           </button>
+          </div>
         </div>
 
         {/* 内容 */}

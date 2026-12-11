@@ -223,3 +223,13 @@ Locale 扩展为 zh / zh-TW / en / ja / ko / es / fr：
 - 语言切换从单按钮循环改为下拉菜单（7 项，本族语名称 + 当勾选标记）；按钮短代码定宽。
 - 字体补 Noto Sans JP / KR，按 html[lang] 切换字体栈；document.title 与 html.lang 逐语言同步。
 - 语言切换遮罩期间完成 zh-TW 转换器懒加载（await 后 flushSync 提交），用户无感知。
+
+
+---
+
+## 12. v0.5 增补：工程质量与传播能力
+
+- **拆包**：manualChunks 把 react / motion / fuse.js 拆为独立 vendor chunk（主包 907KB → 530KB），业务迭代不再失效第三方库缓存；opencc 转换器维持懒加载。
+- **分享卡片**：OG + Twitter Card meta、canonical、theme-color；public/og-image.png（1200×630 品牌卡，Playwright 生成）。
+- **词条链接分享**：详情弹窗新增「复制链接」按钮，复制 origin+pathname+#term-id 深链；App 补 hashchange 监听，已打开的标签页粘贴深链也能直达词条。
+- **键盘捷径**：「/」聚焦搜索（输入态与弹窗打开时不抢占），搜索框内 Esc 清空；搜索框右侧 kbd 提示。

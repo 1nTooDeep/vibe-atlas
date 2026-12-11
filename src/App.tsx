@@ -53,6 +53,15 @@ export default function App() {
     if (m && (m === "versus" || MODULES.some((mod) => mod.id === m))) setView(m as ViewId);
     const hash = window.location.hash.replace(/^#/, "");
     if (hash && TERM_MAP.has(hash)) setDetailId(hash);
+    // 已打开的标签页里粘贴 / 点击深链：同文档 hash 变化也要响应
+    // （openDetail/closeDetail 用 replaceState，不会触发 hashchange，无回环）
+    const onHash = () => {
+      const h = window.location.hash.replace(/^#/, "");
+      if (h && TERM_MAP.has(h)) setDetailId(h);
+      else if (!h) setDetailId(null);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
   const changeView = useCallback((v: ViewId) => {
