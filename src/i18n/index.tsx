@@ -1,4 +1,3 @@
-import { Languages } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -11,12 +10,15 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Languages } from "lucide-react";
 import type { Locale } from "../types/glossary";
+import { LOCALES, UI_DICT } from "./dictionaries";
+import { ensureZhTWConverter, zhTW } from "./zhTW";
 
 interface I18nContextValue {
   locale: Locale;
   setLocale: (l: Locale) => void;
-  /** 双语直译：t("中文文案", "English copy") —— 按当前语言返回其一 */
+  /** 多语直译：zh 为源文，en 为第二源；ja/ko/es/fr 走字典（key = en），zh-TW 走简繁转换 */
   t: (zh: string, en: string) => string;
 }
 
@@ -28,36 +30,27 @@ const I18nContext = createContext<I18nContextValue>({
 
 const STORAGE_KEY = "vibeatlas.locale";
 
-const TITLES: Record<Locale, string> = {
-  zh: "VibeAtlas · 写给 Vibe Coder 的前端视觉术语图鉴",
-  en: "VibeAtlas · Frontend Visual Glossary for Vibe Coders",
-};
-
 /** 遮罩参数：扫入/扫出 240ms；盖满(270ms)时同步提交；提交后保持 180ms 再揭开 */
 const SWITCH_DURATION = 0.24;
 const COVER_MS = 270;
 const HOLD_AFTER_COMMIT = 180;
-const FAILSAFE = 1800;
+const FAILSAFE = 2200;
 
 function initialLocale(): Locale {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "zh";
+    const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
+    return LOCALES.some((m) => m.code === saved) ? (saved as Locale) : "zh";
   } catch {
     return "zh";
   }
 }
 
 /**
- * i18n 宿主：语言状态 + localStorage 持久化 + <html lang> / <title> 同步。
+ * i18n 宿主：7 个语言区域 + localStorage 持久化 + <html lang> / <title> 同步。
  *
- * 切换编排（确定性时序，无定时器竞态）：
- *   遮罩扫入 → onAnimationComplete("cover")（盖满）→ flushSync 同步提交
- *   locale（重页面也不会被时间切片拖长）→ 双 rAF 确认上屏 → 保持
- *   HOLD_AFTER_COMMIT → 遮罩扫出揭开新布局。
- *
- * CJK ↔ Latin 的字宽重排全部发生在遮罩盖住期间，用户看不到跳变。
- * prefers-reduced-motion 时跳过动画直接切换；标签页隐藏等 rAF 停摆场景由
- * FAILSAFE 兜底强制完成。
+ * 切换编排（确定性时序）：遮罩扫入 → 盖满时提交（zh-TW 先 await 转换器，
+ * flushSync 同步提交整棵树）→ 双缓冲保持 → 扫出揭开。CJK ↔ Latin 的
+ * 字宽重排全部发生在遮罩盖住期间。
  */
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
@@ -85,7 +78,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     [persist],
   );
 
-  /** 提交完成后保持一拍再揭开（纯定时器链，无 rAF 依赖，headless/后台同样可靠） */
+  /** 提交完成后保持一拍再揭开遮罩（纯定时器链，无 rAF 依赖） */
   const releaseAfterCommit = useCallback(() => {
     timers.current.push(
       window.setTimeout(() => {
@@ -97,24 +90,36 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const setLocale = useCallback(
     (l: Locale) => {
-      // 同语言或切换进行中：忽略（连点防抖）
       if (l === localeRef.current || pendingRef.current) return;
       if (reducedMotion) {
-        applyLocale(l);
+        // zh-TW 仍需转换器就绪后再提交
+        if (l === "zh-TW") {
+          ensureZhTWConverter().then(() => applyLocale(l));
+        } else {
+          applyLocale(l);
+        }
         return;
       }
       pendingRef.current = l;
       setSwitching(true);
-      // 遮罩盖满（COVER_MS）后：flushSync 同步提交整棵树 —— 揭开之前
-      // 新内容必然已上屏，重页面也不会被并发渲染时间切片拖长。
       timers.current.push(
         window.setTimeout(() => {
-          flushSync(() => setLocaleState(l));
-          persist(l);
-          releaseAfterCommit();
+          if (pendingRef.current !== l) return;
+          if (l === "zh-TW") {
+            ensureZhTWConverter().then(() => {
+              if (pendingRef.current !== l) return;
+              flushSync(() => setLocaleState(l));
+              persist(l);
+              releaseAfterCommit();
+            });
+          } else {
+            flushSync(() => setLocaleState(l));
+            persist(l);
+            releaseAfterCommit();
+          }
         }, COVER_MS),
       );
-      // 兜底：极端场景（如标签页隐藏导致 rAF 停摆）时强制完成切换
+      // 兜底：极端场景（如标签页隐藏导致 rAF/网络停摆）时强制完成切换
       timers.current.push(
         window.setTimeout(() => {
           if (pendingRef.current === l) {
@@ -125,18 +130,28 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         }, FAILSAFE),
       );
     },
-    [applyLocale, persist, reducedMotion],
+    [applyLocale, reducedMotion],
   );
 
   // 卸载时清理挂起的定时器
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
 
   useEffect(() => {
-    document.documentElement.lang = locale === "en" ? "en" : "zh-CN";
-    document.title = TITLES[locale];
+    const meta = LOCALES.find((m) => m.code === locale) ?? LOCALES[0];
+    document.documentElement.lang = meta.lang;
+    document.title = meta.title;
   }, [locale]);
 
-  const t = useCallback((zh: string, en: string) => (locale === "en" ? en : zh), [locale]);
+  const t = useCallback(
+    (zh: string, en: string) => {
+      if (locale === "zh") return zh;
+      if (locale === "zh-TW") return zhTW(zh);
+      if (locale === "en") return en;
+      return UI_DICT[locale]?.[en] ?? en;
+    },
+    [locale],
+  );
+
   const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);
 
   return (
@@ -161,7 +176,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
               className="flex items-center gap-2.5 text-sm font-semibold tracking-[0.3em] text-sky-400"
             >
               <Languages size={16} />
-              {pendingRef.current === "en" ? "ENGLISH" : "中文"}
+              {LOCALES.find((m) => m.code === pendingRef.current)?.label ?? ""}
             </motion.span>
           </motion.div>
         )}

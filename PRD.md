@@ -211,3 +211,15 @@ Demo 升级：遮罩三档开关（无/黑纱/模糊纱）、海拔 L0~L4 卡片
 对照实验室扩至 8 组：新增 Tabs vs Segmented、Switch vs Checkbox vs Radio、Dropdown Menu vs Combobox。配方扩至 5 套：新增 CRUD 数据列表（自动带出 App Shell / Data Table / Drawer / Combobox / Sticky Action Bar 等）、AI 对话工作台（Master-Detail / 流式输出 / Cmd+K 等）。
 
 配方车合成 Prompt 底部默认附带【反向约束（Don'ts）】六条：禁纯黑背景 / 禁渐变滥用 / 禁炫彩图标 / 表格必包 overflow-x-auto / 强调色全页唯一 / 禁藏行操作。全局要求新增 60-30-10 配色法则与 WCAG AA 4.5:1。scroll-fade-mask 已应用于本站导航栏（渐隐提示横向溢出）。
+
+
+---
+
+## 11. v0.4 增补：多语言扩展（7 个语言区域）
+
+Locale 扩展为 zh / zh-TW / en / ja / ko / es / fr：
+- **zh-TW**：opencc-js 运行时简繁转换（台湾正体 + 词汇），转换器 chunk 懒加载（切换到繁体时才下载）；UI 与词条数据全量转换，搜索索引随语言重建，支持繁体检索。
+- **ja / ko / es / fr**：UI 层全量翻译（以英文字符串为 key 的字典，覆盖 410/419 = 98%，未命中的动态拼接与演示工件回落英文）；词条深层内容回落完整英文覆盖层（技术内容英文是 ja/ko 开发文档通行做法），词条名显示英文惯用形。
+- 语言切换从单按钮循环改为下拉菜单（7 项，本族语名称 + 当勾选标记）；按钮短代码定宽。
+- 字体补 Noto Sans JP / KR，按 html[lang] 切换字体栈；document.title 与 html.lang 逐语言同步。
+- 语言切换遮罩期间完成 zh-TW 转换器懒加载（await 后 flushSync 提交），用户无感知。

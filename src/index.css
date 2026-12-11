@@ -11,6 +11,15 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 日文 / 韩文环境优先使用各自的原生字体栈 */
+html[lang="ja"] {
+  --font-sans: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+html[lang="ko"] {
+  --font-sans: "Inter", "Noto Sans KR", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
 body {
   background-color: #f8f9fb;
   color: #0f172a;

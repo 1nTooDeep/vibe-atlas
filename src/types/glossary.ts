@@ -15,8 +15,8 @@ export type ModuleId =
 /** App 顶层视图：6 大模块 + 「全部」+ 对照实验室 */
 export type ViewId = ModuleId | "all" | "versus";
 
-/** 界面语言：中文为源语言，英文经覆盖层翻译 */
-export type Locale = "zh" | "en";
+/** 界面语言：简体中文为源文；zh-TW 运行时简繁转换；其余走对应覆盖层或英文回落 */
+export type Locale = "zh" | "zh-TW" | "en" | "ja" | "ko" | "es" | "fr";
 
 export interface AnnotationPoint {
   label: string;
