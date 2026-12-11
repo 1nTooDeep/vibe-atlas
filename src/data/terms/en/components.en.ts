@@ -460,4 +460,62 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       pro: "Implement a Bottom Sheet: motion spring entrance (stiffness 300 damping 30); the whole header draggable (drag=y, close past 80px offset or high velocity); scrim tap / Esc closes; focus trapped inside; content past 90vh switches to full-screen; scrim at 40% black; focus returns to the trigger on close.",
     },
   },
+
+  "avatar-stack": {
+    group: "Navigation & Workhorses",
+    cnName: "Avatar Stack",
+    tag: "Collaborators, overlapped",
+    colloquialAliases: ["avatar stack", "overlapping avatars", "collaborator faces", "+N avatars"],
+    oneLiner: "Avatars overlap edge-to-edge with a trailing '+N' absorbing overflow: the one-glance answer to 'who's here' in collaboration products.",
+    backendAnalogy: "Like a connection-pool summary view: not every connection listed, just active count and overflow.",
+    whenToUse: "Doc collaborators, reviewer lists, meeting participants, task assignees.",
+    pitfalls: "Keep overlap order stable (join order); +N must open the full list; avatars need border separation or they blur together; hover expansion must not block clicks.",
+    anatomy: ["Negative-margin overlap", "White border separation", "+N overflow count", "Hover expands spacing"],
+    annotations: [
+      { label: "Hover to expand the stack", positionClass: "top-3 left-3" },
+      { label: "+N absorbs overflow", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Collaborator avatar stack: negative-margin overlap + 2px white borders, show at most 5, rest collapses into +N.",
+      pro: "Implement Avatar Stack: join-order overlap (−10px margin), 2px surface-color borders; cap of 5 plus a '+N' chip opening the full list; hover expands spacing over 150ms; each avatar has alt/aria-label with the name; failed loads fall back to initial color blocks; keyboard-focusable one by one.",
+    },
+  },
+  "context-menu": {
+    group: "Overlays & Dialogs",
+    cnName: "Context Menu",
+    tag: "The menu that lands at the cursor",
+    colloquialAliases: ["context menu", "right-click menu", "right-button menu"],
+    oneLiner: "Right-click drops a set of actions 'for this object' at the cursor: unlike a dropdown, it belongs to a position and an object, not a button.",
+    backendAnalogy: "Like REST's OPTIONS: first ask 'what can this resource do', then decide which request to send.",
+    whenToUse: "File managers, table row actions, canvas elements, code editors.",
+    pitfalls: "Must preventDefault the native menu; clamp position into the viewport; Esc / outside click closes; touch has no right-click — keep a visible entry point.",
+    anatomy: ["contextmenu event positioning", "Viewport clamping", "Keyboard navigable", "Esc / outside closes"],
+    annotations: [
+      { label: "Right-click inside the area", positionClass: "top-3 left-3" },
+      { label: "Belongs to object + position", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "File list with context menu: positioned at contextmenu, preventDefault native, Esc and outside click close.",
+      pro: "Implement Context Menu: cursor coords from contextmenu clamped into viewport; role=menu with arrow-key navigation, Enter executes, Esc closes and returns focus; actions generated per target object; long-press or visible button fallback on touch; 120ms scale-fade entrance.",
+    },
+  },
+  slider: {
+    group: "Form Controls & Data Selection",
+    cnName: "Slider",
+    tag: "Drag to pick a value",
+    colloquialAliases: ["slider", "range input", "thumb drag", "value slider"],
+    oneLiner: "Drag a thumb along a track to pick values: continuous quantities get sliders, precise values get an input box; two thumbs pick a range.",
+    backendAnalogy: "Like a canary knob in a config center: 0–100 continuously adjustable, with an exact numeric input beside it as fallback.",
+    whenToUse: "Volume / brightness, price ranges, filter thresholds; few discrete options → segmented control instead.",
+    pitfalls: "Must be keyboard-adjustable (arrow keys) + aria-valuenow; thumb hit area ≥24px; dual thumbs must never cross; throttle live recomputation.",
+    anatomy: ["Track + selected fill", "Thumb hit area ≥24px", "Single / dual range", "Arrow-key adjustable"],
+    annotations: [
+      { label: "Drag the thumb or use arrows", positionClass: "top-3 left-3" },
+      { label: "Switch to dual for ranges", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Price filter with a dual slider: two thumbs pick min~max, track fills the range, values shown beside.",
+      pro: "Implement Slider: native range underneath (arrow keys free) + aria-valuenow/min/max with readable labels; thumb hit area ≥24px; dual thumbs clamped against crossing; value bubble follows the thumb; throttle linked queries at 200ms; numeric input fallback for precision.",
+    },
+  },
 };

@@ -173,4 +173,24 @@ export const TYPOGRAPHY_EN: Record<string, EnTermOverlay> = {
       pro: "Implement a contrast demo: four text/background pairings (16.7:1 AAA / 6.9:1 AA / 3.9:1 large-text / 1.9:1 unreadable) with semantic badges; note AA body 4.5:1, large 3:1, AAA 7:1; failing pairs get fix suggestions (darken text or swap the backdrop); banned combos go into the style lint rules.",
     },
   },
+
+  "fluid-type": {
+    group: "Typographic Discipline",
+    cnName: "Fluid Type",
+    tag: "One clamp() to rule them all",
+    colloquialAliases: ["fluid typography", "clamp font size", "responsive type scale", "continuous scaling text"],
+    oneLiner: "One clamp(min, preferred, max) line lets type scale continuously with the viewport — no more breakpoint jumps.",
+    backendAnalogy: "Like a rate limiter's three parameters: floor traffic, elastic band, hard cap — font size has its own SLA.",
+    whenToUse: "Hero headlines and display-size text; body stays on fixed steps for readability.",
+    pitfalls: "Preferred value mixes rem + vw (pure vw ignores user font-size settings); never let the floor drop below the 16px body line; clamp governs size, not line-height.",
+    anatomy: ["clamp(min, preferred, max)", "Preferred = rem + vw mix", "Continuous, no jumps", "Body keeps fixed steps"],
+    annotations: [
+      { label: "Drag to simulate viewport", positionClass: "top-3 left-3" },
+      { label: "Floor and cap hold the line", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Hero headline in fluid type: clamp(1.5rem, 1rem + 2.5vw, 3rem), scaling continuously with the viewport.",
+      pro: "Implement Fluid Type: display headlines clamp(1.5rem, 1rem + 2.5vw, 3rem); preferred mixes rem+vw to honor user font settings; body stays fixed at 16px; unitless line-height ratios track the size; acceptance screenshots at 320/768/1440; readable at 200% zoom.",
+    },
+  },
 };

@@ -385,4 +385,35 @@ export const BASICS_TERMS: GlossaryTerm[] = [
       pro: "执行 Touch Target 规范：一切可点元素热区 ≥44×44px（Material 48dp），视觉尺寸与热区解耦（padding 或 ::after 扩区）；相邻目标净间距 ≥8px；列表整行可点而非只有文字；关闭叉 / 圆点 / 图标按钮全部达标；用热区透视层自查一遍。",
     },
   },
+
+  {
+    id: "focus-trap",
+    moduleId: "basics",
+    group: G_A11Y,
+    enName: "Focus Trap",
+    cnName: "焦点圈禁",
+    tag: "弹窗里 Tab 不出去",
+    colloquialAliases: ["焦点圈禁", "焦点陷阱", "focus trap", "Tab 循环"],
+    oneLiner: "模态弹窗打开后 Tab 只在圈内循环，关闭时焦点归还触发按钮——键盘用户不会『掉进弹窗背后』。",
+    backendAnalogy: "像事务的隔离级别：圈内的操作看不见圈外的状态，提交（关闭）后现场恢复原样。",
+    whenToUse: "一切模态：Modal / Drawer / Bottom Sheet / 命令面板；非模态 popover 不圈。",
+    pitfalls: "圈禁只给 aria-modal 的真模态；首焦点给标题或首个可操作元素；关闭必须归还焦点；动态内容要重算可聚焦集合。",
+    anatomy: ["Tab / Shift+Tab 循环", "首焦点落圈内", "关闭归还触发点", "可聚焦集合动态重算"],
+    annotations: [
+      { label: "打开后按 Tab 试试", positionClass: "top-3 left-3" },
+      { label: "关闭后焦点归还", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `panel.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  const f = panel.querySelectorAll(FOCUSABLE);
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && active === first) last.focus();
+  else if (!e.shiftKey && active === last) first.focus();
+});`,
+    prompts: {
+      basic: "模态弹窗加焦点圈禁：Tab 在圈内循环，Esc 关闭，焦点归还触发按钮。",
+      pro: "实现 Focus Trap：打开时焦点落入圈内（标题或首操作项）；Tab/Shift+Tab 在可聚焦集合首尾循环；集合随动态内容重算；Esc 与遮罩关闭后焦点归还触发元素；aria-modal=true + role=dialog；背景 inert 或 aria-hidden；非模态浮层不圈禁。",
+    },
+  },
 ];

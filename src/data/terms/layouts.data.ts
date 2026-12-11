@@ -330,4 +330,34 @@ section { scroll-margin-top: 72px; }`,
       pro: "实现吸底操作栏：sticky bottom-0 + 顶部阴影分层；内容区 padding-bottom 防遮挡；表格勾选行后切换为批量操作条（已选 N 项 · 导出 · 删除·标红 + 清空），全选/清空齐备；按钮 ≤3 个主按钮右对齐；出现/消失带 spring 上滑动画。",
     },
   },
+
+  {
+    id: "container-queries",
+    moduleId: "layouts",
+    group: G_GLOBAL,
+    enName: "Container Queries",
+    cnName: "容器查询",
+    tag: "组件看自己的宽度",
+    colloquialAliases: ["容器查询", "组件级响应式", "@container", "按容器变形态"],
+    oneLiner: "组件按『自己所在容器』的宽度变形态，而不是视口——同一张卡片放侧栏是竖排，放主区是横排。",
+    backendAnalogy: "像微服务只关心自己的资源配额，不关心整台物理机多大：局部自治，全局解耦。",
+    whenToUse: "可复用卡片、侧栏/主区两栖组件、仪表盘 widgets；组件库的响应式正解。",
+    pitfalls: "容器必须先声明 container-type: inline-size；查询的是容器不是自己；别和视口媒体查询混着管同一件事。",
+    anatomy: ["container-type: inline-size", "@container (min-width: …)", "组件内部自切换形态", "与视口查询各司其职"],
+    annotations: [
+      { label: "拖滑杆改容器宽度", positionClass: "top-3 left-3" },
+      { label: "过阈值自动换形态", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `.card-wrap {
+  container-type: inline-size;
+}
+@container (min-width: 280px) {
+  .card { flex-direction: row; }
+}`,
+    prompts: {
+      basic: "卡片组件用容器查询：container-type: inline-size，容器 ≥280px 时从竖排切横排。",
+      pro: "实现 Container Queries：外层 container-type: inline-size（可加 container-name）；@container 断点驱动卡片堆叠/横排/隐藏次要信息三档形态；组件不读视口宽度，放侧栏或主区都自适应；Tailwind v4 用 @container 与 @min-* 工具类；与视口媒体查询分工：视口管页面骨架，容器管组件形态。",
+    },
+  },
 ];

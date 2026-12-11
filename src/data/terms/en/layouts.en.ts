@@ -193,4 +193,24 @@ export const LAYOUTS_EN: Record<string, EnTermOverlay> = {
       pro: "Implement the sticky action bar: sticky bottom-0 + a top shadow for layering; padding-bottom compensation; on row selection it switches to a bulk bar (N selected · Export · Delete in red · Clear), with select-all/clear; ≤3 buttons, primary right-aligned; spring slide-in on appear.",
     },
   },
+
+  "container-queries": {
+    group: "Global Structure & Containers",
+    cnName: "Container Queries",
+    tag: "Components read their own width",
+    colloquialAliases: ["container queries", "@container", "component-level responsive", "container-aware cards"],
+    oneLiner: "Components adapt to the width of their own container, not the viewport — the same card stacks in a sidebar and goes horizontal in the main area.",
+    backendAnalogy: "Like a microservice caring only about its own resource quota, not the whole physical machine: local autonomy, global decoupling.",
+    whenToUse: "Reusable cards, sidebar/main-area amphibious components, dashboard widgets; the correct answer for component-library responsiveness.",
+    pitfalls: "The container must declare container-type: inline-size first; you query the container, not yourself; don't mix viewport queries into the same concern.",
+    anatomy: ["container-type: inline-size", "@container (min-width: …)", "Component form self-switches internally", "Viewport queries keep their own job"],
+    annotations: [
+      { label: "Drag to resize the container", positionClass: "top-3 left-3" },
+      { label: "Crosses threshold, morphs", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Card component via container queries: container-type: inline-size, switch stacked → horizontal at container ≥280px.",
+      pro: "Implement Container Queries: outer container-type: inline-size (optional container-name); @container breakpoints drive three card forms (stacked / horizontal / hide secondary); components never read viewport width, adapting in sidebar or main area; Tailwind v4 @container and @min-* utilities; division of labor: viewport queries own the page skeleton, container queries own component form.",
+    },
+  },
 };

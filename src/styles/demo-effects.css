@@ -266,3 +266,73 @@
     animation: none;
   }
 }
+
+/* —— Container Queries：组件按容器宽度自切换形态 —— */
+.fx-cq-wrap {
+  container-type: inline-size;
+}
+
+.fx-cq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fx-cq-thumb {
+  height: 44px;
+  width: 100%;
+}
+
+.fx-cq-desc {
+  display: none;
+}
+
+@container (min-width: 260px) {
+  .fx-cq-card {
+    flex-direction: row;
+    align-items: center;
+  }
+  .fx-cq-thumb {
+    height: 40px;
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .fx-cq-desc {
+    display: block;
+  }
+}
+
+/* —— Slider：自定义拇指；双值叠放时只有拇指可点 —— */
+.fx-range-thumb {
+  pointer-events: none;
+  height: 20px;
+}
+
+.fx-range-thumb::-webkit-slider-thumb {
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #0ea5e9;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.2);
+  cursor: grab;
+}
+
+.fx-range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #0ea5e9;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.2);
+  cursor: grab;
+}
+
+.fx-range-thumb:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}

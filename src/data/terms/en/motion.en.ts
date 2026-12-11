@@ -250,4 +250,43 @@ export const MOTION_EN: Record<string, EnTermOverlay> = {
       pro: "Implement View Transitions: list card and detail hero share a unique layoutId (spring stiffness 300 damping 30); other content cross-fades via AnimatePresence over 150ms; going back morphs to the original slot; lock scrolling during the morph; prefers-reduced-motion degrades to cross-fade; native option: document.startViewTransition.",
     },
   },
+
+  "text-scramble": {
+    group: "Entrance & Narrative Motion",
+    cnName: "Text Scramble",
+    tag: "Matrix-style settle",
+    colloquialAliases: ["text scramble", "decode animation", "character shuffle", "hacker text"],
+    oneLiner: "Characters shuffle as noise then lock into the real copy one by one, like a terminal decoding — the 'compute feel' opener of AI / security products.",
+    backendAnalogy: "Like a streaming response arriving chunk by chunk: noise-like chunks first, semantics confirmed position by position.",
+    whenToUse: "Hero headline openers, mode switches, data-refresh cues; one run of 600–1200ms.",
+    pitfalls: "Play once, never loop; screen readers must get the final text (sr-only real copy); reduced-motion shows it directly; avoid confusable glyphs in the pool.",
+    anatomy: ["Random glyph pool shuffle", "Position-by-position lock", "600–1200ms once", "Real text exposed to SR"],
+    annotations: [
+      { label: "Replay to watch it decode", positionClass: "top-3 left-3" },
+      { label: "Locks per position, not a flash", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Hero headline with a decode animation: noise glyphs lock into the title position by position over 900ms, once.",
+      pro: "Implement Text Scramble: rAF-driven, lock progress on easeOut, unlocked positions random from a glyph pool; 900ms total, plays once; real text in sr-only for screen readers; prefers-reduced-motion renders the final value; pool !<>-_/[]{}=+*^?# avoids confusables; a replay button re-triggers.",
+    },
+  },
+  "swipe-actions": {
+    group: "Component State Machines",
+    cnName: "Swipe Actions",
+    tag: "Swipe left, buttons appear",
+    colloquialAliases: ["swipe actions", "swipe to delete", "slide row actions", "swipeable list"],
+    oneLiner: "Swiping a list row left reveals 'pin / delete': high-frequency actions live in the gesture, the UI stays clean — but keep a visible fallback.",
+    backendAnalogy: "Like keyboard shortcuts: experts take the gesture fast path, newcomers the menu slow path — both reach the same handler.",
+    whenToUse: "Mobile mail / message / todo lists; desktop falls back to hover buttons or right-click.",
+    pitfalls: "Clear threshold (>40% width to open); delete must be undoable; resolve direction before hijacking vertical scroll; keyboard / SR users need equivalent buttons.",
+    anatomy: ["Horizontal drag follows finger", "Threshold snap open", "Semantic action colors", "Undoable delete"],
+    annotations: [
+      { label: "Hold and drag the row left", positionClass: "top-3 left-3" },
+      { label: "Past threshold it snaps open", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Todo rows swipe left to reveal pin / delete: drag follows the finger, snaps open past a 60px threshold.",
+      pro: "Implement Swipe Actions: motion drag=x follows finger (elastic 0.1), onDragEnd snaps to 0 or −120px by offset/velocity; semantic action colors (pin brand, delete red); delete is optimistic with a 5s undo toast; direction lock takes over only after clear horizontal intent; every row offers a keyboard-reachable equivalent menu.",
+    },
+  },
 };

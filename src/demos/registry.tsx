@@ -44,6 +44,15 @@ import VaporwaveDemo from "./styles/VaporwaveDemo";
 import MemphisDemo from "./styles/MemphisDemo";
 import SketchDemo from "./styles/SketchDemo";
 import PixelArtDemo from "./styles/PixelArtDemo";
+import ContainerQueriesDemo from "./layouts/ContainerQueriesDemo";
+import FluidTypeDemo from "./typography/FluidTypeDemo";
+import AvatarStackDemo from "./components/AvatarStackDemo";
+import ContextMenuDemo from "./components/ContextMenuDemo";
+import SliderDemo from "./components/SliderDemo";
+import FocusTrapDemo from "./basics/FocusTrapDemo";
+import TextScrambleDemo from "./motion/TextScrambleDemo";
+import SwipeActionsDemo from "./motion/SwipeActionsDemo";
+
 
 
 
@@ -105,6 +114,16 @@ import RetroTerminalDemo from "./styles/RetroTerminalDemo";
  * key 与 src/data/terms/*.data.ts 中的 id 严格一致。
  */
 export const DEMO_REGISTRY: Record<string, ComponentType> = {
+  // —— v0.8 非风格实用件（8）——
+  "container-queries": ContainerQueriesDemo,
+  "fluid-type": FluidTypeDemo,
+  "avatar-stack": AvatarStackDemo,
+  "context-menu": ContextMenuDemo,
+  slider: SliderDemo,
+  "focus-trap": FocusTrapDemo,
+  "text-scramble": TextScrambleDemo,
+  "swipe-actions": SwipeActionsDemo,
+
   // —— v0.7 风格百宝箱（8）——
   "gradient-text": GradientTextDemo,
   "liquid-glass": LiquidGlassDemo,

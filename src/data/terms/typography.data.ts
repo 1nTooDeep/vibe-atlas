@@ -291,4 +291,32 @@ body { font-size: 14px; font-weight: 400; color: #475569; }
       pro: "实现对比度演示器：四组 文字/背景 组合并排（16.7:1 AAA / 6.9:1 AA / 3.9:1 大字级 / 1.9:1 不可读），徽标用语义色标注通过与否；注明 AA 正文 4.5:1、大字 3:1、AAA 7:1；不达标组合提供修复建议（加深文字或换底色）；把禁用组合写进样式 lint 规则。",
     },
   },
+
+  {
+    id: "fluid-type",
+    moduleId: "typography",
+    group: G_TYPE,
+    enName: "Fluid Type",
+    cnName: "流式字号",
+    tag: "一行 clamp 走天下",
+    colloquialAliases: ["流式字号", "clamp 字号", "自适应字体", "连续缩放字号"],
+    oneLiner: "clamp(最小, 首选, 最大) 一行让字号随视口连续缩放，不再写一堆断点跳变。",
+    backendAnalogy: "像限流器的三参数：保底流量、弹性区间、上限封顶——字号也有自己的 SLA。",
+    whenToUse: "hero 标题、display 级文字；正文仍用固定档位保可读。",
+    pitfalls: "首选值用 rem + vw 混合（纯 vw 会无视用户字号设置）；最小值别低于 16px 正文线；clamp 管字号不管行高。",
+    anatomy: ["clamp(min, preferred, max)", "首选 = rem + vw 混合", "连续缩放无跳变", "正文保持固定档"],
+    annotations: [
+      { label: "拖滑杆模拟视口", positionClass: "top-3 left-3" },
+      { label: "上下限封顶保底", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `h1 {
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+}
+/* 320px 视口 → 24px；1440px → 48px 封顶 */`,
+    prompts: {
+      basic: "hero 标题用流式字号：clamp(1.5rem, 1rem + 2.5vw, 3rem)，随视口连续缩放。",
+      pro: "实现 Fluid Type：display 级标题 clamp(1.5rem, 1rem + 2.5vw, 3rem)；首选值 rem+vw 混合尊重用户字号设置；正文固定 16px 档不流式；行高用 unitless 比例随字号联动；提供 320/768/1440 三档验收截图；缩放 200% 仍可读。",
+    },
+  },
 ];

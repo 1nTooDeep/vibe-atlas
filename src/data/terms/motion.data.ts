@@ -430,4 +430,66 @@ document.startViewTransition(() => renderDetail());`,
       pro: "实现 View Transitions：列表卡与详情主视觉共享唯一 layoutId（spring stiffness 300 damping 30）；其余内容 AnimatePresence 淡入淡出 150ms；返回时原路变形回列表；变形期间锁定滚动；prefers-reduced-motion 降级为交叉淡入；原生场景可用 document.startViewTransition。",
     },
   },
+
+  {
+    id: "text-scramble",
+    moduleId: "motion",
+    group: G_SHOW,
+    enName: "Text Scramble",
+    cnName: "文字乱码解码",
+    tag: "黑客帝国式落定",
+    colloquialAliases: ["文字乱码", "解码动画", "字符翻滚", "黑客文字"],
+    oneLiner: "字符先乱码翻滚再逐位落定成真实文案，像终端解码：AI / 安全产品的『算力感』开场。",
+    backendAnalogy: "像流式响应逐块到达：先给你噪声般的 chunk，语义随校验逐位确认。",
+    whenToUse: "hero 标题开场、模式切换、数据刷新提示；一次 600~1200ms。",
+    pitfalls: "只播一次别循环；屏幕阅读器要读最终文本（aria-live 或隐藏真文）；reduced-motion 直接显示；乱码字符集别含易混淆字。",
+    anatomy: ["随机字符池翻滚", "逐位锁定落定", "600~1200ms 一次", "真文对读屏可见"],
+    annotations: [
+      { label: "点重播看解码", positionClass: "top-3 left-3" },
+      { label: "逐位锁定，不是整段闪", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#0d1220]",
+    cssSnippet: `/* 每帧：未锁定位置随机字符，
+   锁定进度 i 随时间推进 */
+frame.textContent = target
+  .split("")
+  .map((ch, i) =>
+    i < locked ? ch : POOL[rand()]
+  ).join("");`,
+    prompts: {
+      basic: "hero 标题加文字解码动画：乱码字符逐位落定成标题，900ms 播一次。",
+      pro: "实现 Text Scramble：rAF 驱动，锁定进度 easeOut 推进，未锁定位置从字符池随机；总时长 900ms 只播一次；真实文本放 sr-only 供读屏；prefers-reduced-motion 直接渲染终值；字符池用 !<>-_/[]{}=+*^?# 避免易混淆字；重播按钮可再触发。",
+    },
+  },
+  {
+    id: "swipe-actions",
+    moduleId: "motion",
+    group: G_STATE,
+    enName: "Swipe Actions",
+    cnName: "滑动操作",
+    tag: "左滑露出按钮",
+    colloquialAliases: ["滑动操作", "左滑删除", "侧滑菜单", "swipe to delete"],
+    oneLiner: "列表行左滑露出『置顶 / 删除』：高频操作藏在手势里，界面保持干净，但要有可见兜底。",
+    backendAnalogy: "像快捷键：熟练者走手势快路径，新手走菜单慢路径，两条路到同一个 handler。",
+    whenToUse: "移动端邮件 / 消息 / 待办列表；桌面端用 hover 按钮或右键兜底。",
+    pitfalls: "滑动阈值明确（>40% 宽才展开）；删除要可撤销；与纵向滚动冲突时先判方向；键盘 / 读屏用户必须有等价按钮。",
+    anatomy: ["横向 drag 跟手", "阈值吸附展开", "操作色语义化", "删除可撤销"],
+    annotations: [
+      { label: "按住行往左拖", positionClass: "top-3 left-3" },
+      { label: "过阈值吸附展开", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-100",
+    cssSnippet: `<motion.div
+  drag="x"
+  dragConstraints={{ left: -120, right: 0 }}
+  dragElastic={0.1}
+  onDragEnd={(_, info) =>
+    snap(info.offset.x < -60 ? -120 : 0)
+  }
+/>`,
+    prompts: {
+      basic: "待办列表行左滑露出置顶 / 删除：drag 跟手，过 60px 阈值吸附展开。",
+      pro: "实现 Swipe Actions：motion drag=x 跟手（elastic 0.1），onDragEnd 按位移/速度吸附 0 或 -120px；操作色语义化（置顶品牌色、删除红）；删除走乐观更新 + 5s 可撤销 toast；方向锁：横向意图明确后才接管手势；每行提供键盘可达的等价操作菜单。",
+    },
+  },
 ];

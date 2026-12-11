@@ -258,3 +258,15 @@ Locale 扩展为 zh / zh-TW / en / ja / ko / es / fr：
 - **氛围纹理 +3**：dot-grid 点阵背景（间距滑杆可调）、vaporwave 蒸汽波（条纹落日 + perspective 网格）、memphis 孟菲斯（几何纸屑可重撒）。
 - **实战风格 +2**：sketch-handdrawn 手绘草图风（不对称 border-radius 抖边可重绘）、pixel-art 像素风（box-shadow 矩阵精灵 + steps() 弹跳）。
 - 8 个 Demo 全部可交互；四语字典 +22 key；繁中自动覆盖；OG 图与计数文案同步 91。
+
+
+---
+
+## 15. v0.8 增补：非风格实用件 91 → 99
+
+- **layouts +1**：container-queries 容器查询（真实 @container CSS 驱动形态切换，滑杆改容器宽度）。
+- **typography +1**：fluid-type 流式字号（clamp 三参数，滑杆模拟视口，保底/弹性/封顶三态徽标）。
+- **components +3**：avatar-stack 头像堆叠（+N 可点开）、context-menu 右键菜单（光标定位 + clamp）、slider 滑杆（单值/双值，原生 range 键盘天然可调）。
+- **basics +1**：focus-trap 焦点圈禁（真圈禁：Tab 循环、Esc 归还焦点，focusin 实时指示）。
+- **motion +2**：text-scramble 文字乱码解码（rAF 逐位锁定，sr-only 真文）、swipe-actions 滑动操作（drag 跟手 + 阈值吸附 + 删除）。
+- 8 个 Demo 全部可交互；四语字典 +41 key；繁中自动覆盖；OG 图与计数文案同步 99。

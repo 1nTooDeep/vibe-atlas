@@ -257,4 +257,24 @@ export const BASICS_EN: Record<string, EnTermOverlay> = {
       pro: "Enforce Touch Target rules: all tappables ≥44×44px (48dp Material), visual size decoupled from hit area (padding or ::after expansion); ≥8px net gap between neighbors; whole list rows tappable, not just text; close crosses / dots / icon buttons all pass; audit with a hit-area x-ray overlay.",
     },
   },
+
+  "focus-trap": {
+    group: "Accessibility & Input Ergonomics",
+    cnName: "Focus Trap",
+    tag: "Tab can't escape the dialog",
+    colloquialAliases: ["focus trap", "focus containment", "Tab cycling", "modal focus loop"],
+    oneLiner: "While a modal is open, Tab cycles only inside it, and closing returns focus to the trigger — keyboard users never 'fall behind the dialog'.",
+    backendAnalogy: "Like a transaction's isolation level: operations inside can't see outside state, and after commit (close) the scene restores exactly.",
+    whenToUse: "Every true modal: Modal / Drawer / Bottom Sheet / command palette; non-modal popovers don't trap.",
+    pitfalls: "Trap only aria-modal true modals; first focus lands on the title or first actionable; closing must return focus; recompute the focusable set for dynamic content.",
+    anatomy: ["Tab / Shift+Tab cycle", "First focus inside", "Return focus on close", "Focusable set recomputed"],
+    annotations: [
+      { label: "Open it, then press Tab", positionClass: "top-3 left-3" },
+      { label: "Focus returns on close", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Modal with focus trap: Tab cycles inside, Esc closes, focus returns to the trigger button.",
+      pro: "Implement Focus Trap: on open, focus lands inside (title or first action); Tab/Shift+Tab wrap at the focusable set's ends; set recomputed for dynamic content; Esc and scrim close return focus to the trigger; aria-modal=true + role=dialog; background inert or aria-hidden; non-modal overlays never trap.",
+    },
+  },
 };

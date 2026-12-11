@@ -788,4 +788,92 @@ zone.addEventListener("drop", (e) => {
       pro: "实现 Bottom Sheet：motion 弹簧入场（stiffness 300 damping 30）；整条头部可拖（drag=y，下拉超 80px 或速度够快即关闭）；点遮罩 / Esc 关闭；焦点圈进面板（focus trap）；内容超 90vh 切全屏形态；上半屏遮罩 40% 黑；关闭后焦点归还触发按钮。",
     },
   },
+
+  {
+    id: "avatar-stack",
+    moduleId: "components",
+    group: G_NAV,
+    enName: "Avatar Stack",
+    cnName: "头像堆叠",
+    tag: "叠在一起的协作者",
+    colloquialAliases: ["头像堆叠", "重叠头像", "协作者头像", "+N 头像"],
+    oneLiner: "一组头像互相压边叠放，末尾「+N」收掉溢出：协作产品『谁在场』的一眼表达。",
+    backendAnalogy: "像连接池的摘要视图：不列出每条连接，只报活跃数与溢出数。",
+    whenToUse: "文档协作者、评审人列表、会议参与者、任务指派。",
+    pitfalls: "叠压顺序要稳定（按加入序）；+N 必须可点开看全量；头像要有边框分隔否则糊成一团；悬停展开别挡住点击。",
+    anatomy: ["负 margin 叠压", "白色描边分隔", "+N 溢出计数", "悬停展开间距"],
+    annotations: [
+      { label: "悬停展开叠压", positionClass: "top-3 left-3" },
+      { label: "+N 收掉溢出", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.stack img {
+  margin-left: -10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.stack img:first-child { margin-left: 0; }`,
+    prompts: {
+      basic: "协作者头像堆叠：负 margin 叠压 + 2px 白描边，最多显示 5 个，其余收成 +N。",
+      pro: "实现 Avatar Stack：按加入序叠压（负 margin 10px），2px 背景色描边分隔；上限 5 个 + 「+N」chip（可点开全量列表）；悬停间距展开 150ms；每个头像 alt/aria-label 报姓名；加载失败回退首字母色块；键盘可逐个聚焦。",
+    },
+  },
+  {
+    id: "context-menu",
+    moduleId: "components",
+    group: G_OVERLAY,
+    enName: "Context Menu",
+    cnName: "右键菜单",
+    tag: "跟着光标落的菜单",
+    colloquialAliases: ["右键菜单", "上下文菜单", "右击弹菜单", "context menu"],
+    oneLiner: "右键在光标处落下一组『对当前对象』的操作：和 dropdown 不同，它属于位置与对象，不属于按钮。",
+    backendAnalogy: "像 REST 的 OPTIONS：先问『这个资源能干什么』，再决定发哪个请求。",
+    whenToUse: "文件管理、表格行操作、画布元素、代码编辑器。",
+    pitfalls: "必须 preventDefault 原生菜单；位置要 clamp 进视口别溢出；Esc / 点外部关闭；触屏没有右键，操作要有可见入口兜底。",
+    anatomy: ["contextmenu 事件定位", "视口内 clamp", "键盘可导航", "Esc / 点外部关闭"],
+    annotations: [
+      { label: "在区域里右键试试", positionClass: "top-3 left-3" },
+      { label: "菜单属于对象与位置", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `el.addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  openMenu({
+    x: Math.min(e.clientX, innerWidth - menuW),
+    y: Math.min(e.clientY, innerHeight - menuH),
+  });
+});`,
+    prompts: {
+      basic: "文件列表加右键菜单：contextmenu 定位、preventDefault 原生菜单、Esc 与点外部关闭。",
+      pro: "实现 Context Menu：contextmenu 事件取光标坐标并 clamp 进视口；菜单 role=menu、方向键导航、Enter 执行、Esc 关闭后焦点归还触发元素；操作按当前对象动态生成；触屏提供长按或可见按钮兜底；菜单出现用 120ms 缩放淡入。",
+    },
+  },
+  {
+    id: "slider",
+    moduleId: "components",
+    group: G_FORM,
+    enName: "Slider",
+    cnName: "滑杆",
+    tag: "拖着选数值",
+    colloquialAliases: ["滑杆", "滑块", "range 滑条", "拖动选值"],
+    oneLiner: "拖一个拇指在轨道上选数值：连续量用滑杆，精确值配输入框；双拇指选区间。",
+    backendAnalogy: "像配置中心的灰度旋钮：0~100 连续可调，旁边再给一个精确数字输入兜底。",
+    whenToUse: "音量 / 亮度、价格区间、 filters 阈值；选项离散且少改用 segmented。",
+    pitfalls: "必须键盘可调（方向键）+ aria-valuenow；拇指热区 ≥24px；双值滑杆两拇指不能交叉；实时联动重计算要节流。",
+    anatomy: ["轨道 + 已选填充", "拇指热区 ≥24px", "单值 / 双值区间", "键盘方向键可调"],
+    annotations: [
+      { label: "拖拇指或按方向键", positionClass: "top-3 left-3" },
+      { label: "切双值选区间", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `input[type="range"] {
+  accent-color: #0ea5e9;
+}
+/* 双值：两个 range 叠放，
+   填充层 left=min% right=100-max% */`,
+    prompts: {
+      basic: "价格筛选用双值滑杆：两个拇指选 min~max，轨道填充区间，旁边显示数值。",
+      pro: "实现 Slider：原生 range 打底（键盘方向键天然可用）+ aria-valuenow/min/max 与可读 label；拇指热区 ≥24px；双值两拇指不可交叉（clamp 互相约束）；数值气泡跟随拇指；联动查询节流 200ms；精确值配数字输入框兜底。",
+    },
+  },
 ];
