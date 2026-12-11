@@ -23,9 +23,9 @@ interface I18nContextValue {
 }
 
 const I18nContext = createContext<I18nContextValue>({
-  locale: "zh",
+  locale: "en",
   setLocale: () => {},
-  t: (zh) => zh,
+  t: (_zh, en) => en,
 });
 
 const STORAGE_KEY = "vibeatlas.locale";
@@ -39,9 +39,9 @@ const FAILSAFE = 2200;
 function initialLocale(): Locale {
   try {
     const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
-    return LOCALES.some((m) => m.code === saved) ? (saved as Locale) : "zh";
+    return LOCALES.some((m) => m.code === saved) ? (saved as Locale) : "en";
   } catch {
-    return "zh";
+    return "en";
   }
 }
 
