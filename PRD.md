@@ -246,3 +246,15 @@ Locale 扩展为 zh / zh-TW / en / ja / ko / es / fr：
 - **components +5**：carousel 轮播、infinite-scroll 无限滚动/虚拟列表、progress-indicators 进度指示、dropzone 拖拽上传区、bottom-sheet 底部抽屉。
 - **basics +2**（新渐进分组「无障碍与输入工效」）：reduced-motion 减弱动效、touch-target 触控目标——AI agent 最常违反的两条纪律。
 - 13 个新 Demo 全部可交互（光斑跟随、共享元素变形、哨兵追加、热区透视等）；四语字典 +63 key；繁中自动覆盖；OG 图与全部计数文案同步 83。
+
+
+---
+
+## 14. v0.7 增补：风格百宝箱 83 → 91（styles 15 → 23）
+
+本轮全押风格模块，选词标准：一眼能认出来的视觉语言。
+
+- **现代科技 +3**：gradient-text 渐变文字（background-clip: text）、liquid-glass 液态玻璃（边缘高光 + saturate，区别于普通毛玻璃）、holographic 全息虹彩（conic 闪膜随指针倾斜）。
+- **氛围纹理 +3**：dot-grid 点阵背景（间距滑杆可调）、vaporwave 蒸汽波（条纹落日 + perspective 网格）、memphis 孟菲斯（几何纸屑可重撒）。
+- **实战风格 +2**：sketch-handdrawn 手绘草图风（不对称 border-radius 抖边可重绘）、pixel-art 像素风（box-shadow 矩阵精灵 + steps() 弹跳）。
+- 8 个 Demo 全部可交互；四语字典 +22 key；繁中自动覆盖；OG 图与计数文案同步 91。

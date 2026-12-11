@@ -543,4 +543,254 @@ export const STYLES_TERMS: GlossaryTerm[] = [
       pro: "实现 Gradient Border：border: 1.5px solid transparent；background 双层（padding-box 面板色 / border-box 135deg 品牌三色渐变）；可选同渐变 blur(12px) 光晕副本垫底（aria-hidden、pointer-events-none）；hover 时光晕透明度 0.4→0.7；一屏最多两处；暗色底才成立。",
     },
   },
+
+  {
+    id: "gradient-text",
+    moduleId: "styles",
+    group: G_MODERN,
+    enName: "Gradient Text",
+    cnName: "渐变文字",
+    tag: "标题会变色",
+    colloquialAliases: ["渐变字", "彩虹标题", "彩色文字", "渐变标题"],
+    oneLiner: "把渐变当文字颜色：background-clip: text + 透明文字色，AI 产品大标题的标配。",
+    backendAnalogy: "像给日志输出上了色：内容一个字节没变，可读性和情绪先到位。",
+    whenToUse: "hero 大标题、强调词、品牌字；正文禁用。",
+    pitfalls: "必须带 -webkit-background-clip: text 兼容；渐变两端对比度都要过 AA；整段正文渐变是灾难；高对比模式回退纯色。",
+    anatomy: ["background-clip: text", "color: transparent", "只给标题级文字", "可加 background-position 流动"],
+    annotations: [
+      { label: "换配色看情绪变化", positionClass: "top-3 left-3" },
+      { label: "正文永远纯色", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.gradient-text {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}`,
+    prompts: {
+      basic: "hero 大标题用渐变文字：background-clip: text + 透明文字色，品牌三色 90deg 渐变。",
+      pro: "实现 Gradient Text：-webkit-background-clip: text 双写兼容；渐变两端与底色对比度均 ≥4.5:1；只用于 display 级标题，正文纯色；可选 background-size 200% + position 动画 8s 流动；forced-colors 与 prefers-contrast 下回退纯色。",
+    },
+  },
+  {
+    id: "liquid-glass",
+    moduleId: "styles",
+    group: G_MODERN,
+    enName: "Liquid Glass",
+    cnName: "液态玻璃",
+    tag: "会折射的厚玻璃",
+    colloquialAliases: ["液态玻璃", "苹果玻璃", "厚玻璃", "镜面玻璃"],
+    oneLiner: "比普通毛玻璃多三件事：边缘镜面高光、背景提饱和、厚度投影——Apple 2025 的设计语言。",
+    backendAnalogy: "像给缓存加了折射层：数据还是那份数据，呈现介质升级了。",
+    whenToUse: "导航栏、浮动工具条、播放器控件；必须垫在鲜艳背景上。",
+    pitfalls: "高光只在边缘 1px，满屏高光是塑料；backdrop-filter 性能敏感，别叠太多层；文字对比度仍要 AA。",
+    anatomy: ["backdrop blur + saturate(180%)", "inset 1px 边缘高光", "外投影托起厚度", "圆角随容器连续"],
+    annotations: [
+      { label: "拨开关对比两种玻璃", positionClass: "top-3 left-3" },
+      { label: "边缘高光只有 1px", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-100",
+    cssSnippet: `.liquid-glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  background: rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 8px 32px rgb(0 0 0 / 0.18);
+}`,
+    prompts: {
+      basic: "浮动工具条用液态玻璃：backdrop blur(16px) + saturate(180%)，边缘 1px 白色高光，外投影托厚度。",
+      pro: "实现 Liquid Glass：backdrop-filter: blur(16px) saturate(180%)；双层 inset 高光（1px 环 + 顶部 1px 亮边）模拟镜面折射；外投影 0 8px 32px 托起厚度；垫在饱和背景上；同屏 backdrop 层 ≤3；文字对比度 AA；不支持 backdrop-filter 时回退半透明实色。",
+    },
+  },
+  {
+    id: "holographic",
+    moduleId: "styles",
+    group: G_MODERN,
+    enName: "Holographic Foil",
+    cnName: "全息虹彩",
+    tag: "宝可梦卡闪膜",
+    colloquialAliases: ["全息卡", "虹彩", "闪卡", "镭射膜"],
+    oneLiner: "一层 conic 彩虹膜随视角流动，像宝可梦闪卡：收藏卡与会员卡的贵气来源。",
+    backendAnalogy: "像 CDN 边缘缓存：同一份内容，换个角度命中不同的光。",
+    whenToUse: "会员卡、收藏卡、成就徽章；一屏只放一张主角卡。",
+    pitfalls: "彩虹饱和度要压，否则俗；必须随鼠标 / 陀螺仪动，静止虹彩像贴纸；reduced-motion 静态呈现。",
+    anatomy: ["conic-gradient 彩虹膜", "随指针倾斜 / 平移", "mix-blend 叠加", "细噪点增加质感"],
+    annotations: [
+      { label: "移动鼠标，闪膜流动", positionClass: "top-3 left-3" },
+      { label: "一屏一张主角卡", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#0b1020]",
+    cssSnippet: `.foil {
+  background: conic-gradient(
+    from var(--angle),
+    #f87171, #fbbf24, #34d399, #38bdf8, #a78bfa, #f87171
+  );
+  mix-blend-mode: color-dodge;
+  opacity: 0.25;
+}
+/* JS: --angle 与 tilt 随指针更新 */`,
+    prompts: {
+      basic: "会员卡加全息虹彩：conic 彩虹膜 mix-blend 叠加，随鼠标倾斜流动，饱和度压低。",
+      pro: "实现 Holographic Foil：conic-gradient 彩虹膜 opacity ≤0.3 + mix-blend-mode: color-dodge；mousemove 更新 --angle 与 rotateX/Y（±8deg，只写 CSS 变量）；叠 3% 噪点增加膜感；触屏用陀螺仪或静态；prefers-reduced-motion 静止；一屏一张。",
+    },
+  },
+  {
+    id: "dot-grid",
+    moduleId: "styles",
+    group: G_ATMOS,
+    enName: "Dot Grid",
+    cnName: "点阵背景",
+    tag: "工程师的坐标纸",
+    colloquialAliases: ["点阵背景", "网格点背景", "坐标纸背景", "蓝图点阵"],
+    oneLiner: "一层等距小圆点铺底，像坐标纸：开发工具官网『专业感』的来源。",
+    backendAnalogy: "像日志的 grid 布局：信息还没来，秩序先立住了。",
+    whenToUse: "开发者工具 hero、架构图画布、空状态背景。",
+    pitfalls: "点要淡（8%~15% 透明度），抢内容就失败；radial-gradient 一行搞定别引图片；边缘用 mask 渐隐。",
+    anatomy: ["radial-gradient 1px 圆点", "background-size 等距平铺", "低透明度", "mask 边缘渐隐"],
+    annotations: [
+      { label: "拖滑杆调间距", positionClass: "top-3 left-3" },
+      { label: "点透明度 ≤ 15%", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgb(15 23 42 / 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}`,
+    prompts: {
+      basic: "hero 背景铺点阵：radial-gradient 1px 圆点、16px 间距、12% 透明度，边缘 mask 渐隐。",
+      pro: "实现 Dot Grid 背景：radial-gradient(circle, 墨色/0.12 1px, transparent 1px)，background-size 16px；mask-image 中心实边缘渐隐；点阵只做背景层不承载信息；暗色模式点色换白/0.1；提供 12/16/24px 三档间距 token。",
+    },
+  },
+  {
+    id: "vaporwave",
+    moduleId: "styles",
+    group: G_ATMOS,
+    enName: "Vaporwave",
+    cnName: "蒸汽波",
+    tag: "落日网格棕榈树",
+    colloquialAliases: ["蒸汽波", "复古未来", "落日网格", "synthwave"],
+    oneLiner: "粉紫落日 + 透视网格地板 + 扫描线：80 年代对未来的想象，复古未来主义的氛围担当。",
+    backendAnalogy: "像老终端的磷光余辉：技术过时了，美学留下来了。",
+    whenToUse: "音乐 / 活动页、个人主页、彩蛋；做氛围背景而非内容载体。",
+    pitfalls: "网格透视用 transform 别上 3D 引擎；文字放落日外否则对比度崩；动画要慢（20s+）。",
+    anatomy: ["条纹落日", "perspective 网格地板", "扫描线叠层", "粉紫青三色"],
+    annotations: [
+      { label: "网格向 horizon 流动", positionClass: "top-3 left-3" },
+      { label: "文字避开落日", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#1a0b2e]",
+    cssSnippet: `.grid-floor {
+  background: repeating-linear-gradient(
+    to right, #f0abfc 0 1px, transparent 1px 40px
+  );
+  transform: perspective(200px) rotateX(60deg);
+  animation: floor 20s linear infinite;
+}
+@keyframes floor {
+  to { background-position-y: 40px; }
+}`,
+    prompts: {
+      basic: "活动页做蒸汽波背景：条纹落日 + perspective 透视网格 + 粉紫青配色，网格 20s 缓慢流动。",
+      pro: "实现 Vaporwave 氛围层：落日用 radial 渐变 + repeating-linear 横条纹裁切；地板 repeating-linear-gradient + perspective(200px) rotateX(60deg)，background-position 20s 循环；叠 2% 扫描线；文字全部放在落日区域外并保 AA；reduced-motion 停网格。",
+    },
+  },
+  {
+    id: "memphis",
+    moduleId: "styles",
+    group: G_ATMOS,
+    enName: "Memphis",
+    cnName: "孟菲斯",
+    tag: "几何糖果纸屑",
+    colloquialAliases: ["孟菲斯", "几何拼贴", "糖果纸屑", "80年代几何"],
+    oneLiner: "三角、波浪线、圆点随意撒在粉彩底上：80 年代孟菲斯设计组的叛逆，规则就是没有规则。",
+    backendAnalogy: "像混沌工程的故障注入：看似乱来，其实每个扰动都有边界。",
+    whenToUse: "儿童 / 教育产品、活动页、创意机构官网。",
+    pitfalls: "形状是背景层别压文字；颜色 ≤4 种否则脏；撒点要有疏密节奏，均匀分布反而假。",
+    anatomy: ["几何形状散点", "粉彩底 + 高饱和点缀", "波浪线与半调点", "形状微旋转"],
+    annotations: [
+      { label: "点摇一摇重新撒", positionClass: "top-3 left-3" },
+      { label: "形状不压文字", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#fdf2f8]",
+    cssSnippet: `/* 形状用纯 CSS：三角 / 圆 / 波浪 */
+.tri {
+  width: 0; height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 20px solid #f472b6;
+  transform: rotate(var(--r));
+}`,
+    prompts: {
+      basic: "活动页加孟菲斯装饰：粉彩底上撒三角 / 圆环 / 波浪线，4 色以内，形状微旋转。",
+      pro: "实现 Memphis 装饰层：几何形状（三角/圆环/波浪/半调点）绝对定位散点，疏密有致；色板 ≤4（粉彩底 + 3 高饱和）；形状层 pointer-events-none 不压文字；入场用 spring 微旋转；提供『重撒』随机种子；深色模式降饱和。",
+    },
+  },
+  {
+    id: "sketch-handdrawn",
+    moduleId: "styles",
+    group: G_PRACTICAL,
+    enName: "Hand-drawn / Sketch",
+    cnName: "手绘草图风",
+    tag: "白板上的马克笔",
+    colloquialAliases: ["手绘风", "草图风", "白板风", "涂鸦边框"],
+    oneLiner: "歪歪扭扭的边框 + 手写体，像 Excalidraw 白板：故意不完美，换来亲切和『还在讨论中』的松弛感。",
+    backendAnalogy: "像 RFC 草稿：不追求定稿的精确，先让所有人敢提意见。",
+    whenToUse: "头脑风暴工具、教程插画、早期产品官网、错误页。",
+    pitfalls: "歪边框用不对称 border-radius 一行实现，别引图库；手写体只给标题；金融 / 医疗等正式场景慎用。",
+    anatomy: ["不对称 border-radius 抖边", "手写字体标题", "元素微旋转", "箭头也手绘"],
+    annotations: [
+      { label: "点重新手绘换一笔", positionClass: "top-3 left-3" },
+      { label: "歪得克制：±2deg", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#fffdf5]",
+    cssSnippet: `.sketch {
+  border: 2px solid #1e293b;
+  border-radius: 255px 15px 225px 15px /
+    15px 225px 15px 255px;
+  transform: rotate(-0.5deg);
+}`,
+    prompts: {
+      basic: "白板风卡片：2px 墨色边框 + 不对称 border-radius 抖边，标题手写体，整体微旋转 0.5deg。",
+      pro: "实现 Hand-drawn 风格：border-radius 四角不对称（255px 15px 225px 15px / 15px 225px 15px 255px）制造手抖感；元素 rotate ±1deg 内；手写字体仅标题与标注；箭头用 SVG 曲线带抖点；提供随机种子重绘；正文仍用标准字体保可读。",
+    },
+  },
+  {
+    id: "pixel-art",
+    moduleId: "styles",
+    group: G_PRACTICAL,
+    enName: "Pixel Art",
+    cnName: "像素风",
+    tag: "8-bit 复古游戏",
+    colloquialAliases: ["像素风", "8bit", "复古游戏风", "马赛克风"],
+    oneLiner: "大颗粒像素 + 硬边阴影 + 等宽字体，把界面做成红白机卡带：复古即个性。",
+    backendAnalogy: "像定长报文协议：每个比特都在格子里，没有抗锯齿的暧昧。",
+    whenToUse: "游戏化产品、彩蛋页、独立开发者主页、成就系统。",
+    pitfalls: "image-rendering: pixelated 保硬边；像素字体只给标题 / 数字；表单密集页别用；动画用 steps() 才有帧感。",
+    anatomy: ["box-shadow 逐格画像素", "image-rendering: pixelated", "硬投影零模糊", "steps() 阶梯动画"],
+    annotations: [
+      { label: "换精灵看像素画", positionClass: "top-3 left-3" },
+      { label: "steps() 才有帧感", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-[#1a1c2c]",
+    cssSnippet: `.pixel {
+  width: 4px; height: 4px;
+  /* 一格 box-shadow = 一个像素 */
+  box-shadow: 4px 0 #f4b41b, 8px 0 #f4b41b, ...;
+  image-rendering: pixelated;
+}
+.bounce {
+  animation: hop 0.6s steps(2) infinite;
+}`,
+    prompts: {
+      basic: "成就徽章做像素风：box-shadow 逐格画 8×8 精灵，硬边零模糊，steps(2) 阶梯弹跳。",
+      pro: "实现 Pixel Art 风格：精灵用单元素 box-shadow 矩阵绘制（或 SVG shape-rendering: crispEdges）；image-rendering: pixelated；投影零模糊硬偏移；动画一律 steps() 保帧感；像素字体仅标题与数字；色板取自经典 8-bit 调色板（≤16 色）。",
+    },
+  },
 ];

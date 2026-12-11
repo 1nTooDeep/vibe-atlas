@@ -222,3 +222,47 @@
     animation: none;
   }
 }
+
+/* —— Gradient Text：背景位置流动 —— */
+.fx-gradient-flow {
+  animation: fx-gradient-slide 6s linear infinite;
+}
+
+@keyframes fx-gradient-slide {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* —— Vaporwave：网格向 horizon 流动 —— */
+.fx-vapor-grid {
+  animation: fx-vapor-scroll 18s linear infinite;
+}
+
+@keyframes fx-vapor-scroll {
+  to {
+    background-position-y: 28px;
+  }
+}
+
+/* —— Pixel Art：steps() 阶梯弹跳 —— */
+.fx-pixel-hop {
+  animation: fx-pixel-hop 0.7s steps(2) infinite;
+}
+
+@keyframes fx-pixel-hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-gradient-flow,
+  .fx-vapor-grid,
+  .fx-pixel-hop {
+    animation: none;
+  }
+}

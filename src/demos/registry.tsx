@@ -36,6 +36,15 @@ import DropzoneDemo from "./components/DropzoneDemo";
 import BottomSheetDemo from "./components/BottomSheetDemo";
 import ReducedMotionDemo from "./basics/ReducedMotionDemo";
 import TouchTargetDemo from "./basics/TouchTargetDemo";
+import GradientTextDemo from "./styles/GradientTextDemo";
+import LiquidGlassDemo from "./styles/LiquidGlassDemo";
+import HolographicDemo from "./styles/HolographicDemo";
+import DotGridDemo from "./styles/DotGridDemo";
+import VaporwaveDemo from "./styles/VaporwaveDemo";
+import MemphisDemo from "./styles/MemphisDemo";
+import SketchDemo from "./styles/SketchDemo";
+import PixelArtDemo from "./styles/PixelArtDemo";
+
 
 
 import MaskOverlayDemo from "./basics/MaskOverlayDemo";
@@ -96,6 +105,16 @@ import RetroTerminalDemo from "./styles/RetroTerminalDemo";
  * key 与 src/data/terms/*.data.ts 中的 id 严格一致。
  */
 export const DEMO_REGISTRY: Record<string, ComponentType> = {
+  // —— v0.7 风格百宝箱（8）——
+  "gradient-text": GradientTextDemo,
+  "liquid-glass": LiquidGlassDemo,
+  holographic: HolographicDemo,
+  "dot-grid": DotGridDemo,
+  vaporwave: VaporwaveDemo,
+  memphis: MemphisDemo,
+  "sketch-handdrawn": SketchDemo,
+  "pixel-art": PixelArtDemo,
+
   // —— v0.6 新增（13）——
   "spotlight-card": SpotlightCardDemo,
   "gradient-border": GradientBorderDemo,
