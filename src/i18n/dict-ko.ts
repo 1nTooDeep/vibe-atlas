@@ -266,6 +266,8 @@ export const DICT_KO: Record<string, string> = {
   "Copy failed — select the text manually": "복사 실패. 텍스트를 직접 선택하세요",
   "Copy link": "링크 복사",
   "Copy prompt": "프롬프트 복사",
+  "Share mix": "믹스 공유",
+  "Copied shareable mix link": "공유 링크가 복사되었습니다",
   "Core CSS / Tailwind reference": "핵심 CSS / Tailwind 레퍼런스",
   "Core visual cues": "핵심 시각 특징",
   "Create your first order to start tracking.": "첫 주문을 만들어 배송 추적을 시작하세요.",

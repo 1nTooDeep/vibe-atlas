@@ -266,6 +266,8 @@ export const DICT_JA: Record<string, string> = {
   "Copy failed — select the text manually": "コピー失敗。手動で選択してください",
   "Copy link": "リンクをコピー",
   "Copy prompt": "Prompt をコピー",
+  "Share mix": "ミックスを共有",
+  "Copied shareable mix link": "共有リンクをコピーしました",
   "Core CSS / Tailwind reference": "核心 CSS / Tailwind リファレンス",
   "Core visual cues": "見た目の要点",
   "Create your first order to start tracking.": "最初の注文を作成して追跡を始めましょう。",

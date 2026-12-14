@@ -266,6 +266,8 @@ export const DICT_ES: Record<string, string> = {
   "Copy failed — select the text manually": "Fallo al copiar — selecciona el texto a mano",
   "Copy link": "Copiar enlace",
   "Copy prompt": "Copiar prompt",
+  "Share mix": "Compartir mezcla",
+  "Copied shareable mix link": "Enlace para compartir copiado",
   "Core CSS / Tailwind reference": "Referencia CSS / Tailwind",
   "Core visual cues": "Rasgos visuales clave",
   "Create your first order to start tracking.": "Crea tu primer pedido para empezar a seguirlo.",

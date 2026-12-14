@@ -1,16 +1,21 @@
-import { Check, ClipboardCopy, Eraser, FileCode2, FlaskConical, X } from "lucide-react";
+import { Check, ClipboardCopy, Eraser, FileCode2, FlaskConical, Share2, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { ALL_TERMS } from "../../data/all-terms";
 import { RECIPES } from "../../data/recipes";
 import type { GlossaryTerm, PromptRecipe } from "../../types/glossary";
 import { localizeRecipe, localizeTerms } from "../../utils/localize";
 import { copyTextToClipboard } from "../../utils/clipboard";
+import { buildMixerShareUrl } from "../../utils/mixerStorage";
 import { useI18n } from "../../i18n";
 import { useToast } from "../layout/ToastNotification";
 
 interface Props {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   selectedIds: string[];
+  recipeId: string | null;
+  onRecipeChange: (id: string | null) => void;
   onRemove: (id: string) => void;
   onClear: () => void;
   /** 选中配方场景后自动带出推荐词条 */
@@ -78,10 +83,17 @@ const chipClass = (active: boolean) =>
   }`;
 
 /** Prompt 配方购物车：右下角悬浮入口 + 右侧抽屉（勾选术语 → 合成 → 导出） */
-export function PromptMixerDrawer({ selectedIds, onRemove, onClear, onAddMany }: Props) {
+export function PromptMixerDrawer({
+  open,
+  onOpenChange,
+  selectedIds,
+  recipeId,
+  onRecipeChange,
+  onRemove,
+  onClear,
+  onAddMany,
+}: Props) {
   const { locale, t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const [recipeId, setRecipeId] = useState<string | null>(null);
   const toast = useToast();
 
   const localized = useMemo(() => localizeTerms(ALL_TERMS, locale), [locale]);
@@ -100,11 +112,21 @@ export function PromptMixerDrawer({ selectedIds, onRemove, onClear, onAddMany }:
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") onOpenChange(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const shareMix = async () => {
+    const url = buildMixerShareUrl({ ids: selectedIds, recipeId });
+    const ok = await copyTextToClipboard(url);
+    toast(
+      ok
+        ? t("已复制配方分享链接", "Copied shareable mix link")
+        : t("复制失败", "Copy failed"),
+    );
+  };
 
   const copyAs = async (kind: "plain" | "cursorrules") => {
     const text =
@@ -125,7 +147,7 @@ export function PromptMixerDrawer({ selectedIds, onRemove, onClear, onAddMany }:
     <>
       {/* 悬浮触发按钮 */}
       <button
-        onClick={() => setOpen(true)}
+        onClick={() => onOpenChange(true)}
         className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 py-3 pl-4 pr-5 text-sm font-semibold text-white shadow-xl shadow-slate-900/25 transition hover:bg-slate-700"
       >
         <FlaskConical size={17} className="text-sky-400" />
@@ -148,7 +170,7 @@ export function PromptMixerDrawer({ selectedIds, onRemove, onClear, onAddMany }:
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
+              onClick={() => onOpenChange(false)}
             />
             <motion.aside
               key="mixer-panel"
@@ -171,18 +193,28 @@ export function PromptMixerDrawer({ selectedIds, onRemove, onClear, onAddMany }:
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {selectedIds.length > 0 && (
-                    <button
-                      onClick={onClear}
-                      title={t("清空全部", "Clear all")}
-                      aria-label={t("清空全部", "Clear all")}
-                      className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-400 transition hover:border-rose-200 hover:text-rose-500"
-                    >
-                      <Eraser size={14} />
-                    </button>
+                  {(selectedIds.length > 0 || recipeId !== null) && (
+                    <>
+                      <button
+                        onClick={() => void shareMix()}
+                        title={t("复制分享链接", "Share mix")}
+                        aria-label={t("复制分享链接", "Share mix")}
+                        className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-400 transition hover:border-sky-200 hover:text-sky-600"
+                      >
+                        <Share2 size={14} />
+                      </button>
+                      <button
+                        onClick={onClear}
+                        title={t("清空全部", "Clear all")}
+                        aria-label={t("清空全部", "Clear all")}
+                        className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-400 transition hover:border-rose-200 hover:text-rose-500"
+                      >
+                        <Eraser size={14} />
+                      </button>
+                    </>
                   )}
                   <button
-                    onClick={() => setOpen(false)}
+                    onClick={() => onOpenChange(false)}
                     aria-label={t("关闭", "Close")}
                     className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 text-slate-400 transition hover:text-slate-700"
                   >
@@ -196,14 +228,14 @@ export function PromptMixerDrawer({ selectedIds, onRemove, onClear, onAddMany }:
                 {/* ① 场景模板 */}
                 <div className="text-xs font-bold text-slate-700">{t("① 预设场景（可选）", "① Scenario preset (optional)")}</div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  <button onClick={() => setRecipeId(null)} className={chipClass(recipeId === null)}>
+                  <button onClick={() => onRecipeChange(null)} className={chipClass(recipeId === null)}>
                     {t("通用", "Generic")}
                   </button>
                   {recipes.map((r) => (
                     <button
                       key={r.id}
                       onClick={() => {
-                        setRecipeId(r.id);
+                        onRecipeChange(r.id);
                         onAddMany(r.suggestedTermIds);
                       }}
                       title={r.scenario}

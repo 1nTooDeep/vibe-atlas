@@ -5,6 +5,7 @@ import { ALL_TERMS, TERM_MAP, TERMS_BY_MODULE } from "./data/all-terms";
 import { MODULES } from "./data/modules";
 import type { GlossaryTerm, ModuleId, ModuleMeta, ViewId } from "./types/glossary";
 import { localizeModule, localizeTerm } from "./utils/localize";
+import { clearMixerUrlParams, loadInitialMixerState, saveMixerState } from "./utils/mixerStorage";
 import { createTermSearch, type TermSearchMatch } from "./utils/search";
 import { useI18n } from "./i18n";
 import { ToastProvider } from "./components/layout/ToastNotification";
@@ -31,7 +32,16 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [annotations, setAnnotations] = useState(true);
   const [detailId, setDetailId] = useState<string | null>(null);
-  const [mixerIds, setMixerIds] = useState<string[]>([]);
+  const [initialMixer] = useState(loadInitialMixerState);
+  const [mixerIds, setMixerIds] = useState<string[]>(initialMixer.ids);
+  const [recipeId, setRecipeId] = useState<string | null>(initialMixer.recipeId);
+  const [mixerOpen, setMixerOpen] = useState<boolean>(
+    () => initialMixer.fromUrl && !window.location.hash.replace(/^#/, ""),
+  );
+
+  useEffect(() => {
+    saveMixerState({ ids: mixerIds, recipeId });
+  }, [mixerIds, recipeId]);
 
   // 本地化数据：随语言切换重建
   const localizedModules = useMemo(
@@ -94,6 +104,12 @@ export default function App() {
 
   const toggleMixer = useCallback((id: string) => {
     setMixerIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }, []);
+
+  const clearMixer = useCallback(() => {
+    setMixerIds([]);
+    setRecipeId(null);
+    clearMixerUrlParams();
   }, []);
 
   const search = useMemo(() => createTermSearch(allLocalized), [allLocalized]);
@@ -164,9 +180,13 @@ export default function App() {
         </footer>
 
         <PromptMixerDrawer
+          open={mixerOpen}
+          onOpenChange={setMixerOpen}
           selectedIds={mixerIds}
+          recipeId={recipeId}
+          onRecipeChange={setRecipeId}
           onRemove={toggleMixer}
-          onClear={() => setMixerIds([])}
+          onClear={clearMixer}
           onAddMany={(ids) =>
             setMixerIds((prev) => [...prev, ...ids.filter((id) => !prev.includes(id))])
           }
