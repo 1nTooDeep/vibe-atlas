@@ -35,13 +35,14 @@ export default function App() {
   const [initialMixer] = useState(loadInitialMixerState);
   const [mixerIds, setMixerIds] = useState<string[]>(initialMixer.ids);
   const [recipeId, setRecipeId] = useState<string | null>(initialMixer.recipeId);
+  const [mixerEntity, setMixerEntity] = useState<string>(initialMixer.entity);
   const [mixerOpen, setMixerOpen] = useState<boolean>(
     () => initialMixer.fromUrl && !window.location.hash.replace(/^#/, ""),
   );
 
   useEffect(() => {
-    saveMixerState({ ids: mixerIds, recipeId });
-  }, [mixerIds, recipeId]);
+    saveMixerState({ ids: mixerIds, recipeId, entity: mixerEntity });
+  }, [mixerIds, recipeId, mixerEntity]);
 
   // 本地化数据：随语言切换重建
   const localizedModules = useMemo(
@@ -109,6 +110,7 @@ export default function App() {
   const clearMixer = useCallback(() => {
     setMixerIds([]);
     setRecipeId(null);
+    setMixerEntity("");
     clearMixerUrlParams();
   }, []);
 
@@ -185,6 +187,8 @@ export default function App() {
           selectedIds={mixerIds}
           recipeId={recipeId}
           onRecipeChange={setRecipeId}
+          entity={mixerEntity}
+          onEntityChange={setMixerEntity}
           onRemove={toggleMixer}
           onClear={clearMixer}
           onAddMany={(ids) =>

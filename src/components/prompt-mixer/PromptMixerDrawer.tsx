@@ -16,6 +16,9 @@ interface Props {
   selectedIds: string[];
   recipeId: string | null;
   onRecipeChange: (id: string | null) => void;
+  /** 业务实体：这张页面管的是什么数据 */
+  entity: string;
+  onEntityChange: (entity: string) => void;
   onRemove: (id: string) => void;
   onClear: () => void;
   /** 选中配方场景后自动带出推荐词条 */
@@ -24,8 +27,21 @@ interface Props {
 
 type Translate = (zh: string, en: string) => string;
 
-/** 合成结构化 Agent Prompt：场景（可选）+ 视觉词汇清单 + 全局要求 */
-function buildPrompt(selected: GlossaryTerm[], recipe: PromptRecipe | null, t: Translate): string {
+/** 全站配方用过的推荐词条：切换场景时用它清掉上一个场景带进来的词条，避免场景错位 */
+const RECIPE_TERM_IDS = new Set(RECIPES.flatMap((r) => r.suggestedTermIds));
+
+/** 合成结构化 Agent Prompt：场景 + 业务实体 + 视觉词汇清单 + 全局要求 + 反向约束 */
+function buildPrompt(
+  selected: GlossaryTerm[],
+  recipe: PromptRecipe | null,
+  entity: string,
+  t: Translate,
+): string {
+  // 场景内的词条与用户手动补的词条分区列出：后者标注为补充，冲突时舍弃
+  const inScenario = recipe ? new Set(recipe.suggestedTermIds) : null;
+  const primary = inScenario ? selected.filter((term) => inScenario.has(term.id)) : selected;
+  const extra = inScenario ? selected.filter((term) => !inScenario.has(term.id)) : [];
+
   const lines: string[] = [
     t(
       "你是我的一线前端 Agent。请严格按照下面的视觉词汇与要求为我构建界面。",
@@ -40,8 +56,24 @@ function buildPrompt(selected: GlossaryTerm[], recipe: PromptRecipe | null, t: T
           "A generic modern web interface (no scenario given — default to a clean, restrained design).",
         ),
     "",
+    t("【业务实体】", "[Business entity]"),
+    entity
+      ? `${t("本页管理的业务实体：", "This page manages: ")}${entity}`
+      : t(
+          "（未指定业务实体 —— 请先问我这张页面管的是什么数据，再决定字段、筛选与行操作。）",
+          "(No business entity given — ask me what this page manages before designing its fields, filters and row actions.)",
+        ),
+    t(
+      "· 字段、筛选与行操作都以这个实体为准；我没有提到的字段不要自行编造。",
+      "· Base fields, filters and row actions on this entity — never invent fields I didn't mention.",
+    ),
+    "",
     t("【需要准确落地的视觉词汇】", "[Visual vocabulary to land precisely]"),
   ];
+
+  const pushTerm = (term: GlossaryTerm) =>
+    lines.push(`- ${term.enName}（${term.cnName}）：${term.oneLiner}`);
+
   if (selected.length === 0) {
     lines.push(
       t(
@@ -50,10 +82,18 @@ function buildPrompt(selected: GlossaryTerm[], recipe: PromptRecipe | null, t: T
       ),
     );
   } else {
-    for (const term of selected) {
-      lines.push(`- ${term.enName}（${term.cnName}）：${term.oneLiner}`);
+    for (const term of primary) pushTerm(term);
+    if (extra.length > 0) {
+      lines.push(
+        t(
+          "（以下为场景外的补充词条：只在确实需要时使用，与场景冲突时一律舍弃）",
+          "(Supplemental terms outside this scenario — use only when genuinely needed, and drop any that clash with it)",
+        ),
+      );
+      for (const term of extra) pushTerm(term);
     }
   }
+
   lines.push(
     "",
     t("【全局要求】", "[Global requirements]"),
@@ -63,14 +103,25 @@ function buildPrompt(selected: GlossaryTerm[], recipe: PromptRecipe | null, t: T
     t("4. 配色遵守 60-30-10：60% 中性背景、30% 辅助层、10% 唯一强调色（只给主 CTA）；", "4. Follow the 60-30-10 rule: 60% neutral backdrop, 30% supporting layer, 10% single accent (primary CTA only);"),
     t("5. 动效克制：150~300ms，统一缓动，尊重 prefers-reduced-motion；", "5. Restrained motion: 150–300ms, consistent easing, honor prefers-reduced-motion;"),
     t("6. 不确定视觉细节时，先问我，不要自行发挥。", "6. When unsure about visual details, ask me first — don't improvise."),
+    t(
+      "7. 词汇与下面的 Don'ts 冲突时，以 Don'ts 与 60-30-10 为准；渐变 / 纹理 / 发光只服务于背景与装饰层，不得进入表格、表单、导航等数据区域。",
+      "7. When a term conflicts with the Don'ts below, the Don'ts and 60-30-10 win; gradients / textures / glows belong to backdrops and decoration only — never inside tables, forms or navigation.",
+    ),
     "",
     t("【反向约束（Don\u2019ts）—— AI 味防空清单】", "[Anti-patterns (Don\u2019ts) — an AI-slop checklist]"),
     t("1. 禁止纯黑 #000000 背景；深色主题用 #0B0F19 系深灰递进；", "1. No pure #000000 backgrounds; dark themes use the #0B0F19 gray ladder;"),
     t("2. 禁止无意义的紫蓝渐变与发光卡片滥用，渐变只用于氛围背景；", "2. No gratuitous purple-blue gradients or glowing cards; gradients only for atmosphere backdrops;"),
     t("3. 禁止给每个小数字配炫彩大图标或无意义的 emoji 装饰；", "3. No flashy oversized icons next to every small number, no decorative emoji spam;"),
-    t("4. 所有表格与宽内容外层必须包裹 overflow-x-auto 横向滚动容器；", "4. Every table / wide block must be wrapped in an overflow-x-auto container;"),
+    t(
+      "4. 所有表格与宽内容外层必须包 overflow-x-auto；在 App Shell（外层 h-screen overflow-hidden、只有 <main> 滚动）里顶栏是静态顶栏，sticky top-0 只给表格表头 <thead>；",
+      "4. Every table / wide block must sit in an overflow-x-auto wrapper; inside an App Shell (h-screen overflow-hidden, only <main> scrolls) the top bar is static — reserve sticky top-0 for the table's <thead>;",
+    ),
     t("5. 强调色全页唯一，次按钮一律描边幽灵样式；", "5. One accent color site-wide; secondary buttons always outline/ghost;"),
     t("6. 禁止把行 hover 才能发现的操作藏进多层嵌套菜单。", "6. Don't bury hover-revealed row actions inside nested menus."),
+    t(
+      "7. 同一页面只保留一种详情查看模式（抽屉 / 主从分栏 / 整页跳转），不要两种并存。",
+      "7. Keep one detail-viewing pattern per page (drawer / master-detail / full page) — never two at once.",
+    ),
   );
   return lines.join("\n");
 }
@@ -89,6 +140,8 @@ export function PromptMixerDrawer({
   selectedIds,
   recipeId,
   onRecipeChange,
+  entity,
+  onEntityChange,
   onRemove,
   onClear,
   onAddMany,
@@ -107,7 +160,10 @@ export function PromptMixerDrawer({
     [selectedIds, localized],
   );
   const recipe = recipes.find((r) => r.id === recipeId) ?? null;
-  const prompt = useMemo(() => buildPrompt(selected, recipe, t), [selected, recipe, t]);
+  const prompt = useMemo(
+    () => buildPrompt(selected, recipe, entity, t),
+    [selected, recipe, entity, t],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -118,8 +174,17 @@ export function PromptMixerDrawer({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  /** 切换场景：先清掉上一个场景带进来的推荐词条，再带出新场景的，避免场景错位 */
+  const applyRecipe = (next: PromptRecipe) => {
+    for (const id of selectedIds) {
+      if (RECIPE_TERM_IDS.has(id) && !next.suggestedTermIds.includes(id)) onRemove(id);
+    }
+    onRecipeChange(next.id);
+    onAddMany(next.suggestedTermIds);
+  };
+
   const shareMix = async () => {
-    const url = buildMixerShareUrl({ ids: selectedIds, recipeId });
+    const url = buildMixerShareUrl({ ids: selectedIds, recipeId, entity });
     const ok = await copyTextToClipboard(url);
     toast(
       ok
@@ -225,8 +290,21 @@ export function PromptMixerDrawer({
 
               {/* 内容 */}
               <div className="flex-1 overflow-y-auto px-5 py-4">
+                {/* ⓪ 业务实体 */}
+                <label htmlFor="mixer-entity" className="block text-xs font-bold text-slate-700">
+                  {t("这张页面管什么数据？（业务实体）", "What does this page manage? (business entity)")}
+                </label>
+                <input
+                  id="mixer-entity"
+                  value={entity}
+                  onChange={(e) => onEntityChange(e.target.value)}
+                  maxLength={80}
+                  placeholder={t("如：订单 / 用户 / API 密钥 / 服务器", "e.g. orders / users / API keys / servers")}
+                  className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 transition placeholder:text-slate-400 focus:border-sky-400 focus:outline-none"
+                />
+
                 {/* ① 场景模板 */}
-                <div className="text-xs font-bold text-slate-700">{t("① 预设场景（可选）", "① Scenario preset (optional)")}</div>
+                <div className="mt-5 text-xs font-bold text-slate-700">{t("① 预设场景（可选）", "① Scenario preset (optional)")}</div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   <button onClick={() => onRecipeChange(null)} className={chipClass(recipeId === null)}>
                     {t("通用", "Generic")}
@@ -234,10 +312,7 @@ export function PromptMixerDrawer({
                   {recipes.map((r) => (
                     <button
                       key={r.id}
-                      onClick={() => {
-                        onRecipeChange(r.id);
-                        onAddMany(r.suggestedTermIds);
-                      }}
+                      onClick={() => applyRecipe(r)}
                       title={r.scenario}
                       className={chipClass(recipeId === r.id)}
                     >

@@ -210,7 +210,7 @@ Demo 升级：遮罩三档开关（无/黑纱/模糊纱）、海拔 L0~L4 卡片
 
 对照实验室扩至 8 组：新增 Tabs vs Segmented、Switch vs Checkbox vs Radio、Dropdown Menu vs Combobox。配方扩至 5 套：新增 CRUD 数据列表（自动带出 App Shell / Data Table / Drawer / Combobox / Sticky Action Bar 等）、AI 对话工作台（Master-Detail / 流式输出 / Cmd+K 等）。
 
-配方车合成 Prompt 底部默认附带【反向约束（Don'ts）】六条：禁纯黑背景 / 禁渐变滥用 / 禁炫彩图标 / 表格必包 overflow-x-auto / 强调色全页唯一 / 禁藏行操作。全局要求新增 60-30-10 配色法则与 WCAG AA 4.5:1。scroll-fade-mask 已应用于本站导航栏（渐隐提示横向溢出）。
+配方车合成 Prompt 底部默认附带【反向约束（Don'ts）】七条：禁纯黑背景 / 禁渐变滥用 / 禁炫彩图标 / 表格必包 overflow-x-auto（在 App Shell 中顶栏静态、sticky top-0 只给表头 <thead>） / 强调色全页唯一 / 禁藏行操作 / 同一页面只保留一种详情查看模式。全局要求新增 60-30-10 配色法则与 WCAG AA 4.5:1。配方车另有业务实体输入槽（这张页面管什么数据，写进 Prompt 的【业务实体】段），并在切换预设场景时替换上一场景带出的推荐词条，防止营销页组件混进后台列表页；词条与 Don'ts 冲突时以 Don'ts 与 60-30-10 为准。scroll-fade-mask 已应用于本站导航栏（渐隐提示横向溢出）。
 
 
 ---
