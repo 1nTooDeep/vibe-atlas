@@ -1,119 +1,122 @@
-import type { ComponentType } from "react";
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
-import SpacingScaleDemo from "./basics/SpacingScaleDemo";
-import ScrollFadeMaskDemo from "./basics/ScrollFadeMaskDemo";
-import MasterDetailDemo from "./layouts/MasterDetailDemo";
-import StickyActionBarDemo from "./layouts/StickyActionBarDemo";
-import SegmentedControlDemo from "./components/SegmentedControlDemo";
-import DropdownMenuDemo from "./components/DropdownMenuDemo";
-import ComboboxDemo from "./components/ComboboxDemo";
-import SwitchCheckboxDemo from "./components/SwitchCheckboxDemo";
-import DataTableDemo from "./components/DataTableDemo";
-import StreamingTypewriterDemo from "./motion/StreamingTypewriterDemo";
-import OptimisticUIDemo from "./motion/OptimisticUIDemo";
-import ColorRuleDemo from "./typography/ColorRuleDemo";
-import ContrastRatioDemo from "./typography/ContrastRatioDemo";
-import BentoGridDemo from "./styles/BentoGridDemo";
-import GlassmorphismDemo from "./styles/GlassmorphismDemo";
-import NeumorphismDemo from "./styles/NeumorphismDemo";
-import ClaymorphismDemo from "./styles/ClaymorphismDemo";
-import NeubrutalismDemo from "./styles/NeubrutalismDemo";
-import MeshGradientDemo from "./styles/MeshGradientDemo";
-import AuroraDemo from "./styles/AuroraDemo";
-import FilmGrainDemo from "./styles/FilmGrainDemo";
-import HalftoneDemo from "./styles/HalftoneDemo";
-import DuotoneDemo from "./styles/DuotoneDemo";
-import SpotlightCardDemo from "./styles/SpotlightCardDemo";
-import GradientBorderDemo from "./styles/GradientBorderDemo";
-import StaggerRevealDemo from "./motion/StaggerRevealDemo";
-import CountUpDemo from "./motion/CountUpDemo";
-import MarqueeDemo from "./motion/MarqueeDemo";
-import ViewTransitionsDemo from "./motion/ViewTransitionsDemo";
-import CarouselDemo from "./components/CarouselDemo";
-import InfiniteScrollDemo from "./components/InfiniteScrollDemo";
-import ProgressIndicatorsDemo from "./components/ProgressIndicatorsDemo";
-import DropzoneDemo from "./components/DropzoneDemo";
-import BottomSheetDemo from "./components/BottomSheetDemo";
-import ReducedMotionDemo from "./basics/ReducedMotionDemo";
-import TouchTargetDemo from "./basics/TouchTargetDemo";
-import GradientTextDemo from "./styles/GradientTextDemo";
-import LiquidGlassDemo from "./styles/LiquidGlassDemo";
-import HolographicDemo from "./styles/HolographicDemo";
-import DotGridDemo from "./styles/DotGridDemo";
-import VaporwaveDemo from "./styles/VaporwaveDemo";
-import MemphisDemo from "./styles/MemphisDemo";
-import SketchDemo from "./styles/SketchDemo";
-import PixelArtDemo from "./styles/PixelArtDemo";
-import ContainerQueriesDemo from "./layouts/ContainerQueriesDemo";
-import FluidTypeDemo from "./typography/FluidTypeDemo";
-import AvatarStackDemo from "./components/AvatarStackDemo";
-import ContextMenuDemo from "./components/ContextMenuDemo";
-import SliderDemo from "./components/SliderDemo";
-import FocusTrapDemo from "./basics/FocusTrapDemo";
-import TextScrambleDemo from "./motion/TextScrambleDemo";
-import SwipeActionsDemo from "./motion/SwipeActionsDemo";
-
-
+const SpacingScaleDemo = lazy(() => import("./basics/SpacingScaleDemo"));
+const ScrollFadeMaskDemo = lazy(() => import("./basics/ScrollFadeMaskDemo"));
+const MasterDetailDemo = lazy(() => import("./layouts/MasterDetailDemo"));
+const StickyActionBarDemo = lazy(() => import("./layouts/StickyActionBarDemo"));
+const SegmentedControlDemo = lazy(() => import("./components/SegmentedControlDemo"));
+const DropdownMenuDemo = lazy(() => import("./components/DropdownMenuDemo"));
+const ComboboxDemo = lazy(() => import("./components/ComboboxDemo"));
+const SwitchCheckboxDemo = lazy(() => import("./components/SwitchCheckboxDemo"));
+const DataTableDemo = lazy(() => import("./components/DataTableDemo"));
+const StreamingTypewriterDemo = lazy(() => import("./motion/StreamingTypewriterDemo"));
+const OptimisticUIDemo = lazy(() => import("./motion/OptimisticUIDemo"));
+const ColorRuleDemo = lazy(() => import("./typography/ColorRuleDemo"));
+const ContrastRatioDemo = lazy(() => import("./typography/ContrastRatioDemo"));
+const BentoGridDemo = lazy(() => import("./styles/BentoGridDemo"));
+const GlassmorphismDemo = lazy(() => import("./styles/GlassmorphismDemo"));
+const NeumorphismDemo = lazy(() => import("./styles/NeumorphismDemo"));
+const ClaymorphismDemo = lazy(() => import("./styles/ClaymorphismDemo"));
+const NeubrutalismDemo = lazy(() => import("./styles/NeubrutalismDemo"));
+const MeshGradientDemo = lazy(() => import("./styles/MeshGradientDemo"));
+const AuroraDemo = lazy(() => import("./styles/AuroraDemo"));
+const FilmGrainDemo = lazy(() => import("./styles/FilmGrainDemo"));
+const HalftoneDemo = lazy(() => import("./styles/HalftoneDemo"));
+const DuotoneDemo = lazy(() => import("./styles/DuotoneDemo"));
+const SpotlightCardDemo = lazy(() => import("./styles/SpotlightCardDemo"));
+const GradientBorderDemo = lazy(() => import("./styles/GradientBorderDemo"));
+const StaggerRevealDemo = lazy(() => import("./motion/StaggerRevealDemo"));
+const CountUpDemo = lazy(() => import("./motion/CountUpDemo"));
+const MarqueeDemo = lazy(() => import("./motion/MarqueeDemo"));
+const ViewTransitionsDemo = lazy(() => import("./motion/ViewTransitionsDemo"));
+const CarouselDemo = lazy(() => import("./components/CarouselDemo"));
+const InfiniteScrollDemo = lazy(() => import("./components/InfiniteScrollDemo"));
+const ProgressIndicatorsDemo = lazy(() => import("./components/ProgressIndicatorsDemo"));
+const DropzoneDemo = lazy(() => import("./components/DropzoneDemo"));
+const BottomSheetDemo = lazy(() => import("./components/BottomSheetDemo"));
+const ReducedMotionDemo = lazy(() => import("./basics/ReducedMotionDemo"));
+const TouchTargetDemo = lazy(() => import("./basics/TouchTargetDemo"));
+const GradientTextDemo = lazy(() => import("./styles/GradientTextDemo"));
+const LiquidGlassDemo = lazy(() => import("./styles/LiquidGlassDemo"));
+const HolographicDemo = lazy(() => import("./styles/HolographicDemo"));
+const DotGridDemo = lazy(() => import("./styles/DotGridDemo"));
+const VaporwaveDemo = lazy(() => import("./styles/VaporwaveDemo"));
+const MemphisDemo = lazy(() => import("./styles/MemphisDemo"));
+const SketchDemo = lazy(() => import("./styles/SketchDemo"));
+const PixelArtDemo = lazy(() => import("./styles/PixelArtDemo"));
+const ContainerQueriesDemo = lazy(() => import("./layouts/ContainerQueriesDemo"));
+const FluidTypeDemo = lazy(() => import("./typography/FluidTypeDemo"));
+const AvatarStackDemo = lazy(() => import("./components/AvatarStackDemo"));
+const ContextMenuDemo = lazy(() => import("./components/ContextMenuDemo"));
+const SliderDemo = lazy(() => import("./components/SliderDemo"));
+const FocusTrapDemo = lazy(() => import("./basics/FocusTrapDemo"));
+const TextScrambleDemo = lazy(() => import("./motion/TextScrambleDemo"));
+const SwipeActionsDemo = lazy(() => import("./motion/SwipeActionsDemo"));
 
 
-import MaskOverlayDemo from "./basics/MaskOverlayDemo";
-import ZIndexDemo from "./basics/ZIndexDemo";
-import BorderRadiusDemo from "./basics/BorderRadiusDemo";
-import ElevationDemo from "./basics/ElevationDemo";
-import BackdropBlurDemo from "./basics/BackdropBlurDemo";
-import HairlineDividerDemo from "./basics/HairlineDividerDemo";
-import GradientTypesDemo from "./basics/GradientTypesDemo";
-import AspectRatioDemo from "./basics/AspectRatioDemo";
 
-import AppShellDemo from "./layouts/AppShellDemo";
-import HeroSectionDemo from "./layouts/HeroSectionDemo";
-import StickyHeaderDemo from "./layouts/StickyHeaderDemo";
-import CollapsibleSidebarDemo from "./layouts/CollapsibleSidebarDemo";
-import SplitScreenDemo from "./layouts/SplitScreenDemo";
-import MasonryDemo from "./layouts/MasonryDemo";
-import ContainerDemo from "./layouts/ContainerDemo";
-import ResponsiveBreakpointsDemo from "./layouts/ResponsiveBreakpointsDemo";
 
-import ModalDemo from "./components/ModalDemo";
-import DrawerDemo from "./components/DrawerDemo";
-import PopoverDemo from "./components/PopoverDemo";
-import TooltipDemo from "./components/TooltipDemo";
-import ToastDemo from "./components/ToastDemo";
-import AlertBannerDemo from "./components/AlertBannerDemo";
-import SkeletonDemo from "./components/SkeletonDemo";
-import EmptyStateDemo from "./components/EmptyStateDemo";
-import BreadcrumbDemo from "./components/BreadcrumbDemo";
-import CommandPaletteDemo from "./components/CommandPaletteDemo";
-import StepperDemo from "./components/StepperDemo";
-import TabsDemo from "./components/TabsDemo";
-import AccordionDemo from "./components/AccordionDemo";
-import BadgeDemo from "./components/BadgeDemo";
+const MaskOverlayDemo = lazy(() => import("./basics/MaskOverlayDemo"));
+const ZIndexDemo = lazy(() => import("./basics/ZIndexDemo"));
+const BorderRadiusDemo = lazy(() => import("./basics/BorderRadiusDemo"));
+const ElevationDemo = lazy(() => import("./basics/ElevationDemo"));
+const BackdropBlurDemo = lazy(() => import("./basics/BackdropBlurDemo"));
+const HairlineDividerDemo = lazy(() => import("./basics/HairlineDividerDemo"));
+const GradientTypesDemo = lazy(() => import("./basics/GradientTypesDemo"));
+const AspectRatioDemo = lazy(() => import("./basics/AspectRatioDemo"));
 
-import FocusRingDemo from "./motion/FocusRingDemo";
-import InteractiveStatesDemo from "./motion/InteractiveStatesDemo";
-import MicroInteractionDemo from "./motion/MicroInteractionDemo";
-import SkeletonShimmerDemo from "./motion/SkeletonShimmerDemo";
-import SpringPhysicsDemo from "./motion/SpringPhysicsDemo";
-import ScrollSnapDemo from "./motion/ScrollSnapDemo";
-import ParallaxDemo from "./motion/ParallaxDemo";
+const AppShellDemo = lazy(() => import("./layouts/AppShellDemo"));
+const HeroSectionDemo = lazy(() => import("./layouts/HeroSectionDemo"));
+const StickyHeaderDemo = lazy(() => import("./layouts/StickyHeaderDemo"));
+const CollapsibleSidebarDemo = lazy(() => import("./layouts/CollapsibleSidebarDemo"));
+const SplitScreenDemo = lazy(() => import("./layouts/SplitScreenDemo"));
+const MasonryDemo = lazy(() => import("./layouts/MasonryDemo"));
+const ContainerDemo = lazy(() => import("./layouts/ContainerDemo"));
+const ResponsiveBreakpointsDemo = lazy(() => import("./layouts/ResponsiveBreakpointsDemo"));
 
-import FontFamiliesDemo from "./typography/FontFamiliesDemo";
-import LeadingTrackingDemo from "./typography/LeadingTrackingDemo";
-import LineClampDemo from "./typography/LineClampDemo";
-import TabularNumbersDemo from "./typography/TabularNumbersDemo";
-import VisualHierarchyDemo from "./typography/VisualHierarchyDemo";
-import SemanticColorsDemo from "./typography/SemanticColorsDemo";
-import DarkModeSurfaceDemo from "./typography/DarkModeSurfaceDemo";
+const ModalDemo = lazy(() => import("./components/ModalDemo"));
+const DrawerDemo = lazy(() => import("./components/DrawerDemo"));
+const PopoverDemo = lazy(() => import("./components/PopoverDemo"));
+const TooltipDemo = lazy(() => import("./components/TooltipDemo"));
+const ToastDemo = lazy(() => import("./components/ToastDemo"));
+const AlertBannerDemo = lazy(() => import("./components/AlertBannerDemo"));
+const SkeletonDemo = lazy(() => import("./components/SkeletonDemo"));
+const EmptyStateDemo = lazy(() => import("./components/EmptyStateDemo"));
+const BreadcrumbDemo = lazy(() => import("./components/BreadcrumbDemo"));
+const CommandPaletteDemo = lazy(() => import("./components/CommandPaletteDemo"));
+const StepperDemo = lazy(() => import("./components/StepperDemo"));
+const TabsDemo = lazy(() => import("./components/TabsDemo"));
+const AccordionDemo = lazy(() => import("./components/AccordionDemo"));
+const BadgeDemo = lazy(() => import("./components/BadgeDemo"));
 
-import DarkSaasDemo from "./styles/DarkSaasDemo";
-import EditorialSwissDemo from "./styles/EditorialSwissDemo";
-import RetroTerminalDemo from "./styles/RetroTerminalDemo";
+const FocusRingDemo = lazy(() => import("./motion/FocusRingDemo"));
+const InteractiveStatesDemo = lazy(() => import("./motion/InteractiveStatesDemo"));
+const MicroInteractionDemo = lazy(() => import("./motion/MicroInteractionDemo"));
+const SkeletonShimmerDemo = lazy(() => import("./motion/SkeletonShimmerDemo"));
+const SpringPhysicsDemo = lazy(() => import("./motion/SpringPhysicsDemo"));
+const ScrollSnapDemo = lazy(() => import("./motion/ScrollSnapDemo"));
+const ParallaxDemo = lazy(() => import("./motion/ParallaxDemo"));
+
+const FontFamiliesDemo = lazy(() => import("./typography/FontFamiliesDemo"));
+const LeadingTrackingDemo = lazy(() => import("./typography/LeadingTrackingDemo"));
+const LineClampDemo = lazy(() => import("./typography/LineClampDemo"));
+const TabularNumbersDemo = lazy(() => import("./typography/TabularNumbersDemo"));
+const VisualHierarchyDemo = lazy(() => import("./typography/VisualHierarchyDemo"));
+const SemanticColorsDemo = lazy(() => import("./typography/SemanticColorsDemo"));
+const DarkModeSurfaceDemo = lazy(() => import("./typography/DarkModeSurfaceDemo"));
+
+const DarkSaasDemo = lazy(() => import("./styles/DarkSaasDemo"));
+const EditorialSwissDemo = lazy(() => import("./styles/EditorialSwissDemo"));
+const RetroTerminalDemo = lazy(() => import("./styles/RetroTerminalDemo"));
 
 /**
  * 核心映射表：TermId → 画布组件。
  * key 与 src/data/terms/*.data.ts 中的 id 严格一致。
+ *
+ * 每个画布都是 lazy(() => import(...))：代码块与挂载时机交给 TermCard 的
+ * LazyDemo（进入视口前后 400px 才拉取并挂载），首屏不为 99 个 demo 买单。
  */
-export const DEMO_REGISTRY: Record<string, ComponentType> = {
+export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> = {
   // —— v0.8 非风格实用件（8）——
   "container-queries": ContainerQueriesDemo,
   "fluid-type": FluidTypeDemo,

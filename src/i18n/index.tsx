@@ -12,7 +12,7 @@ import { flushSync } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Languages } from "lucide-react";
 import type { Locale } from "../types/glossary";
-import { LOCALES, UI_DICT } from "./dictionaries";
+import { LOCALES, dictFor, ensureDict } from "./dictionaries";
 import { ensureZhTWConverter, zhTW } from "./zhTW";
 
 interface I18nContextValue {
@@ -43,6 +43,21 @@ function initialLocale(): Locale {
   } catch {
     return "en";
   }
+}
+
+/**
+ * 提交切换前把所有异步依赖（zh-TW 转换器、ja/ko/es/fr 字典）等齐，
+ * 这样整棵树在同一拍里换掉，不会出现「半英文半日文」的中间态。
+ * 任何一块拉不到都只是回落（字典→英文、转换器→简体原样），不阻断切换。
+ */
+async function prepareSwitch(locale: Locale): Promise<void> {
+  if (locale === "zh-TW") await ensureZhTWConverter().catch(() => {});
+  await ensureDict(locale);
+}
+
+/** 首屏之前就绪：把当前语言需要的字典 / 简繁转换器先加载好，避免先渲染英文再闪一下 */
+export async function primeI18n(): Promise<void> {
+  await prepareSwitch(initialLocale());
 }
 
 /**
@@ -92,12 +107,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     (l: Locale) => {
       if (l === localeRef.current || pendingRef.current) return;
       if (reducedMotion) {
-        // zh-TW 仍需转换器就绪后再提交
-        if (l === "zh-TW") {
-          ensureZhTWConverter().then(() => applyLocale(l));
-        } else {
-          applyLocale(l);
-        }
+        void prepareSwitch(l).then(() => applyLocale(l));
         return;
       }
       pendingRef.current = l;
@@ -105,21 +115,16 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       timers.current.push(
         window.setTimeout(() => {
           if (pendingRef.current !== l) return;
-          if (l === "zh-TW") {
-            ensureZhTWConverter().then(() => {
-              if (pendingRef.current !== l) return;
-              flushSync(() => setLocaleState(l));
-              persist(l);
-              releaseAfterCommit();
-            });
-          } else {
+          void prepareSwitch(l).then(() => {
+            if (pendingRef.current !== l) return;
             flushSync(() => setLocaleState(l));
             persist(l);
             releaseAfterCommit();
-          }
+          });
         }, COVER_MS),
       );
       // 兜底：极端场景（如标签页隐藏导致 rAF/网络停摆）时强制完成切换
+      // （此时字典可能尚未到位，界面暂时回落英文，下次重渲染时自动变成译文）
       timers.current.push(
         window.setTimeout(() => {
           if (pendingRef.current === l) {
@@ -147,7 +152,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       if (locale === "zh") return zh;
       if (locale === "zh-TW") return zhTW(zh);
       if (locale === "en") return en;
-      return UI_DICT[locale]?.[en] ?? en;
+      return dictFor(locale)?.[en] ?? en;
     },
     [locale],
   );

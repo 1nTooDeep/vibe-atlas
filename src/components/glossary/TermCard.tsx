@@ -5,6 +5,7 @@ import { copyTextToClipboard } from "../../utils/clipboard";
 import { useI18n } from "../../i18n";
 import { useToast } from "../layout/ToastNotification";
 import { AnnotationBadge } from "./AnnotationBadge";
+import { LazyDemo } from "./LazyDemo";
 
 /** Fuse 命中字段 key → 双语标签 */
 const FIELD_LABELS: Record<string, [string, string]> = {
@@ -31,6 +32,12 @@ export function TermCard({ term, annotationsOn, matchedFields, inMixer, onOpenDe
   const { locale, t } = useI18n();
   const toast = useToast();
   const Demo = DEMO_REGISTRY[term.id];
+  // 没有画布（数据里漏了）或画布 chunk 拉取失败时，都退化到同一处占位
+  const demoPlaceholder = (
+    <div className="grid h-full place-items-center text-xs text-slate-400">
+      {t("Demo 施工中 🚧", "Demo under construction 🚧")}
+    </div>
+  );
 
   const copyPrompt = async () => {
     const ok = await copyTextToClipboard(term.prompts.basic);
@@ -46,11 +53,9 @@ export function TermCard({ term, annotationsOn, matchedFields, inMixer, onOpenDe
       {/* 画布：h-64 视觉演示区 */}
       <div className={`relative h-64 shrink-0 overflow-hidden border-b border-slate-100 ${term.canvasBgClass ?? "bg-slate-50"}`}>
         {Demo ? (
-          <Demo />
+          <LazyDemo Demo={Demo} fallback={demoPlaceholder} />
         ) : (
-          <div className="grid h-full place-items-center text-xs text-slate-400">
-            {t("Demo 施工中 🚧", "Demo under construction 🚧")}
-          </div>
+          demoPlaceholder
         )}
         {/* 标注层：全局开关开启时显示；关闭时 hover 卡片丝滑显现 */}
         <div

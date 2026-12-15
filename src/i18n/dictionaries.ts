@@ -1,9 +1,5 @@
 /** 语言清单与 UI 字典（ja/ko/es/fr 以英文字符串为 key，未命中回落英文） */
 import type { Locale } from "../types/glossary";
-import { DICT_JA } from "./dict-ja";
-import { DICT_KO } from "./dict-ko";
-import { DICT_ES } from "./dict-es";
-import { DICT_FR } from "./dict-fr";
 
 export interface LocaleMeta {
   code: Locale;
@@ -69,10 +65,37 @@ export const LOCALES: LocaleMeta[] = [
   },
 ];
 
-/** UI 字典：仅 ja/ko/es/fr 需要（zh 走源文、zh-TW 走 opencc、en 即 key 本身） */
-export const UI_DICT: Partial<Record<Locale, Record<string, string>>> = {
-  ja: DICT_JA,
-  ko: DICT_KO,
-  es: DICT_ES,
-  fr: DICT_FR,
+/**
+ * UI 字典：仅 ja/ko/es/fr 需要（zh 走源文、zh-TW 走 opencc、en 即 key 本身）。
+ * 四份字典合计约 150KB 源码，而绝大多数访客只用一种语言，所以按需动态加载：
+ * 首屏只带上当前语言，切换时再拉对应字典。
+ */
+const DICT_LOADERS: Partial<Record<Locale, () => Promise<Record<string, string>>>> = {
+  ja: () => import("./dict-ja").then((m) => m.DICT_JA),
+  ko: () => import("./dict-ko").then((m) => m.DICT_KO),
+  es: () => import("./dict-es").then((m) => m.DICT_ES),
+  fr: () => import("./dict-fr").then((m) => m.DICT_FR),
 };
+
+const loadedDicts = new Map<Locale, Record<string, string>>();
+
+/** 同步读取已就绪的字典（未就绪时调用方回落英文） */
+export function dictFor(locale: Locale): Record<string, string> | undefined {
+  return loadedDicts.get(locale);
+}
+
+/** 按需下载某个语言的字典；重复调用命中缓存。拉取失败时保持未就绪（界面回落英文） */
+export async function ensureDict(locale: Locale): Promise<void> {
+  const load = DICT_LOADERS[locale];
+  if (!load || loadedDicts.has(locale)) return;
+  try {
+    loadedDicts.set(locale, await load());
+  } catch {
+    // 旧页面 + 新部署导致 chunk 404 等情况：不阻断界面，下次切换会重试
+  }
+}
+
+/** 预热全部字典（语言菜单打开时调用，让点击切换即刻生效） */
+export function prefetchDicts(): void {
+  for (const locale of Object.keys(DICT_LOADERS) as Locale[]) void ensureDict(locale);
+}

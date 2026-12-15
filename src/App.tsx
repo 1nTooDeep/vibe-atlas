@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { SearchX } from "lucide-react";
 import { ALL_TERMS, TERM_MAP, TERMS_BY_MODULE } from "./data/all-terms";
@@ -14,8 +14,14 @@ import { HeroBanner } from "./components/layout/HeroBanner";
 import { ModuleIcon } from "./components/layout/ModuleIcon";
 import { TermCard } from "./components/glossary/TermCard";
 import { TermDetailModal } from "./components/glossary/TermDetailModal";
-import { VersusPanel } from "./components/glossary/VersusPanel";
 import { PromptMixerDrawer } from "./components/prompt-mixer/PromptMixerDrawer";
+import { useInWindow } from "./utils/useInWindow";
+import { ChunkBoundary } from "./components/layout/ChunkBoundary";
+
+// 对照实验室 43KB 源码 / 25 个动画舞台：挪到快被看到时再下载
+const VersusPanel = lazy(() =>
+  import("./components/glossary/VersusPanel").then((m) => ({ default: m.VersusPanel })),
+);
 
 /**
  * App 全局状态中枢：
@@ -149,7 +155,7 @@ export default function App() {
               onReset={() => setQuery("")}
             />
           ) : view === "versus" ? (
-            <VersusPanel />
+            <VersusSection />
           ) : (
             <>
               {(view === "all" ? localizedModules : [localizedModules.find((m) => m.id === view)!]).map(
@@ -165,7 +171,7 @@ export default function App() {
                   />
                 ),
               )}
-              {view === "all" && <VersusPanel />}
+              {view === "all" && <VersusSection />}
             </>
           )}
         </main>
@@ -205,6 +211,22 @@ export default function App() {
 }
 
 /* ================= 区块组件 ================= */
+
+/** 对照实验室的挂载门：滚到附近才下载并挂载，首屏不带它 */
+function VersusSection() {
+  const { ref, inWindow } = useInWindow<HTMLDivElement>(200);
+  return (
+    <div ref={ref}>
+      {inWindow && (
+        <ChunkBoundary>
+          <Suspense fallback={null}>
+            <VersusPanel />
+          </Suspense>
+        </ChunkBoundary>
+      )}
+    </div>
+  );
+}
 
 interface SectionHandlers {
   annotationsOn: boolean;

@@ -2,7 +2,7 @@ import { Check, FlaskConical, LayoutGrid, Languages, Map, Search, Tag, X } from 
 import { useEffect, useRef, useState } from "react";
 import { ALL_TERMS } from "../../data/all-terms";
 import type { ModuleMeta, ViewId } from "../../types/glossary";
-import { LOCALES } from "../../i18n/dictionaries";
+import { LOCALES, prefetchDicts } from "../../i18n/dictionaries";
 import { GITHUB_REPO_URL } from "../../config";
 import { useI18n } from "../../i18n";
 import { ModuleIcon } from "./ModuleIcon";
@@ -118,7 +118,11 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
           <div className="relative shrink-0" ref={localeBox}>
             <button
               data-testid="locale-toggle"
-              onClick={() => setLocaleOpen((o) => !o)}
+              onClick={() => {
+                // 菜单一开就预热四份字典，这样点某个语言时基本已就绪，遮罩不会多等
+                if (!localeOpen) prefetchDicts();
+                setLocaleOpen((o) => !o);
+              }}
               aria-haspopup="menu"
               aria-expanded={localeOpen}
               aria-label={t("切换语言", "Switch language")}

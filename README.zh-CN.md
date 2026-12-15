@@ -44,7 +44,7 @@ npm run check
 
 构建时先跑数据检查与类型检查（`check-data && tsc && vite build`）。`npm run check` 把这些以前只能靠肉眼盯的事变成断言：每个词条都在 `src/demos/registry.tsx` 里有画布、每个词条都有英文覆盖层、没有孤儿覆盖层或孤儿注册、配方的推荐词条都真实存在。CI 在每次 push 与 PR 都会跑（`.github/workflows/ci.yml`）。
 
-数据、Demo、应用壳三层严格分离：词条数据在 `src/data`，逐词条画布在 `src/demos`，应用壳在 `src/components`。
+数据、Demo、应用壳三层严格分离：词条数据在 `src/data`，逐词条画布在 `src/demos`，应用壳在 `src/components`。画布是惰性的：每个画布独立成 chunk，只在进入视口前后 400px 时才挂载（`LazyDemo`）；非默认语言的 UI 字典也是按需拉取。
 
 ## 部署
 
