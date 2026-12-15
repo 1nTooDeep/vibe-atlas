@@ -39,9 +39,12 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm run check
 ```
 
-The build runs the type checker first (`tsc && vite build`). The codebase separates data, demos, and the app shell: term data in `src/data`, one canvas per term in `src/demos`, the app shell in `src/components`.
+The build runs the data check and the type checker first (`check-data && tsc && vite build`). `npm run check` asserts the things a human would otherwise have to eyeball across 99 terms: every term has a canvas in `src/demos/registry.tsx`, every term has an English overlay, no orphan overlays or registrations, every recipe only references terms that exist. CI runs it on every push and pull request (`.github/workflows/ci.yml`).
+
+The codebase separates data, demos, and the app shell: term data in `src/data`, one canvas per term in `src/demos`, the app shell in `src/components`.
 
 ## Deployment
 
