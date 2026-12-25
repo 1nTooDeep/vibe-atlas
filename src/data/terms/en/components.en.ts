@@ -518,4 +518,148 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       pro: "Implement Slider: native range underneath (arrow keys free) + aria-valuenow/min/max with readable labels; thumb hit area ≥24px; dual thumbs clamped against crossing; value bubble follows the thumb; throttle linked queries at 200ms; numeric input fallback for precision.",
     },
   },
+  "card-anatomy": {
+    "group": "Card Structure & Content",
+    "cnName": "Card Anatomy",
+    "tag": "Header / body / footer",
+    "colloquialAliases": [
+      "card anatomy",
+      "card header",
+      "card footer",
+      "card padding",
+      "card layout"
+    ],
+    "oneLiner": "A header, body and footer group related information: the title explains intent, content grows, and actions stay in a stable position.",
+    "backendAnalogy": "Like a component contract: header states purpose, body is the payload, footer exposes operations.",
+    "whenToUse": "Reusable business cards, feature links, settings and article summaries.",
+    "pitfalls": "Avoid boxing every nested region; separate only where needed. Growing text must not push actions out, and never nest buttons.",
+    "anatomy": [
+      "Header: title and metadata",
+      "Body: flexible content",
+      "Footer: actions and divider",
+      "Bottom-align actions in equal-height cards"
+    ],
+    "annotations": [
+      {
+        "label": "Toggle anatomy labels",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "Actions stay stable",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "Use a header/body/footer card structure with standard padding, gap, title hierarchy and footer actions.",
+      "pro": "Build a reusable Card: title/subtitle header, flexible body, margin-top:auto footer; 16px padding and 12px gap tokens; keyboard-accessible actions without nested buttons, responsive content."
+    }
+  },
+  "metric-card": {
+    "group": "Card Structure & Content",
+    "cnName": "Metric / KPI Card",
+    "tag": "One primary number",
+    "colloquialAliases": [
+      "metric card",
+      "KPI card",
+      "stat card",
+      "dashboard metric",
+      "number tile"
+    ],
+    "oneLiner": "Lead with one number, label its meaning and units, then show change against a named baseline. Status should be clear at a glance.",
+    "backendAnalogy": "Like a metric DTO: value, unit, period, and comparison all matter.",
+    "whenToUse": "Dashboards, operational summaries and monitoring.",
+    "pitfalls": "Never convey change by color alone; up is not always good; name the comparison baseline and avoid competing primary numbers.",
+    "anatomy": [
+      "Metric label",
+      "Large tabular number + unit",
+      "Change and comparison period",
+      "Optional miniature trend"
+    ],
+    "annotations": [
+      {
+        "label": "Switch time range",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "Show units and baseline",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "Build a KPI card with a label, large tabular number, unit, trend and comparison period.",
+      "pro": "Implement a metric card with a semantic title, number and units, explicit comparison period, tabular numerals, signed and textual trend cues in addition to color, and a sparkline as supporting detail. Keep legible on small screens."
+    }
+  },
+  "selectable-card": {
+    "group": "Card Structure & Content",
+    "cnName": "Selectable Card",
+    "tag": "The whole tile is an option",
+    "colloquialAliases": [
+      "selectable card",
+      "radio card",
+      "option tile",
+      "plan selector",
+      "selected card"
+    ],
+    "oneLiner": "Turn a radio or checkbox into a full card with enough room to explain an option and a clear selected state.",
+    "backendAnalogy": "An enum with a presentation model: visible label and description, backed by a single option value.",
+    "whenToUse": "Choosing plans, templates, configuration and permissions.",
+    "pitfalls": "Distinguish choosing from navigation; don't depend on color alone. Never nest links or buttons inside a selection label.",
+    "anatomy": [
+      "Full tile hit area",
+      "Native radio / check indicator",
+      "Visible keyboard focus",
+      "Selected border plus icon"
+    ],
+    "annotations": [
+      {
+        "label": "Click to choose a plan",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "Tab and arrow keys work",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "Use selectable cards for choices: full-card targets, selected outline and radio indicator, keyboard selection.",
+      "pro": "Wrap a native radio in a card label with a named group and readable legend. Preserve arrow keys and focus-visible; use border, background, and indicator for selection, avoid nested interactive controls and stack on narrow screens."
+    }
+  },
+  "media-card": {
+    "group": "Card Structure & Content",
+    "cnName": "Media / Content Card",
+    "tag": "Cover + summary",
+    "colloquialAliases": [
+      "media card",
+      "content card",
+      "article card",
+      "product card",
+      "image card"
+    ],
+    "oneLiner": "An image with a stable ratio communicates the topic quickly; title, short summary and action complete the preview.",
+    "backendAnalogy": "A lightweight projection in an index: preview image, title, summary and link to the complete record.",
+    "whenToUse": "Articles, products, portfolios and knowledge-base entry points.",
+    "pitfalls": "Don't stretch covers; crop around the focal point, make full titles available, and use empty alt for purely decorative images.",
+    "anatomy": [
+      "Stable cover ratio",
+      "object-fit: cover",
+      "Title and secondary hierarchy",
+      "Clear action or link"
+    ],
+    "annotations": [
+      {
+        "label": "Switch the cover ratio",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "Crop without distortion",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "Create image/content cards with consistent 16:9 cover, title, summary and explicit detail link.",
+      "pro": "Build a Media Card with aspect-ratio tokens and object-fit:cover; provide appropriate alt text, readable title and excerpt with full detail available, stable sizing to prevent layout shift, responsive columns and no unnecessary nested links."
+    }
+  },
 };

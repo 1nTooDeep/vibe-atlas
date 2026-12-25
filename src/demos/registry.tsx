@@ -114,9 +114,22 @@ const RetroTerminalDemo = lazy(() => import("./styles/RetroTerminalDemo"));
  * key 与 src/data/terms/*.data.ts 中的 id 严格一致。
  *
  * 每个画布都是 lazy(() => import(...))：代码块与挂载时机交给 TermCard 的
- * LazyDemo（进入视口前后 400px 才拉取并挂载），首屏不为 99 个 demo 买单。
+ * LazyDemo（进入视口前后 400px 才拉取并挂载），首屏不为全部 demo 买单。
  */
+const CardSurfaceDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.CardSurfaceDemo })));
+const CardAnatomyDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.CardAnatomyDemo })));
+const MetricCardDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.MetricCardDemo })));
+const SelectableCardDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.SelectableCardDemo })));
+const MediaCardDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.MediaCardDemo })));
+
 export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> = {
+  // —— Card design ——
+  "card-surface-variants": CardSurfaceDemo,
+  "card-anatomy": CardAnatomyDemo,
+  "metric-card": MetricCardDemo,
+  "selectable-card": SelectableCardDemo,
+  "media-card": MediaCardDemo,
+
   // —— v0.8 非风格实用件（8）——
   "container-queries": ContainerQueriesDemo,
   "fluid-type": FluidTypeDemo,

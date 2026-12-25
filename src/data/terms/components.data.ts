@@ -876,4 +876,170 @@ zone.addEventListener("drop", (e) => {
       pro: "实现 Slider：原生 range 打底（键盘方向键天然可用）+ aria-valuenow/min/max 与可读 label；拇指热区 ≥24px；双值两拇指不可交叉（clamp 互相约束）；数值气泡跟随拇指；联动查询节流 200ms；精确值配数字输入框兜底。",
     },
   },
+  {
+    "id": "card-anatomy",
+    "moduleId": "components",
+    "group": "卡片结构与内容",
+    "enName": "Card Anatomy",
+    "cnName": "卡片解剖",
+    "tag": "标题 / 内容 / 操作",
+    "colloquialAliases": [
+      "卡片头部",
+      "卡片内容区",
+      "卡片底部",
+      "卡片间距",
+      "card anatomy"
+    ],
+    "oneLiner": "Header、body 和 footer 把一组相关信息组织成一个整体，标题定主次，内容可伸缩，主要操作位置稳定。",
+    "backendAnalogy": "像一个组件的接口契约：标题说明用途，内容是 payload，页脚是可用操作。",
+    "whenToUse": "可复用业务卡片、功能入口、设置项、文章摘要。",
+    "pitfalls": "不要每层都加边框；只在需要时分割；可增长正文不能把操作挤出；嵌套按钮不能放在外层 button 里。",
+    "anatomy": [
+      "Header：标题与辅助信息",
+      "Body：内容区与内边距",
+      "Footer：操作与分割线",
+      "等高时 footer 推到底"
+    ],
+    "annotations": [
+      {
+        "label": "开关标注查看结构",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "保持操作区域稳定",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".card { display: flex; flex-direction: column; gap: 12px; padding: 16px; }\n.card__footer { margin-top: auto; }",
+    "prompts": {
+      "basic": "使用 Header / Body / Footer 结构，标准化 padding、gap、标题层级和底部操作。",
+      "pro": "建立复用 Card 组件，header 支持 title/subtitle，body 自适应高度，footer margin-top:auto；使用 16px padding 和 12px gap token，操作不嵌套，支持键盘聚焦与响应式内容。"
+    }
+  },
+  {
+    "id": "metric-card",
+    "moduleId": "components",
+    "group": "卡片结构与内容",
+    "enName": "Metric / KPI Card",
+    "cnName": "指标卡片",
+    "tag": "一个核心数字",
+    "colloquialAliases": [
+      "数字卡片",
+      "KPI 卡片",
+      "统计卡片",
+      "看板指标",
+      "stat card",
+      "metric card"
+    ],
+    "oneLiner": "核心数字优先、标签给出含义和单位、趋势给出对比基准，扫一眼就能判断状态。",
+    "backendAnalogy": "像一个指标接口的 DTO：value、unit、period 和 comparison 缺一不可。",
+    "whenToUse": "业务大屏、运营概览、系统监控。",
+    "pitfalls": "不要只用颜色表达涨跌；涨跌不是天然好坏；百分比要明示相对基准；不要在一张小卡中塞多个竞争指标。",
+    "anatomy": [
+      "指标名称",
+      "等宽大数字 + 单位",
+      "变化量 + 对比周期",
+      "可选极简趋势线"
+    ],
+    "annotations": [
+      {
+        "label": "切换时间范围",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "关注单位与对比周期",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".metric-value { font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 650; }",
+    "prompts": {
+      "basic": "创建 KPI 卡片：标签、等宽大数字、单位、趋势及比较周期。",
+      "pro": "实现 Metric Card：语义标题、数值和单位、明确环比 period；数字 tabular-nums，涨跌用符号+文字+颜色，不用颜色单独传达；趋势线辅助而不代替实际值，小屏仍能完整阅读。"
+    }
+  },
+  {
+    "id": "selectable-card",
+    "moduleId": "components",
+    "group": "卡片结构与内容",
+    "enName": "Selectable Card",
+    "cnName": "可选卡片",
+    "tag": "整块成为选项",
+    "colloquialAliases": [
+      "选项卡片",
+      "单选卡片",
+      "选择套餐卡片",
+      "radio card",
+      "selectable tile"
+    ],
+    "oneLiner": "把单选或多选控件扩展成整张卡片，允许用标题和描述解释复杂选项，同时明确选中状态。",
+    "backendAnalogy": "像有展示模型的 enum：可见 label、描述，底层仍是唯一选项值。",
+    "whenToUse": "方案选择、套餐、模板、权限选项。",
+    "pitfalls": "选择和导航要区分；选中不仅靠颜色，提供对勾或 radio；不要在选择卡里面嵌套链接按钮。",
+    "anatomy": [
+      "整卡点击区",
+      "radio / check 状态",
+      "明确可见焦点",
+      "选中描边 + 图标"
+    ],
+    "annotations": [
+      {
+        "label": "点击选择方案",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "Tab 和方向键也能选",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".option:has(input:checked) { border-color: var(--accent); background: var(--selected-surface); }\n.option:focus-within { outline: 2px solid var(--accent); }",
+    "prompts": {
+      "basic": "把多个方案做成可选卡片：整块点击，选中描边和 radio 指示，键盘可选。",
+      "pro": "用原生 radio + label 包裹 Card，按组命名并提供可读 legend，保留键盘方向键和 focus-visible；已选态同时有描边、背景与圆形标记；不含嵌套交互，窄屏单列。"
+    }
+  },
+  {
+    "id": "media-card",
+    "moduleId": "components",
+    "group": "卡片结构与内容",
+    "enName": "Media / Content Card",
+    "cnName": "图文内容卡",
+    "tag": "封面 + 摘要",
+    "colloquialAliases": [
+      "图文卡片",
+      "文章卡片",
+      "商品卡片",
+      "封面卡片",
+      "media card",
+      "content card"
+    ],
+    "oneLiner": "用一张有统一比例的封面快速传达主题，再用标题、简短摘要与操作完成信息预览。",
+    "backendAnalogy": "像一个索引页中对象的轻量投影：preview image、title、summary 和 link 指向完整记录。",
+    "whenToUse": "文章、商品、作品集、知识库入口。",
+    "pitfalls": "封面不要强行拉伸；裁切需要保留关键主体；标题截断要允许完整查看；图片是装饰时用空 alt。",
+    "anatomy": [
+      "稳定的封面宽高比",
+      "object-fit: cover",
+      "标题与辅助信息层级",
+      "明确的操作或链接"
+    ],
+    "annotations": [
+      {
+        "label": "切换封面比例",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "图片裁切不变形",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".cover { aspect-ratio: 16 / 9; overflow: hidden; }\n.cover img { width: 100%; height: 100%; object-fit: cover; }",
+    "prompts": {
+      "basic": "实现图文卡片：统一 16:9 封面、标题、摘要、明确查看入口。",
+      "pro": "建立 Media Card，封面使用 aspect-ratio token 与 object-fit:cover，图片有合适 alt，标题优先可读、摘要限行但详情完整；固定比例避免布局跳动；网格在小屏自适应，无必要不整块套多个链接。"
+    }
+  },
 ];

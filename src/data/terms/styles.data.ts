@@ -793,4 +793,45 @@ export const STYLES_TERMS: GlossaryTerm[] = [
       pro: "实现 Pixel Art 风格：精灵用单元素 box-shadow 矩阵绘制（或 SVG shape-rendering: crispEdges）；image-rendering: pixelated；投影零模糊硬偏移；动画一律 steps() 保帧感；像素字体仅标题与数字；色板取自经典 8-bit 调色板（≤16 色）。",
     },
   },
+  {
+    "id": "card-surface-variants",
+    "moduleId": "styles",
+    "group": "卡片设计风格",
+    "enName": "Card Surface Variants",
+    "cnName": "卡片表面变体",
+    "tag": "描边 / 填充 / 悬浮",
+    "colloquialAliases": [
+      "描边卡片",
+      "无边框卡片",
+      "阴影卡片",
+      "outline card",
+      "elevated card"
+    ],
+    "oneLiner": "同样的信息和结构，可以通过描边、浅色填充或投影建立不同层级；表面风格决定信息是否浮在背景上。",
+    "backendAnalogy": "像同一个 DTO 的不同展示视图：数据没变，呈现层决定分组和层级。",
+    "whenToUse": "工具列表、首页入口、仪表盘；根据页面密度选择表面类型。",
+    "pitfalls": "同一列表不要混用多套阴影与圆角；非交互卡片不要假装可点击。",
+    "anatomy": [
+      "Outlined：1px 描边",
+      "Filled：低对比背景",
+      "Elevated：轻柔阴影",
+      "统一圆角与内边距"
+    ],
+    "annotations": [
+      {
+        "label": "切换不同表面",
+        "positionClass": "top-3 left-3"
+      },
+      {
+        "label": "保持内容与间距不变",
+        "positionClass": "bottom-3 left-3"
+      }
+    ],
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".card { border-radius: 16px; padding: 16px; }\n.outlined { border: 1px solid var(--card-border); }\n.filled { background: var(--card-fill); }\n.elevated { box-shadow: var(--card-shadow); }",
+    "prompts": {
+      "basic": "为同一张卡片设计 outlined、filled、elevated 三种表面，统一圆角与内边距。",
+      "pro": "建立 Card tokens：radius 16px、padding 16/24px、border 1px、surface 与 elevation 语义变量；描边用于密集列表，填充用于低层级分组，阴影只用于强调；维持 AA 对比度，不可点击表面无 hover 提示。"
+    }
+  },
 ];
