@@ -83,6 +83,7 @@ export default function App() {
 
   const changeView = useCallback((v: ViewId) => {
     setView(v);
+    setQuery("");
     const params = new URLSearchParams(window.location.search);
     if (v === "all") params.delete("module");
     else params.set("module", v);

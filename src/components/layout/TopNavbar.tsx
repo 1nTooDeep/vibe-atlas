@@ -1,4 +1,4 @@
-import { Check, FlaskConical, LayoutGrid, Languages, Map, Search, Tag, X } from "lucide-react";
+import { Check, ChevronDown, FlaskConical, LayoutGrid, Languages, Map, Search, Tag, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ALL_TERMS } from "../../data/all-terms";
 import type { ModuleMeta, ViewId } from "../../types/glossary";
@@ -32,6 +32,9 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
   const { locale, setLocale, t } = useI18n();
   const [localeOpen, setLocaleOpen] = useState(false);
   const localeBox = useRef<HTMLDivElement>(null);
+  const [browseOpen, setBrowseOpen] = useState(false);
+  const browseBox = useRef<HTMLElement>(null);
+  const browseToggle = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
   // 键盘捷径：「/」聚焦搜索；搜索框内 Esc 清空（弹窗打开时不拦截）
@@ -61,9 +64,28 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
     return () => document.removeEventListener("mousedown", onDown);
   }, [localeOpen]);
 
+  useEffect(() => {
+    if (!browseOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!browseBox.current?.contains(e.target as Node)) setBrowseOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setBrowseOpen(false);
+        browseToggle.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [browseOpen]);
+
   const items: { id: ViewId; label: string }[] = [
     { id: "all", label: t("全部", "All") },
-    ...modules.map((m) => ({ id: m.id as ViewId, label: `${m.no} ${m.short}` })),
+    ...modules.map((m) => ({ id: m.id as ViewId, label: `${m.no} ${locale === "zh" || locale === "zh-TW" ? m.short : m.enName}` })),
     { id: "versus", label: t("对照实验室", "Confusion Lab") },
   ];
 
@@ -73,30 +95,31 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-[#f8f9fb]/85 backdrop-blur-lg">
       <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-3 sm:px-6">
         {/* 第一行：Logo / 搜索 / 语言菜单 / 标注开关 / GitHub */}
-        <div className="flex items-center gap-3">
-          <button onClick={() => onView("all")} className="flex shrink-0 items-center gap-2.5" aria-label="回到全部">
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-3">
+          <button onClick={() => onView("all")} className="flex shrink-0 items-center gap-2.5" aria-label={t("回到全部", "Back to all terms")}>
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-900 text-sky-400 shadow-sm">
               <Map size={18} />
             </span>
-            <span className="hidden text-left sm:block">
+            <span className="text-left">
               <span className="block text-sm font-bold tracking-tight text-slate-900">VibeAtlas</span>
-              <span className="block text-[10px] leading-none text-slate-400">
+              <span className="hidden text-[10px] leading-none text-slate-400 lg:block">
                 {t("前端视觉术语图鉴", "Visual glossary for vibe coders")}
               </span>
             </span>
           </button>
 
-          <div className="relative min-w-0 flex-1">
+          <div className="relative order-last w-full min-w-0 sm:order-none sm:w-auto sm:flex-1">
             <Search size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               ref={searchRef}
+              aria-label={t("搜索术语", "Search terms")}
               value={query}
               onChange={(e) => onQuery(e.target.value)}
               placeholder={t(
-                "大白话反查：『毛玻璃』『小红点』『灰色占位』『侧边抽屉』…",
-                "Plain words: 'frosted glass' 'red dot' 'gray placeholder'…",
+                "搜索术语，或描述界面效果",
+                "Search terms or describe a UI",
               )}
-              className="w-full rounded-full border border-slate-200 bg-white py-2 pl-9 pr-20 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100"
+              className={`h-11 w-full rounded-full border border-slate-200 bg-white pl-9 text-base text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-sky-400 focus:ring-2 focus:ring-sky-100 sm:h-9 sm:text-sm ${query ? "pr-24" : "pr-4 sm:pr-10"}`}
             />
             {query === "" && (
               <kbd className="pointer-events-none absolute right-3 top-1/2 hidden h-5 w-5 -translate-y-1/2 place-items-center rounded border border-slate-200 bg-slate-50 font-mono text-[10px] text-slate-400 sm:grid">
@@ -115,7 +138,7 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
           </div>
 
           {/* 语言菜单（7 个语言区域） */}
-          <div className="relative shrink-0" ref={localeBox}>
+          <div className="relative ml-auto shrink-0 sm:ml-0" ref={localeBox}>
             <button
               data-testid="locale-toggle"
               onClick={() => {
@@ -126,14 +149,14 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
               aria-haspopup="menu"
               aria-expanded={localeOpen}
               aria-label={t("切换语言", "Switch language")}
-              className={`flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
+              className={`flex h-9 items-center gap-1 rounded-full border px-2 text-xs font-semibold sm:gap-1.5 sm:px-3 transition-colors ${
                 localeOpen
                   ? "border-sky-500 bg-sky-500/10 text-sky-700"
                   : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
               }`}
             >
-              <Languages size={13} />
-              <span className="inline-block w-8 text-center">{currentLocale.short}</span>
+              <Languages size={13} className="hidden sm:block" />
+              <span className="inline-block min-w-6 text-center sm:w-8">{currentLocale.short}</span>
             </button>
             {localeOpen && (
               <div
@@ -166,9 +189,10 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
           <button
             role="switch"
             aria-checked={annotations}
+            aria-label={t("标注", "Marks")}
             onClick={onAnnotations}
             title={t("开关全站设计标注（关闭后悬停卡片仍可查看）", "Toggle design annotations (hover a card to peek when off)")}
-            className={`flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-2 py-1.5 text-xs font-medium sm:gap-2 sm:px-3 transition-colors ${
               annotations
                 ? "border-sky-600 bg-sky-600 text-white shadow-sm"
                 : "border-slate-200 bg-white text-slate-500 hover:border-slate-300"
@@ -197,22 +221,73 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
           </a>
         </div>
 
-        {/* 第二行：模块导航（横向滚动，右缘渐隐提示溢出） */}
+        {/* 窄屏：显式目录入口，完整展示所有模块，不需要横向滑动 */}
+        <nav ref={browseBox} className="relative lg:hidden" aria-label={t("模块导航", "Module navigation")}>
+          <button
+            ref={browseToggle}
+            type="button"
+            onClick={() => setBrowseOpen((open) => !open)}
+            aria-expanded={browseOpen}
+            aria-controls="mobile-module-list"
+            className="flex min-h-11 w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-sm shadow-sm"
+          >
+            <LayoutGrid size={17} className="shrink-0 text-sky-600" />
+            <span className="shrink-0 font-semibold text-slate-900">{t("目录", "Browse")}</span>
+            <span className="min-w-0 flex-1 truncate border-l border-slate-200 pl-2.5 text-slate-500">
+              {query.trim() ? t("搜索结果", "Search results") : items.find((item) => item.id === view)?.label}
+            </span>
+            <ChevronDown size={16} className={`shrink-0 text-slate-500 transition-transform ${browseOpen ? "rotate-180" : ""}`} />
+          </button>
+          <div
+            id="mobile-module-list"
+            hidden={!browseOpen}
+            className={`absolute inset-x-0 top-full z-20 mt-2 max-h-[min(60dvh,28rem)] grid-cols-2 gap-1 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-xl ${browseOpen ? "grid" : "hidden"}`}
+          >
+            {items.map((item) => {
+              const meta = modules.find((m) => m.id === item.id);
+              const active = !query.trim() && view === item.id;
+              const count = item.id === "all" ? ALL_TERMS.length : COUNTS[item.id];
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => {
+                    setBrowseOpen(false);
+                    onView(item.id);
+                    browseToggle.current?.focus({ preventScroll: true });
+                  }}
+                  className={`flex min-h-14 min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors ${active ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-700 hover:bg-sky-50"}`}
+                >
+                  <span className={`shrink-0 ${active ? "text-sky-400" : "text-slate-400"}`}>
+                    {meta ? <ModuleIcon name={meta.icon} size={16} /> : item.id === "versus" ? <FlaskConical size={16} /> : <LayoutGrid size={16} />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words text-sm font-medium leading-tight">{item.label}</span>
+                    {count !== undefined && (
+                      <span className={`mt-0.5 block text-[11px] tabular-nums ${active ? "text-white/70" : "text-slate-400"}`}>{t(`${count} 个术语`, `${count} terms`)}</span>
+                    )}
+                  </span>
+                  {active && count === undefined && <Check size={14} className="shrink-0 text-sky-400" />}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        {/* 宽屏：全部模块直接可见 */}
         <nav
-          className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-0.5"
+          className="hidden flex-wrap gap-1.5 pb-0.5 lg:flex"
           aria-label={t("模块导航", "Module navigation")}
-          style={{
-            maskImage: "linear-gradient(to right, black calc(100% - 32px), transparent)",
-            WebkitMaskImage: "linear-gradient(to right, black calc(100% - 32px), transparent)",
-          }}
         >
           {items.map((item) => {
-            const active = view === item.id;
+            const active = !query.trim() && view === item.id;
             const count = item.id in COUNTS ? COUNTS[item.id] : undefined;
             const meta = modules.find((m) => m.id === item.id);
             return (
               <button
                 key={item.id}
+                aria-current={active ? "page" : undefined}
                 onClick={() => onView(item.id)}
                 className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
