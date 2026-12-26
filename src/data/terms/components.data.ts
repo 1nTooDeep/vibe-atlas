@@ -1042,4 +1042,113 @@ zone.addEventListener("drop", (e) => {
       "pro": "建立 Media Card，封面使用 aspect-ratio token 与 object-fit:cover，图片有合适 alt，标题优先可读、摘要限行但详情完整；固定比例避免布局跳动；网格在小屏自适应，无必要不整块套多个链接。"
     }
   },
+  {
+    "id": "ego-network",
+    "moduleId": "components",
+    "enName": "Ego Network / Node Inspector",
+    "group": "网络图探索",
+    "cnName": "一跳邻域与节点检查器",
+    "tag": "点一个站，看它连着谁",
+    "colloquialAliases": [
+      "节点关系图",
+      "选中节点看邻居",
+      "一跳邻域",
+      "节点详情",
+      "ego network",
+      "node inspector"
+    ],
+    "oneLiner": "点选站点，保留全图位置，只突出直接相连的站点与线路；下方检查器列出邻居。",
+    "whenToUse": "排查某个服务的直接依赖，或查看人物、车站的局部联系。",
+    "pitfalls": "一跳邻居不等于所有可达节点。不要在选中时重新布局，也不要把变淡的节点删掉。",
+    "anatomy": [
+      "固定布局",
+      "选中节点双圈",
+      "一跳边高亮",
+      "邻居清单"
+    ],
+    "annotations": [
+      {
+        "label": "点站点查看邻居",
+        "positionClass": "top-2 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "做一张一跳邻域图：点选节点突出直接邻居，下方列出名字。",
+      "pro": "在固定坐标上渲染节点与无向边。点击或键盘激活节点后根据真实边计算一跳邻居，保留其余节点作背景，用双圈标出焦点并同步更新可读的邻居清单。"
+    },
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".node[aria-pressed=true] circle { stroke-width: 3; }\n.edge[data-incident=false] { stroke: #d5dbe1; }"
+  },
+  {
+    "id": "clustered-network",
+    "moduleId": "components",
+    "enName": "Clustered Graph",
+    "group": "网络图探索",
+    "cnName": "可折叠分组图",
+    "tag": "从车站退到行政区",
+    "colloquialAliases": [
+      "按组折叠节点",
+      "聚合关系图",
+      "超级节点",
+      "簇图",
+      "聚类图"
+    ],
+    "oneLiner": "把同区车站折叠成一个组节点；组间仍相连，连线上的数字表示合并了多少条跨区线路。",
+    "whenToUse": "先看大图的分区和跨区联系，再展开查看组内有哪些成员。",
+    "pitfalls": "组间连线数不包含组内边。务必解释分组依据，避免把手工分类说成算法发现的社群。",
+    "anatomy": [
+      "组节点与成员数",
+      "跨组边计数",
+      "展开与收起",
+      "固定分组依据"
+    ],
+    "annotations": [
+      {
+        "label": "展开组内车站",
+        "positionClass": "top-2 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "给网络图增加按行政区折叠与展开，保留跨组边和真实连线数量。",
+      "pro": "按明确的成员分组生成组节点；只聚合跨组边，在线上标注数量。展开时显示原始节点与所有边，用同一组颜色和标签维持位置感，保留键盘可达的切换控件。"
+    },
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".group-node { fill: white; stroke-width: 3; }\n.bundled-link { stroke-width: 3.5; }"
+  },
+  {
+    "id": "graph-minimap",
+    "moduleId": "components",
+    "enName": "Graph Minimap",
+    "group": "网络图探索",
+    "cnName": "图导航缩略图",
+    "tag": "放大局部，不丢方向",
+    "colloquialAliases": [
+      "图缩略导航",
+      "全局与局部",
+      "视口框",
+      "小地图",
+      "网络鸟瞰"
+    ],
+    "oneLiner": "主视图放大局部，缩略图始终显示整个网络；切换地区时，缩略图上的框随视窗移动。",
+    "whenToUse": "节点很多、必须放大读标签，却又需要知道当前区域在全图中的位置。",
+    "pitfalls": "缩略图不是第二张独立布局。两者必须共享坐标；视口框要反映实际可见范围，而非装饰。",
+    "anatomy": [
+      "固定全局坐标",
+      "局部视窗",
+      "全图缩略图",
+      "同步视口框"
+    ],
+    "annotations": [
+      {
+        "label": "切换地区移动视窗",
+        "positionClass": "top-2 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "做网络图的全局与局部视图，切换地区时同步移动缩略图视口框。",
+      "pro": "复用同一组节点坐标和边渲染两张 SVG。主图使用由相机状态定义的 viewBox，缩略图使用全图 viewBox 并绘制相机矩形。提供键盘可操作的分区导航，窄屏也保留可读标签。"
+    },
+    "canvasBgClass": "bg-slate-50",
+    "cssSnippet": ".main-view { aspect-ratio: 5 / 2; }\n.viewport-frame { fill: #06b6d41c; stroke: #0e7490; }"
+  },
 ];

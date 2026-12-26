@@ -116,6 +116,9 @@ const RetroTerminalDemo = lazy(() => import("./styles/RetroTerminalDemo"));
  * 每个画布都是 lazy(() => import(...))：代码块与挂载时机交给 TermCard 的
  * LazyDemo（进入视口前后 400px 才拉取并挂载），首屏不为全部 demo 买单。
  */
+const EgoNetworkDemo = lazy(() => import("./components/NetworkPatterns").then((m) => ({ default: m.EgoNetworkDemo })));
+const ClusteredNetworkDemo = lazy(() => import("./components/NetworkPatterns").then((m) => ({ default: m.ClusteredNetworkDemo })));
+const GraphMinimapDemo = lazy(() => import("./components/NetworkPatterns").then((m) => ({ default: m.GraphMinimapDemo })));
 const CardSurfaceDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.CardSurfaceDemo })));
 const CardAnatomyDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.CardAnatomyDemo })));
 const MetricCardDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.MetricCardDemo })));
@@ -129,6 +132,9 @@ export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> =
   "metric-card": MetricCardDemo,
   "selectable-card": SelectableCardDemo,
   "media-card": MediaCardDemo,
+  "ego-network": EgoNetworkDemo,
+  "clustered-network": ClusteredNetworkDemo,
+  "graph-minimap": GraphMinimapDemo,
 
   // —— v0.8 非风格实用件（8）——
   "container-queries": ContainerQueriesDemo,

@@ -662,4 +662,99 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       "pro": "Build a Media Card with aspect-ratio tokens and object-fit:cover; provide appropriate alt text, readable title and excerpt with full detail available, stable sizing to prevent layout shift, responsive columns and no unnecessary nested links."
     }
   },
+  "ego-network": {
+    "group": "Network Exploration",
+    "cnName": "Ego Network / Node Inspector",
+    "tag": "Who connects to this node?",
+    "colloquialAliases": [
+      "network graph",
+      "node and edge graph",
+      "one-hop neighbors",
+      "ego network",
+      "node inspector",
+      "focus and context"
+    ],
+    "oneLiner": "Select a station to highlight its immediate neighbors without moving the network. The inspector lists exactly which stops are connected.",
+    "whenToUse": "Inspect a service's direct dependencies, a person's immediate contacts, or a station's connections.",
+    "pitfalls": "One hop is not the entire reachable network. Don't relayout on selection or remove the rest of the map.",
+    "anatomy": [
+      "Stable node positions",
+      "Double-ring focus",
+      "Incident edges emphasized",
+      "Neighbor list"
+    ],
+    "annotations": [
+      {
+        "label": "Select a station",
+        "positionClass": "top-2 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "Draw a one-hop ego network. Select a node to highlight its direct neighbors and list their names.",
+      "pro": "Use stable coordinates and an explicit undirected edge list. On pointer or keyboard selection, derive immediate neighbors from those edges; keep unrelated nodes visible, mark the focus with a double ring, and update a readable neighbor list."
+    }
+  },
+  "clustered-network": {
+    "group": "Network Exploration",
+    "cnName": "Clustered Graph",
+    "tag": "Stops → districts",
+    "colloquialAliases": [
+      "cluster graph",
+      "grouped network",
+      "collapse nodes",
+      "edge bundling",
+      "aggregate graph"
+    ],
+    "oneLiner": "Collapse stations into district nodes. Each district shows its member count; a link between districts is labeled with the number of original cross-district tracks.",
+    "whenToUse": "Reveal the structure of a busy graph before expanding it to inspect the individual members.",
+    "pitfalls": "Exclude internal links from cross-group counts. Explain the grouping rule; a predefined district is not an algorithmically discovered community.",
+    "anatomy": [
+      "Group nodes and sizes",
+      "Cross-group link counts",
+      "Expand/collapse control",
+      "Explicit grouping rule"
+    ],
+    "annotations": [
+      {
+        "label": "Expand the districts",
+        "positionClass": "top-2 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "Add district-level collapse and expansion to a network, preserving cross-group links and their true counts.",
+      "pro": "Group nodes by a stated membership field. Aggregate only cross-group edges, labeling each with its multiplicity. Expansion restores the original nodes and all edges; retain the group's color and offer a keyboard-accessible control."
+    }
+  },
+  "graph-minimap": {
+    "group": "Network Exploration",
+    "cnName": "Graph Minimap",
+    "tag": "Keep your bearings",
+    "colloquialAliases": [
+      "network map",
+      "graph overview",
+      "minimap",
+      "overview and detail",
+      "viewport rectangle",
+      "pan graph"
+    ],
+    "oneLiner": "The main view zooms into a region while a tiny map keeps the entire network visible. Move between districts and its viewport frame follows.",
+    "whenToUse": "Keep orientation when the graph is too large to read without zooming or panning.",
+    "pitfalls": "The overview is not a second layout. Use the same world coordinates and draw the actual camera extent, not a decorative rectangle.",
+    "anatomy": [
+      "Shared coordinates",
+      "Zoomed viewport",
+      "Whole-network overview",
+      "Synchronized viewport frame"
+    ],
+    "annotations": [
+      {
+        "label": "Move the viewport",
+        "positionClass": "top-2 left-3"
+      }
+    ],
+    "prompts": {
+      "basic": "Build an overview-and-detail network graph. Switching regions should move the minimap's viewport frame.",
+      "pro": "Render the same nodes and edges twice. Set the main SVG viewBox from a camera rectangle and draw that rectangle in a full-world minimap. Provide keyboard-operable region controls and keep labels readable on phones."
+    }
+  },
 };
