@@ -236,6 +236,13 @@ interface SectionHandlers {
   onToggleMixer: (id: string) => void;
 }
 
+/** A wide-only group can fill two half-width slots instead of leaving empty columns. */
+function demoGridClass(terms: GlossaryTerm[]) {
+  const onlyLarge = terms.some((term) => term.demoSize === "wide") &&
+    terms.every((term) => term.demoSize && term.demoSize !== "compact");
+  return `grid gap-5 md:grid-cols-2 ${onlyLarge ? "xl:grid-cols-4" : "xl:grid-cols-3"}`;
+}
+
 /** 模块区块：按 group 渐近式二级分组（如 3.1 / 3.2 小节） */
 function ModuleSection({
   meta,
@@ -291,7 +298,7 @@ function ModuleSection({
             <span className="h-px flex-1 bg-slate-200/80 dark:bg-white/10" />
             <span className="text-[10px] tabular-nums text-slate-400">{items.length}</span>
           </div>
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className={demoGridClass(items)}>
             {items.map((term) => (
               <TermCard
                 key={term.id}
@@ -350,7 +357,7 @@ function SearchResults({
           </p>
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className={demoGridClass(results.map(({ term }) => term))}>
           {results.map((r) => (
             <TermCard
               key={r.term.id}

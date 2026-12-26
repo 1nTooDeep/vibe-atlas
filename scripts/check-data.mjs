@@ -69,6 +69,9 @@ const REQUIRED_TEXT = ["group", "enName", "cnName", "tag", "oneLiner", "whenToUs
 const REQUIRED_LIST = ["colloquialAliases", "anatomy", "annotations"];
 for (const term of ALL_TERMS) {
   if (!isKebab(term.id)) fail(`${term.id}: id 必须是 kebab-case（与 demo 文件名、URL hash 一致）`);
+  if (term.demoSize !== undefined && !["compact", "wide", "showcase"].includes(term.demoSize)) {
+    fail(`${term.id}: 未知 demoSize=${term.demoSize}`);
+  }
   for (const field of REQUIRED_TEXT) {
     if (typeof term[field] !== "string" || term[field].trim() === "") fail(`${term.id}: 字段 ${field} 为空`);
   }

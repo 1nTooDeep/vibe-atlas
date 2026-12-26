@@ -24,6 +24,8 @@ export interface AnnotationPoint {
   positionClass: string; // 例如 "top-3 left-3"
 }
 
+export type DemoSize = "compact" | "wide" | "showcase";
+
 export interface GlossaryTerm {
   id: string; // 全局唯一 ID，与 demos/registry.tsx 的 key 严格一致
   moduleId: ModuleId;
@@ -39,6 +41,8 @@ export interface GlossaryTerm {
   pitfalls: string; // 避坑指南（告诉用户何时不要用，防止 AI 滥用）
   anatomy: string[]; // 核心视觉特征清单
   annotations: AnnotationPoint[]; // 画布上的蓝色呼吸圆点标注
+  /** Preferred responsive canvas footprint (default: compact). */
+  demoSize?: DemoSize;
   canvasBgClass?: string; // 画布容器默认背景类
   cssSnippet?: string; // 核心 CSS / Tailwind 实现参考
   prompts: {

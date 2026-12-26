@@ -600,6 +600,7 @@ export const COMPONENTS_TERMS: GlossaryTerm[] = [
   },
   {
     id: "data-table",
+    demoSize: "wide",
     moduleId: "components",
     group: G_FORM,
     enName: "Data Table",
@@ -1044,6 +1045,7 @@ zone.addEventListener("drop", (e) => {
   },
   {
     "id": "ego-network",
+    "demoSize": "wide",
     "moduleId": "components",
     "enName": "Ego Network / Node Inspector",
     "group": "网络图探索",
@@ -1081,6 +1083,7 @@ zone.addEventListener("drop", (e) => {
   },
   {
     "id": "clustered-network",
+    "demoSize": "wide",
     "moduleId": "components",
     "enName": "Clustered Graph",
     "group": "网络图探索",
@@ -1117,6 +1120,7 @@ zone.addEventListener("drop", (e) => {
   },
   {
     "id": "graph-minimap",
+    "demoSize": "showcase",
     "moduleId": "components",
     "enName": "Graph Minimap",
     "group": "网络图探索",

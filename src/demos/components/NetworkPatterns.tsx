@@ -37,9 +37,9 @@ function useStations(): Dot[] {
 }
 
 function Frame({ code, title, children }: { code: string; title: string; children: ReactNode }) {
-  return <div className="flex h-full flex-col justify-center px-3 pt-10 pb-2 text-slate-800">
-    <div className="mx-auto flex w-full max-w-[350px] min-w-0 flex-col overflow-hidden rounded-xl border border-slate-300 bg-[#fcfcf8] shadow-sm">
-      <div className="flex items-center gap-2 border-b border-slate-200 px-2.5 py-1.5 text-[10px] font-semibold">
+  return <div className="flex h-full min-h-0 flex-col [justify-content:safe_center] overflow-y-auto px-3 pt-10 pb-2 sm:px-6 text-slate-800">
+    <div className="mx-auto flex w-full max-w-[740px] min-w-0 shrink-0 flex-col overflow-hidden rounded-xl border border-slate-300 bg-[#fcfcf8] shadow-sm">
+      <div className="flex items-center gap-2 border-b border-slate-200 px-2.5 py-1.5 text-[clamp(10px,1.9cqw,14px)] font-semibold">
         <span className="font-mono tracking-wider text-teal-700">{code}</span>
         <span className="h-3 border-l border-slate-300" />{title}
       </div>{children}
@@ -52,7 +52,7 @@ function Diagram({ dots, links = tracks, active, neighbors, onSelect, view = `0 
   onSelect?: (id: string) => void; view?: string; mini?: boolean; children?: ReactNode;
 }) {
   const byId = new Map(dots.map(n => [n.id, n]));
-  return <svg viewBox={view} className={mini ? "h-full w-full" : view === `0 0 ${W} ${H}` ? "h-[122px] w-full" : "mx-auto block aspect-[5/2] w-full max-w-[305px]"} aria-hidden={onSelect ? undefined : true}>
+  return <svg viewBox={view} className={mini ? "h-full w-full" : view === `0 0 ${W} ${H}` ? "h-[clamp(122px,36cqw,280px)] w-full" : "mx-auto block h-[clamp(122px,36cqw,280px)] w-full"} aria-hidden={onSelect ? undefined : true}>
     {links.map(({ a, b, count }) => {
       const n = byId.get(a)!, m = byId.get(b)!;
       const near = !neighbors || a === active || b === active;
@@ -90,7 +90,7 @@ export function EgoNetworkDemo() {
   const adjacent = TRACKS.filter(e => e.includes(id)).map(e => e[0] === id ? e[1] : e[0]);
   return <Frame code="NET / 01" title={t("一跳邻域", "One-hop neighborhood")}>
     <Diagram dots={dots} active={id} neighbors={new Set(adjacent)} onSelect={v => setId(v as StationId)}/>
-    <div aria-live="polite" className="border-t border-slate-200 bg-white px-3 py-1.5 text-[10px] leading-snug">
+    <div aria-live="polite" className="border-t border-slate-200 bg-white px-3 py-1.5 text-[clamp(10px,1.9cqw,14px)] leading-snug">
       <strong className="text-xs">{t(n.zh, n.en)}</strong>
       <span className="ml-2 text-slate-500">{adjacent.length} {t("个直接邻居", "direct neighbors")}</span>
       <div className="text-slate-700">{adjacent.map(key => { const s = stations.get(key)!; return t(s.zh, s.en); }).join(" · ")}</div>
@@ -112,9 +112,9 @@ export function ClusteredNetworkDemo() {
   return <Frame code="NET / 02" title={t("行政区聚合", "District aggregation")}>
     <Diagram dots={expanded ? members : groups} links={expanded ? tracks : [...bundles.values()]} />
     <div className="flex items-center justify-between gap-1 border-t border-slate-200 bg-white px-2.5 py-1">
-      <span aria-live="polite" className="text-[10px] leading-snug text-slate-600">{expanded ? t("8 站 · 11 条连线", "8 stops · 11 links") : t("3 区 · 2 束跨区连线", "3 districts · 2 bundles")}</span>
+      <span aria-live="polite" className="text-[clamp(10px,1.9cqw,14px)] leading-snug text-slate-600">{expanded ? t("8 站 · 11 条连线", "8 stops · 11 links") : t("3 区 · 2 束跨区连线", "3 districts · 2 bundles")}</span>
       <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}
-        className={`min-h-9 shrink-0 rounded-lg bg-slate-900 px-2 text-[10px] font-semibold text-white ${focusClass}`}>
+        className={`min-h-11 shrink-0 rounded-lg bg-slate-900 px-2 text-[clamp(10px,1.9cqw,14px)] font-semibold text-white ${focusClass}`}>
         {expanded ? t("折叠行政区", "Collapse districts") : t("展开车站", "Expand stops")}
       </button>
     </div>
@@ -130,14 +130,14 @@ export function GraphMinimapDemo() {
   return <Frame code="NET / 03" title={t("全局与局部", "Overview + detail")}>
     <div className="bg-slate-50"><Diagram dots={dots} view={`${camera.x} ${camera.y} 160 64`} /></div>
     <div className="flex items-center justify-between gap-1 border-t border-slate-200 bg-white px-2 py-1">
-      <div className="h-9 w-[90px] shrink-0 rounded border border-slate-200 bg-slate-50">
+      <div className="h-[clamp(36px,9cqw,64px)] w-[clamp(90px,22cqw,160px)] shrink-0 rounded border border-slate-200 bg-slate-50">
         <Diagram mini dots={dots}>
           <rect x={camera.x + 1.5} y={camera.y + 1.5} width="157" height="61" fill="#06b6d41c" stroke="#0e7490" strokeWidth="4" />
         </Diagram>
       </div>
       <div className="flex items-center" role="group" aria-label={t("移动视窗", "Move viewport")}>
         {regions.map((r, i) => <button key={i} type="button" aria-pressed={i === index} onClick={() => setIndex(i)}
-          className={`min-h-9 rounded-md px-2 text-[10px] font-semibold ${focusClass} ${i === index ? "bg-cyan-800 text-white" : "text-slate-600 hover:bg-slate-100"}`}>{r}</button>)}
+          className={`min-h-11 rounded-md px-2 text-[clamp(10px,1.9cqw,14px)] font-semibold ${focusClass} ${i === index ? "bg-cyan-800 text-white" : "text-slate-600 hover:bg-slate-100"}`}>{r}</button>)}
       </div>
     </div>
   </Frame>;

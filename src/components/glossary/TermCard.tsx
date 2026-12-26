@@ -1,11 +1,10 @@
-import { ArrowRight, Check, Copy, Plus, Search } from "lucide-react";
-import { DEMO_REGISTRY } from "../../demos/registry";
+import { ArrowRight, Check, Copy, Maximize2, Plus, Search } from "lucide-react";
+import { useState } from "react";
 import type { GlossaryTerm } from "../../types/glossary";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import { useI18n } from "../../i18n";
 import { useToast } from "../layout/ToastNotification";
-import { AnnotationBadge } from "./AnnotationBadge";
-import { LazyDemo } from "./LazyDemo";
+import { DemoStage, ExpandedDemo, DEMO_LAYOUT } from "./DemoStage";
 
 /** Fuse 命中字段 key → 双语标签 */
 const FIELD_LABELS: Record<string, [string, string]> = {
@@ -31,13 +30,9 @@ interface Props {
 export function TermCard({ term, annotationsOn, matchedFields, inMixer, onOpenDetail, onToggleMixer }: Props) {
   const { locale, t } = useI18n();
   const toast = useToast();
-  const Demo = DEMO_REGISTRY[term.id];
-  // 没有画布（数据里漏了）或画布 chunk 拉取失败时，都退化到同一处占位
-  const demoPlaceholder = (
-    <div className="grid h-full place-items-center text-xs text-slate-400">
-      {t("Demo 施工中 🚧", "Demo under construction 🚧")}
-    </div>
-  );
+  const size = term.demoSize ?? "compact";
+  const layout = DEMO_LAYOUT[size];
+  const [expanded, setExpanded] = useState(false);
 
   const copyPrompt = async () => {
     const ok = await copyTextToClipboard(term.prompts.basic);
@@ -49,23 +44,17 @@ export function TermCard({ term, annotationsOn, matchedFields, inMixer, onOpenDe
   };
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgb(15_23_42/0.10)]">
-      {/* 画布：h-64 视觉演示区 */}
-      <div className={`relative h-64 shrink-0 overflow-hidden border-b border-slate-100 ${term.canvasBgClass ?? "bg-slate-50"}`}>
-        {Demo ? (
-          <LazyDemo Demo={Demo} fallback={demoPlaceholder} />
-        ) : (
-          demoPlaceholder
-        )}
-        {/* 标注层：全局开关开启时显示；关闭时 hover 卡片丝滑显现 */}
-        <div
-          className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${annotationsOn ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
-        >
-          {term.annotations.map((a) => (
-            <AnnotationBadge key={a.label} point={a} />
-          ))}
+    <article data-term-id={term.id} data-demo-size={size} className={`group min-w-0 flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04)] transition-shadow duration-200 hover:shadow-[0_12px_40px_rgb(15_23_42/0.10)] ${layout.span}`}>
+      {size !== "compact" && (
+        <div className="flex min-w-0 items-center justify-between gap-2 border-b border-slate-100 bg-white px-4 py-2">
+          <span className="text-[11px] font-medium text-slate-500">{size === "showcase" ? t("完整演示", "Showcase") : t("宽幅演示", "Wide demo")}</span>
+          <button type="button" onClick={() => setExpanded(true)} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-sky-600">
+            <Maximize2 size={14} /> {t("展开演示", "Expand demo")}
+          </button>
         </div>
-      </div>
+      )}
+      <DemoStage term={term} annotationsOn={annotationsOn} className={`${layout.height} shrink-0 border-b border-slate-100`} />
+      {expanded && <ExpandedDemo term={term} annotationsOn={annotationsOn} onClose={() => setExpanded(false)} />}
 
       {/* 文本区：点击打开拆解详情 */}
       <div className="flex cursor-pointer flex-1 flex-col gap-3 p-5" onClick={onOpenDetail}>

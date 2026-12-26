@@ -111,6 +111,7 @@ export interface GlossaryTerm {
   pitfalls: string;
   anatomy: string[];
   annotations: AnnotationPoint[];
+  demoSize?: "compact" | "wide" | "showcase"; // 默认 compact，复杂组件按需声明
   canvasBgClass?: string;
   cssSnippet?: string;
   prompts: { basic: string; pro: string };

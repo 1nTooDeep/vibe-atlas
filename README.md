@@ -15,6 +15,7 @@ VibeAtlas teaches those words with working demos instead of definitions. Every t
 ## What's inside
 
 - 107 terms in six modules: basics, visual styles, layouts, components, motion, typography. Each one has a demo you can poke at: inspect a station’s neighbors, collapse a network into districts, pan a graph with a minimap, or open a modal.
+- Responsive demo footprints: compact (default), wide (two columns), and showcase (full row). Wide and showcase demos support an expanded interactive view.
 - Breathing annotation badges on every canvas. Toggle them globally from the navbar, or hover a card to peek.
 - Plain-word search. Type "毛玻璃", "frosted glass", "the red dot", or "灰色占位" and get the term, plus a note on which field matched.
 - A backend analogy on every term: elevation is a call stack, optimistic UI is write-cache-before-commit, a combobox is a WHERE clause wearing a form field.
