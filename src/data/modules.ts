@@ -1,73 +1,87 @@
 import type { ModuleId, ModuleMeta } from "../types/glossary";
 
-/** 6 大模块元信息（顺序即「从微观基元到宏观布局再到动态交互」的阅读顺序） */
+/** Eight modules, ordered from foundations to application patterns. */
 export const MODULES: ModuleMeta[] = [
   {
-    id: "basics",
-    no: "01",
-    short: "基元",
-    name: "基础视觉基元",
-    enName: "Basics",
-    icon: "Square",
-    subtitle: "圆角 · 间距 · 遮罩 · 分割线",
-    description:
-      "最底层也最高频的『描述词』。拖动滑块实时改数值，建立你对圆角、海拔、透明度的手感——写 Prompt 时能直接报数。",
+    "id": "basics",
+    "no": "01",
+    "short": "基础设计",
+    "name": "基础设计",
+    "enName": "Basics",
+    "icon": "Square",
+    "subtitle": "圆角 · 间距 · 阴影 · 遮罩",
+    "description": "基础设计基元，直觉理解尺寸、空间、颜色及层级。"
   },
   {
-    id: "styles",
-    no: "02",
-    short: "风格",
-    name: "流行视觉风格",
-    enName: "Styles",
-    icon: "Sparkles",
-    subtitle: "24 种当下最流行的风格",
-    description:
-      "写 Prompt 时直接点名风格，比『好看点』『高级感』精准一百倍。每个画布都可以摸。",
+    "id": "styles",
+    "no": "02",
+    "short": "视觉风格",
+    "name": "视觉风格",
+    "enName": "Styles",
+    "icon": "Sparkles",
+    "subtitle": "玻璃拟态 · Bento · 视觉风格",
+    "description": "用可交互画布理解风格语言，写 Prompt 时直接点名。"
   },
   {
-    id: "layouts",
-    no: "03",
-    short: "布局",
-    name: "页面布局与骨架",
-    enName: "Layouts",
-    icon: "LayoutTemplate",
-    subtitle: "外壳 · 主从 · 吸顶 · 瀑布流",
-    description:
-      "页面的骨骼。迷你线框图配 Desktop / Mobile 切换，看清断点之间的形态变化。",
+    "id": "layouts",
+    "no": "03",
+    "short": "布局与导航",
+    "name": "布局与导航",
+    "enName": "Layout & Nav",
+    "icon": "LayoutTemplate",
+    "subtitle": "页面骨架 · 侧栏 · 选项卡 · 导航",
+    "description": "从页面骨架到导航和响应式布局，让复杂页面有清晰的方向感。"
   },
   {
-    id: "components",
-    no: "04",
-    short: "组件",
-    name: "高频交互组件",
-    enName: "Components",
-    icon: "Blocks",
-    subtitle: "弹窗 · 反馈 · 表单 · 表格",
-    description:
-      "后端同学最高频刚需区。画布里的每个组件都能真实点击触发——分不清的，点开试。",
+    "id": "components",
+    "no": "04",
+    "short": "通用组件",
+    "name": "通用组件",
+    "enName": "Components",
+    "icon": "Blocks",
+    "subtitle": "弹窗 · 表单 · 卡片 · 选择控件",
+    "description": "常见应用界面的可复用控件，每个示例都可以实际操作。"
   },
   {
-    id: "motion",
-    no: "05",
-    short: "动效",
-    name: "微交互与状态反馈",
-    enName: "Motion",
-    icon: "MousePointerClick",
-    subtitle: "四态 · 弹簧 · 流式 · 视差",
-    description:
-      "让界面『活』起来的词汇表。点名动效类型 + 曲线参数，AI 输出的手感立刻不一样。",
+    "id": "workflow",
+    "no": "05",
+    "short": "数据与工作流",
+    "name": "数据与工作流",
+    "enName": "Data & Workflow",
+    "icon": "Network",
+    "subtitle": "表格 · 指标 · 网络图 · 任务流程",
+    "description": "用表格、关系图和时间轴理解信息、依赖与任务进度。"
   },
   {
-    id: "typography",
-    no: "06",
-    short: "字排",
-    name: "字体排版与色彩",
-    enName: "Typography",
-    icon: "Type",
-    subtitle: "字体 · 语义色 · 对比度",
-    description:
-      "文字与色彩的秩序感。字号、字重、灰度三个杠杆，比加边框加底色高级得多。",
+    "id": "motion",
+    "no": "06",
+    "short": "动效与反馈",
+    "name": "动效与反馈",
+    "enName": "Motion & Feedback",
+    "icon": "MousePointerClick",
+    "subtitle": "状态 · 加载 · 提示 · 过渡",
+    "description": "让用户知道系统在做什么、结果如何，以及下一步可以做什么。"
   },
+  {
+    "id": "typography",
+    "no": "07",
+    "short": "字体与色彩",
+    "name": "字体与色彩",
+    "enName": "Type & Color",
+    "icon": "Type",
+    "subtitle": "字体 · 语义色 · 对比度",
+    "description": "建立清晰的文本层级、数字可读性与色彩语义。"
+  },
+  {
+    "id": "ai-native",
+    "no": "08",
+    "short": "AI 原生交互",
+    "name": "AI 原生交互",
+    "enName": "AI-native UI",
+    "icon": "Bot",
+    "subtitle": "对话 · 流式输出 · 工具调用 · 审批",
+    "description": "为 AI 应用设计可理解、可控制、可追踪的交互。"
+  }
 ];
 
 export const MODULE_MAP = Object.fromEntries(

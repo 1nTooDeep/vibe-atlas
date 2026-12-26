@@ -360,4 +360,97 @@ section { scroll-margin-top: 72px; }`,
       pro: "实现 Container Queries：外层 container-type: inline-size（可加 container-name）；@container 断点驱动卡片堆叠/横排/隐藏次要信息三档形态；组件不读视口宽度，放侧栏或主区都自适应；Tailwind v4 用 @container 与 @min-* 工具类；与视口媒体查询分工：视口管页面骨架，容器管组件形态。",
     },
   },
+  {
+    id: "command-palette",
+    moduleId: "layouts",
+    group: "导航与页面定位",
+    enName: "Command Palette / Cmd+K",
+    cnName: "全局命令面板",
+    tag: "键盘流效率入口",
+    colloquialAliases: ["cmdk", "快捷键搜索框", "命令面板", "按快捷键弹出来的全局快速搜索框", "Ctrl+K"],
+    oneLiner:
+      "按 Cmd/Ctrl+K 唤出的全局快速搜索框：用纯键盘完成页面跳转、执行操作或搜索数据——现代效率应用和开发工具的标配。",
+    backendAnalogy:
+      "一个聚合所有操作的 fuzzy 搜索 API：输入即查询，回车即执行，把整个应用的命令空间索引起来。",
+    whenToUse: "工具型产品、后台、文档站的快捷操作中枢；操作多于 10 个时价值陡增。",
+    pitfalls:
+      "快捷键要与浏览器/输入法避开；面板内要有键盘上下选择 + 回车执行；别把它做成第二个设置页。",
+    anatomy: ["Cmd/Ctrl+K 全局唤起", "模糊搜索 + 分组结果", "↑↓ 选择 · 回车执行 · Esc 关闭", "最近使用置顶"],
+    annotations: [
+      { label: "点按钮或 Cmd+K", positionClass: "top-3 left-3" },
+      { label: "↑↓ 选择回车执行", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-100",
+    cssSnippet: `.palette-mask { position: fixed; inset: 0;
+  background: rgb(2 6 23 / .45); }
+.palette {
+  width: min(560px, 92vw);
+  box-shadow: 0 24px 60px rgb(2 6 23 / .3);
+}`,
+    prompts: {
+      basic:
+        "实现 Command Palette：Cmd/Ctrl+K 唤起，顶部搜索框 + 分组命令列表，Esc 关闭。",
+      pro: "实现 Command Palette：全局 keydown 监听 Cmd/Ctrl+K（输入框聚焦时不触发）；遮罩 + 居中面板 spring 入场；模糊搜索分组（页面/操作/最近使用），↑↓ 循环选择、回车执行、Esc 关闭；选中项 aria-activedescendant；面板关闭后焦点归还触发器。",
+    },
+  },
+  {
+    id: "breadcrumb",
+    moduleId: "layouts",
+    group: "导航与页面定位",
+    enName: "Breadcrumb",
+    cnName: "面包屑",
+    tag: "层级路径导航",
+    colloquialAliases: ["面包屑导航", "路径导航", "当前位置", "首页/用户管理/编辑资料 那一串路径"],
+    oneLiner:
+      "『首页 / 用户管理 / 编辑资料』那一串路径：清晰告知用户当前在层级结构中的位置，并允许一键跳回任意上级目录。",
+    backendAnalogy:
+      "URL 路由表的可视化：/a/b/c 一目了然，且每段可点击跳转。",
+    whenToUse: "层级 ≥ 3 的站点：文档、后台、电商分类。",
+    pitfalls: "层级 ≤ 2 时面包屑是噪音；中间层级过多要折叠省略。",
+    anatomy: ["层级路径 + / 分隔", "当前页高亮不可点", "过长折叠省略", "常配返回按钮"],
+    annotations: [
+      { label: "点击回退层级", positionClass: "top-3 left-3" },
+      { label: "当前级不可点", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.crumbs a { color: #64748b; }
+.crumbs [aria-current] { color: #0f172a; font-weight: 600; }`,
+    prompts: {
+      basic:
+        "实现面包屑导航：首页 / 分类 / 详情，当前页高亮不可点击。",
+      pro: "实现 Breadcrumb：分隔符用 chevron 图标；超过 4 级自动折叠中间项为省略号（点击展开下拉）；当前级 aria-current=page 且不可点；移动端只显示 上一级 / 当前 两级；配合 sticky header 下方固定。",
+    },
+  },
+  {
+    id: "tabs",
+    moduleId: "layouts",
+    group: "导航与页面定位",
+    enName: "Tabs",
+    cnName: "选项卡",
+    tag: "同层内容切换",
+    colloquialAliases: ["标签页", "页签", "切换栏", "tab切换"],
+    oneLiner:
+      "把同一层级的几块内容收进一行标签，点击切换、节省纵向空间。",
+    backendAnalogy:
+      "同一资源的多个视图（概览/日志/配置）：数据同源，视角切换。",
+    whenToUse: "详情页多视图、设置分组、代码示例多语言。",
+    pitfalls:
+      "超过 6 个改用下拉；别嵌套 Tabs（Tabs 里再放 Tabs）；选中的 Tab 内容懒加载要留高度防跳。",
+    anatomy: ["选中态下划线/胶囊", "键盘 ←→ 可切换", "内容区等高", "可带计数徽标"],
+    annotations: [
+      { label: "点击切换内容", positionClass: "top-3 left-3" },
+      { label: "指示线滑动跟随", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.tab[aria-selected="true"] {
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #0f172a;
+}`,
+    prompts: {
+      basic:
+        "实现 Tabs 选项卡：三个标签，选中态底部 2px 指示线，切换内容平滑过渡。",
+      pro: "实现 Tabs：role=tablist 语义 + 键盘左右键切换；选中指示线用 layoutId 动画滑动（magic line）；内容切换 150ms 淡入；各 tab 内容高度不同时容器平滑过渡；标签支持图标 + 徽标数。",
+    },
+  },
 ];

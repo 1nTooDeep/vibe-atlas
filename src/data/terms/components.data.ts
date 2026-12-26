@@ -1,7 +1,6 @@
 import type { GlossaryTerm } from "../../types/glossary";
 
 const G_OVERLAY = "浮层与弹窗";
-const G_STATUS = "状态反馈与加载";
 const G_NAV = "导航与高频功能件";
 const G_FORM = "表单控件与数据选择";
 
@@ -148,264 +147,6 @@ export const COMPONENTS_TERMS: GlossaryTerm[] = [
       basic:
         "给图标按钮加 Tooltip：悬停 300ms 后显示深色小气泡提示，支持上下翻转。",
       pro: "实现 Tooltip 组件：hover/focus 300ms 延迟出现，离场立即消失；带 8px 小箭头，边缘自动翻转；纯文字、不可交互；触屏降级为长按或忽略；文本用 role=tooltip + aria-describedby 关联。",
-    },
-  },
-  {
-    id: "skeleton",
-    moduleId: "components",
-    group: G_STATUS,
-    enName: "Skeleton",
-    cnName: "骨架屏",
-    tag: "灰色占位轮廓",
-    colloquialAliases: ["骨架图", "灰色占位", "数据没加载出来前的灰色占位条", "占位屏"],
-    oneLiner:
-      "API 请求（Pending）期间，用与真实内容排版一致的灰色方块先行占位：缓解用户焦虑，也避免加载完页面突然『跳动（CLS）』。",
-    backendAnalogy:
-      "接口返回前先渲染表结构（schema）：字段位置先占住，数据到了按位填入。",
-    whenToUse: "列表、卡片、文章等结构可预期的首次加载。",
-    pitfalls: "结构不可预期时别硬画；超过 3 秒的等待要给出说明或取消选项。",
-    anatomy: ["形状模拟真实内容", "低对比灰底", "扫光 shimmer 微动", "出现即被真实内容替换"],
-    annotations: [
-      { label: "切换 加载/完成", positionClass: "top-3 left-3" },
-      { label: "结构预演", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `.skeleton {
-  border-radius: 8px;
-  background: #e9edf3;
-  overflow: hidden;
-}
-.skeleton::after {
-  content: "";
-  background: linear-gradient(90deg, transparent, #fff8, transparent);
-  animation: shimmer 1.6s infinite;
-}`,
-    prompts: {
-      basic:
-        "列表加载时显示骨架屏：灰色头像圆 + 两行文字条，带扫光动画。",
-      pro: "实现 Skeleton 组件族：avatar/title/text/media 四种形状可组合；扫光 1.6s 循环并尊重 prefers-reduced-motion（退化为呼吸透明度）；数据到达后 150ms 交叉淡入替换骨架；骨架布局与真实内容像素级对齐。",
-    },
-    versusGroup: "loading-state",
-  },
-  {
-    id: "toast",
-    moduleId: "components",
-    group: G_STATUS,
-    enName: "Toast / Snackbar",
-    cnName: "轻提示",
-    tag: "自动消失小条",
-    colloquialAliases: ["轻提示", "小提示条", "snackbar", "右上角飘出来几秒后自动消失的提示"],
-    oneLiner:
-      "角落弹出、几秒后自动消失的非阻断式操作结果反馈：『保存成功』『已复制』——不占用用户任何点击操作。",
-    backendAnalogy:
-      "fire-and-forget 消息：发完就走，不阻塞主流程，也不需要用户回执。",
-    whenToUse: "复制成功、保存完成、删除已撤销类轻反馈。",
-    pitfalls:
-      "别堆太多（队列限 3 条）；重要到必须确认的信息请用 Modal/Alert；别挡主 CTA。",
-    anatomy: ["屏幕角落堆叠", "2.5~4s 自动消失", "图标 + 单行文案", "可选撤销按钮"],
-    annotations: [
-      { label: "点按钮触发", positionClass: "top-3 left-3" },
-      { label: "底部自动消失", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-slate-100",
-    cssSnippet: `.toast {
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgb(2 6 23 / .18);
-  animation: toast-in .25s cubic-bezier(.21, 1.02, .73, 1);
-}`,
-    prompts: {
-      basic:
-        "实现 Toast 通知：底部居中弹出，2.5 秒自动消失，带滑入动画。",
-      pro: "实现 Toast 系统：堆叠上限 3 条、FIFO；进场 spring 滑入、退场下沉淡出；可悬停暂停倒计时；成功/错误/信息三态配色；aria-live=polite 播报；全局单例 API（toast.success(...)）。",
-    },
-    versusGroup: "transient-feedback",
-  },
-  {
-    id: "alert-banner",
-    moduleId: "components",
-    group: G_STATUS,
-    enName: "Alert / Callout / Banner",
-    cnName: "警告横幅 / 提示块",
-    tag: "常驻状态横条",
-    colloquialAliases: ["警告条", "横幅通知", "公告条", "页面里一直挂着的彩色提醒框"],
-    oneLiner:
-      "常驻在页面顶部或表单上方的持久性通知（如『API Key 即将过期』）：不自动消失，需要用户明确阅读或手动关闭。",
-    backendAnalogy:
-      "服务降级公告页：事故没解除就一直挂着，用户每次请求都能看到。",
-    whenToUse: "系统维护公告、表单校验失败汇总、存储额度告警。",
-    pitfalls:
-      "全站常驻横幅会挤占视口高度（压缩 sticky 头部）；别拿它做营销弹窗。",
-    anatomy: ["通栏或区块顶部", "语义色底（10% 透明度）", "常驻 + 手动关闭", "图标强化语义"],
-    annotations: [
-      { label: "常驻不自动消失", positionClass: "top-3 left-3" },
-      { label: "必须手动关闭", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `.banner {
-  border: 1px solid rgb(245 158 11 / .3);
-  background: rgb(245 158 11 / .08);
-  color: #92400e;
-  border-radius: 10px;
-}`,
-    prompts: {
-      basic:
-        "页面顶部加一条警告横幅（Alert Banner）：琥珀色语义底、图标、手动关闭按钮。",
-      pro: "实现 Alert Banner：语义四态（info/success/warning/error）配色体系（8% 底 + 30% 边 + 深色文字）；常驻显示直至用户关闭或状态解除；关闭有记忆（本次会话不再出现）；出现在 sticky 导航下方并支持多条堆叠。",
-    },
-    versusGroup: "transient-feedback",
-  },
-  {
-    id: "empty-state",
-    moduleId: "components",
-    group: G_STATUS,
-    enName: "Empty State",
-    cnName: "空状态",
-    tag: "有温度的空白页",
-    colloquialAliases: ["空页面", "无数据页", "列表没数据时中间那块引导画面"],
-    oneLiner:
-      "数据库返回 [] 时，别只显示一片白或冷冰冰的『无数据』：放一个柔和图标 + 友好说明 + 引导创建按钮（『暂无项目，点击新建第一个』）。",
-    backendAnalogy:
-      "返回 204 空响应时附带的 OPTIONS 提示：告诉你下一步能做什么。",
-    whenToUse: "首次使用、搜索无结果、筛选后为空、权限不足。",
-    pitfalls:
-      "只写『暂无数据』等于浪费一次教学机会；插画风格要与全站统一。",
-    anatomy: ["小插图/图标", "一句人话解释", "主行动按钮", "辅助说明链接"],
-    annotations: [
-      { label: "插图 + 引导文案", positionClass: "top-3 left-3" },
-      { label: "行动按钮别缺席", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `.empty { text-align: center; padding: 48px 24px; }
-.empty .art { width: 96px; opacity: .85; }`,
-    prompts: {
-      basic: "做一个空状态页：居中插图 + 『还没有项目』+ 引导创建按钮。",
-      pro: "实现 Empty State 组件：插图 + 主文案 + 次级解释 + 主 CTA『新建项目』+ 辅助『导入数据』链接；针对 首次使用/搜索无结果/筛选为空 三种语境提供差异化文案；空态卡片维持与有数据时相同的高度避免跳动。",
-    },
-  },
-  {
-    id: "command-palette",
-    moduleId: "components",
-    group: G_NAV,
-    enName: "Command Palette / Cmd+K",
-    cnName: "全局命令面板",
-    tag: "键盘流效率入口",
-    colloquialAliases: ["cmdk", "快捷键搜索框", "命令面板", "按快捷键弹出来的全局快速搜索框", "Ctrl+K"],
-    oneLiner:
-      "按 Cmd/Ctrl+K 唤出的全局快速搜索框：用纯键盘完成页面跳转、执行操作或搜索数据——现代效率应用和开发工具的标配。",
-    backendAnalogy:
-      "一个聚合所有操作的 fuzzy 搜索 API：输入即查询，回车即执行，把整个应用的命令空间索引起来。",
-    whenToUse: "工具型产品、后台、文档站的快捷操作中枢；操作多于 10 个时价值陡增。",
-    pitfalls:
-      "快捷键要与浏览器/输入法避开；面板内要有键盘上下选择 + 回车执行；别把它做成第二个设置页。",
-    anatomy: ["Cmd/Ctrl+K 全局唤起", "模糊搜索 + 分组结果", "↑↓ 选择 · 回车执行 · Esc 关闭", "最近使用置顶"],
-    annotations: [
-      { label: "点按钮或 Cmd+K", positionClass: "top-3 left-3" },
-      { label: "↑↓ 选择回车执行", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-slate-100",
-    cssSnippet: `.palette-mask { position: fixed; inset: 0;
-  background: rgb(2 6 23 / .45); }
-.palette {
-  width: min(560px, 92vw);
-  box-shadow: 0 24px 60px rgb(2 6 23 / .3);
-}`,
-    prompts: {
-      basic:
-        "实现 Command Palette：Cmd/Ctrl+K 唤起，顶部搜索框 + 分组命令列表，Esc 关闭。",
-      pro: "实现 Command Palette：全局 keydown 监听 Cmd/Ctrl+K（输入框聚焦时不触发）；遮罩 + 居中面板 spring 入场；模糊搜索分组（页面/操作/最近使用），↑↓ 循环选择、回车执行、Esc 关闭；选中项 aria-activedescendant；面板关闭后焦点归还触发器。",
-    },
-  },
-  {
-    id: "breadcrumb",
-    moduleId: "components",
-    group: G_NAV,
-    enName: "Breadcrumb",
-    cnName: "面包屑",
-    tag: "层级路径导航",
-    colloquialAliases: ["面包屑导航", "路径导航", "当前位置", "首页/用户管理/编辑资料 那一串路径"],
-    oneLiner:
-      "『首页 / 用户管理 / 编辑资料』那一串路径：清晰告知用户当前在层级结构中的位置，并允许一键跳回任意上级目录。",
-    backendAnalogy:
-      "URL 路由表的可视化：/a/b/c 一目了然，且每段可点击跳转。",
-    whenToUse: "层级 ≥ 3 的站点：文档、后台、电商分类。",
-    pitfalls: "层级 ≤ 2 时面包屑是噪音；中间层级过多要折叠省略。",
-    anatomy: ["层级路径 + / 分隔", "当前页高亮不可点", "过长折叠省略", "常配返回按钮"],
-    annotations: [
-      { label: "点击回退层级", positionClass: "top-3 left-3" },
-      { label: "当前级不可点", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `.crumbs a { color: #64748b; }
-.crumbs [aria-current] { color: #0f172a; font-weight: 600; }`,
-    prompts: {
-      basic:
-        "实现面包屑导航：首页 / 分类 / 详情，当前页高亮不可点击。",
-      pro: "实现 Breadcrumb：分隔符用 chevron 图标；超过 4 级自动折叠中间项为省略号（点击展开下拉）；当前级 aria-current=page 且不可点；移动端只显示 上一级 / 当前 两级；配合 sticky header 下方固定。",
-    },
-  },
-  {
-    id: "stepper",
-    moduleId: "components",
-    group: G_NAV,
-    enName: "Stepper",
-    cnName: "步骤条",
-    tag: "分步流程导航",
-    colloquialAliases: ["步骤条", "流程条", "分步表单", "1填资料2校验3完成的流程条"],
-    oneLiner:
-      "把一个长表单拆分成多个步骤：『1. 填资料 → 2. 校验 → 3. 完成』，明确告知当前进度和剩余步骤。",
-    backendAnalogy:
-      "状态机的可视化：每个步骤是一个状态节点，只能按边推进/回退，不能跳到未满足前置条件的状态。",
-    whenToUse: "注册向导、结算流程、多步配置——步骤 ≥ 3 且有先后依赖时。",
-    pitfalls:
-      "步骤超过 5 个改用分页表单；已完成步骤要允许点回修改；别把必填校验全堆到最后一步。",
-    anatomy: ["编号圆点 + 连接线", "当前/已完成/未到 三态", "可点击回退已完成步", "底部 上一步/下一步"],
-    annotations: [
-      { label: "点击 下一步 推进", positionClass: "top-3 left-3" },
-      { label: "已完成步可点回", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `.step-dot[aria-current] { background: #0f172a; color: #fff; }
-.step-line {
-  height: 2px;
-  background: linear-gradient(to right,
-    #0f172a var(--done), #e2e8f0 var(--done));
-}`,
-    prompts: {
-      basic:
-        "做一个三步 Stepper：填资料 → 校验 → 完成，当前步高亮，已完成步可点击回退。",
-      pro: "实现 Stepper：编号圆点 + 渐变连接线表达进度；三态样式（done/current/upcoming）；点击已完成步骤回退，未到步骤禁用；每步内容切换用 150ms 淡入；底部 上一步/下一步 按钮带禁用态；aria-current=step 标注当前步。",
-    },
-  },
-  {
-    id: "tabs",
-    moduleId: "components",
-    group: G_NAV,
-    enName: "Tabs",
-    cnName: "选项卡",
-    tag: "同层内容切换",
-    colloquialAliases: ["标签页", "页签", "切换栏", "tab切换"],
-    oneLiner:
-      "把同一层级的几块内容收进一行标签，点击切换、节省纵向空间。",
-    backendAnalogy:
-      "同一资源的多个视图（概览/日志/配置）：数据同源，视角切换。",
-    whenToUse: "详情页多视图、设置分组、代码示例多语言。",
-    pitfalls:
-      "超过 6 个改用下拉；别嵌套 Tabs（Tabs 里再放 Tabs）；选中的 Tab 内容懒加载要留高度防跳。",
-    anatomy: ["选中态下划线/胶囊", "键盘 ←→ 可切换", "内容区等高", "可带计数徽标"],
-    annotations: [
-      { label: "点击切换内容", positionClass: "top-3 left-3" },
-      { label: "指示线滑动跟随", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `.tab[aria-selected="true"] {
-  color: #0f172a;
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 #0f172a;
-}`,
-    prompts: {
-      basic:
-        "实现 Tabs 选项卡：三个标签，选中态底部 2px 指示线，切换内容平滑过渡。",
-      pro: "实现 Tabs：role=tablist 语义 + 键盘左右键切换；选中指示线用 layoutId 动画滑动（magic line）；内容切换 150ms 淡入；各 tab 内容高度不同时容器平滑过渡；标签支持图标 + 徽标数。",
     },
   },
   {
@@ -598,40 +339,6 @@ export const COMPONENTS_TERMS: GlossaryTerm[] = [
       pro: "实现对照演示：左列 Switch 翻转即时切换卡片明暗（模拟 PATCH 即时生效，带 150ms 过渡）；右列 Checkbox 勾选多项后点 [应用] 才批量生效（提交前可反悔）；两列标注生效时机文案；Switch 用 role=switch + aria-checked，Checkbox 保留原生语义。",
     },
   },
-  {
-    id: "data-table",
-    demoSize: "wide",
-    moduleId: "components",
-    group: G_FORM,
-    enName: "Data Table",
-    cnName: "专业数据表格",
-    tag: "后端灵魂组件",
-    colloquialAliases: ["数据表格", "表格规范", "企业级表格", "可滚动表格"],
-    oneLiner:
-      "后端灵魂组件：吸顶表头、等宽数字右对齐、行悬停显操作、文本单行省略、固定操作列——五个关键词决定表格的专业度。",
-    backendAnalogy:
-      "SELECT 结果集的专业渲染：列宽稳定（tabular-nums）、长文本截断（LIMIT 语义）、行级操作收敛在固定列。",
-    whenToUse: "一切管理后台的数据列表；列 ≥ 4 或需要横向滚动时尤其重要。",
-    pitfalls:
-      "长表格手机端必须包 overflow-x-auto；数字列右对齐否则无法对比；行操作过多改 Dropdown Menu 收敛。",
-    anatomy: ["吸顶表头（sticky）", "等宽数字右对齐", "行悬停显操作", "文本单行省略", "固定操作列"],
-    annotations: [
-      { label: "在框内上下滚动", positionClass: "top-3 left-3" },
-      { label: "表头吸顶不滚走", positionClass: "top-3 right-3" },
-      { label: "悬停行看操作", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `.table-head { position: sticky; top: 0; background: #f8fafc; }
-.num { text-align: right;
-  font-variant-numeric: tabular-nums; }
-.row:hover .actions { opacity: 1; }
-.table-wrap { overflow: auto; } /* 手机端必包 */`,
-    prompts: {
-      basic:
-        "实现数据表格：吸顶表头、数值列 tabular-nums 右对齐、行悬停显示操作按钮、长文本省略。",
-      pro: "实现专业 Data Table：容器 overflow-auto 包裹（手机不撑爆）；表头 sticky top-0 + 底边阴影；数值列 tabular-nums 右对齐；行悬停淡入 编辑/删除 操作（操作列固定右侧）；名称列 truncate 单行省略悬停看全文；行 hover bg-slate-50；空态与加载态齐备。",
-    },
-  },
 
   {
     id: "carousel",
@@ -664,66 +371,6 @@ export const COMPONENTS_TERMS: GlossaryTerm[] = [
     prompts: {
       basic: "做一个 3 张内容的轮播：左右箭头 + 可点击圆点，scroll-snap 滑动，自动播放 5s 一张且 hover 暂停。",
       pro: "实现 Carousel：scroll-snap-type: x mandatory + 每屏 scroll-snap-align: center；箭头与圆点均可键盘聚焦，aria-label 报『第 x / n 张』；自动播放 5s，hover / focus-within / prefers-reduced-motion 暂停，并提供显式暂停按钮；支持触摸拖拽；关键信息放第一张。",
-    },
-  },
-  {
-    id: "infinite-scroll",
-    moduleId: "components",
-    group: G_STATUS,
-    enName: "Infinite Scroll",
-    cnName: "无限滚动",
-    tag: "滚不到底的列表",
-    colloquialAliases: ["无限滚动", "瀑布流加载", "滚动加载更多", "虚拟列表"],
-    oneLiner: "滚近底部就自动追加下一页；配合虚拟列表只渲染视口内的行，一万条也不卡。",
-    backendAnalogy: "就是游标分页的前端形态：每次带上一页最后的 id 取下一批；虚拟列表则是只 SELECT 视口窗口那几行。",
-    whenToUse: "信息流、日志流、商品列表；目标明确『找东西』的场景改用分页。",
-    pitfalls: "页脚永远到不了——放『加载更多』按钮兜底；返回时恢复滚动位置；长列表必须虚拟化否则 DOM 爆炸。",
-    anatomy: ["IntersectionObserver 哨兵元素", "cursor 追加分页", "加载中骨架行", "虚拟窗口只渲染可见行"],
-    annotations: [
-      { label: "滚到底自动追加", positionClass: "top-3 left-3" },
-      { label: "哨兵元素触发加载", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `const io = new IntersectionObserver(([e]) => {
-  if (e.isIntersecting) loadNextCursor();
-});
-io.observe(sentinelEl);
-/* 虚拟化: 只渲染 scrollTop 窗口内的行 */`,
-    prompts: {
-      basic: "给日志流加无限滚动：IntersectionObserver 哨兵滚近底部自动加载下一页，加载中显示骨架行。",
-      pro: "实现 Infinite Scroll：cursor 分页（带上页最后 id），IntersectionObserver rootMargin 200px 提前触发；加载中插入 3 行骨架；到底显示『没有更多』；保留『加载更多』按钮兜底键盘用户；返回时恢复滚动位置；超过 500 行启用虚拟列表只渲染视口窗口。",
-    },
-  },
-  {
-    id: "progress-indicators",
-    moduleId: "components",
-    group: G_STATUS,
-    enName: "Progress Indicators",
-    cnName: "进度指示",
-    tag: "还要等多久",
-    colloquialAliases: ["进度条", "加载圈", "转圈", "百分比进度"],
-    oneLiner: "能算出百分比用进度条（determinate），算不出用转圈（indeterminate）——选错会让等待显得更漫长。",
-    backendAnalogy: "像任务的 metrics：有 total 就报 percentage，没有就报 heartbeat；别让调用方对着黑盒干等。",
-    whenToUse: "上传 / 导出 / 构建用进度条；网络请求、未知耗时用 spinner 或骨架屏。",
-    pitfalls: "假进度条（永远卡 99%）比转圈更败好感；超过 10s 的等待给取消入口；spinner 别小于 16px。",
-    anatomy: ["determinate：0→100% 进度条", "indeterminate：循环动画", "百分比文字同步", "长任务可取消"],
-    annotations: [
-      { label: "已知总量 → 进度条", positionClass: "top-3 left-3" },
-      { label: "未知耗时 → 转圈", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `/* determinate */
-<progress value={pct} max={100} />
-/* indeterminate: 循环位移 */
-.spinner {
-  border: 2px solid #e2e8f0;
-  border-top-color: #0ea5e9;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}`,
-    prompts: {
-      basic: "给导出功能加进度反馈：已知总量用 0→100% 进度条 + 百分比文字，未知耗时用 spinner。",
-      pro: "实现 Progress Indicators：determinate 用 role=progressbar + aria-valuenow 同步百分比，宽度动画 200ms linear；indeterminate 用 ≥16px spinner 或骨架屏；超过 10s 提供取消按钮；完成态给对勾 + 结果摘要；禁止卡在 99% 的假进度；reduced-motion 用静态百分比文字。",
     },
   },
   {
@@ -919,48 +566,6 @@ zone.addEventListener("drop", (e) => {
     }
   },
   {
-    "id": "metric-card",
-    "moduleId": "components",
-    "group": "卡片结构与内容",
-    "enName": "Metric / KPI Card",
-    "cnName": "指标卡片",
-    "tag": "一个核心数字",
-    "colloquialAliases": [
-      "数字卡片",
-      "KPI 卡片",
-      "统计卡片",
-      "看板指标",
-      "stat card",
-      "metric card"
-    ],
-    "oneLiner": "核心数字优先、标签给出含义和单位、趋势给出对比基准，扫一眼就能判断状态。",
-    "backendAnalogy": "像一个指标接口的 DTO：value、unit、period 和 comparison 缺一不可。",
-    "whenToUse": "业务大屏、运营概览、系统监控。",
-    "pitfalls": "不要只用颜色表达涨跌；涨跌不是天然好坏；百分比要明示相对基准；不要在一张小卡中塞多个竞争指标。",
-    "anatomy": [
-      "指标名称",
-      "等宽大数字 + 单位",
-      "变化量 + 对比周期",
-      "可选极简趋势线"
-    ],
-    "annotations": [
-      {
-        "label": "切换时间范围",
-        "positionClass": "top-3 left-3"
-      },
-      {
-        "label": "关注单位与对比周期",
-        "positionClass": "bottom-3 left-3"
-      }
-    ],
-    "canvasBgClass": "bg-slate-50",
-    "cssSnippet": ".metric-value { font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 650; }",
-    "prompts": {
-      "basic": "创建 KPI 卡片：标签、等宽大数字、单位、趋势及比较周期。",
-      "pro": "实现 Metric Card：语义标题、数值和单位、明确环比 period；数字 tabular-nums，涨跌用符号+文字+颜色，不用颜色单独传达；趋势线辅助而不代替实际值，小屏仍能完整阅读。"
-    }
-  },
-  {
     "id": "selectable-card",
     "moduleId": "components",
     "group": "卡片结构与内容",
@@ -1044,115 +649,44 @@ zone.addEventListener("drop", (e) => {
     }
   },
   {
-    "id": "ego-network",
-    "demoSize": "wide",
-    "moduleId": "components",
-    "enName": "Ego Network / Node Inspector",
-    "group": "网络图探索",
-    "cnName": "一跳邻域与节点检查器",
-    "tag": "点一个站，看它连着谁",
+    "id": "card-surface-variants",
+    moduleId: "components",
+    group: "卡片结构与内容",
+    "enName": "Card Surface Variants",
+    "cnName": "卡片表面变体",
+    "tag": "描边 / 填充 / 悬浮",
     "colloquialAliases": [
-      "节点关系图",
-      "选中节点看邻居",
-      "一跳邻域",
-      "节点详情",
-      "ego network",
-      "node inspector"
+      "描边卡片",
+      "无边框卡片",
+      "阴影卡片",
+      "outline card",
+      "elevated card"
     ],
-    "oneLiner": "点选站点，保留全图位置，只突出直接相连的站点与线路；下方检查器列出邻居。",
-    "whenToUse": "排查某个服务的直接依赖，或查看人物、车站的局部联系。",
-    "pitfalls": "一跳邻居不等于所有可达节点。不要在选中时重新布局，也不要把变淡的节点删掉。",
+    "oneLiner": "同样的信息和结构，可以通过描边、浅色填充或投影建立不同层级；表面风格决定信息是否浮在背景上。",
+    "backendAnalogy": "像同一个 DTO 的不同展示视图：数据没变，呈现层决定分组和层级。",
+    "whenToUse": "工具列表、首页入口、仪表盘；根据页面密度选择表面类型。",
+    "pitfalls": "同一列表不要混用多套阴影与圆角；非交互卡片不要假装可点击。",
     "anatomy": [
-      "固定布局",
-      "选中节点双圈",
-      "一跳边高亮",
-      "邻居清单"
+      "Outlined：1px 描边",
+      "Filled：低对比背景",
+      "Elevated：轻柔阴影",
+      "统一圆角与内边距"
     ],
     "annotations": [
       {
-        "label": "点站点查看邻居",
-        "positionClass": "top-2 left-3"
-      }
-    ],
-    "prompts": {
-      "basic": "做一张一跳邻域图：点选节点突出直接邻居，下方列出名字。",
-      "pro": "在固定坐标上渲染节点与无向边。点击或键盘激活节点后根据真实边计算一跳邻居，保留其余节点作背景，用双圈标出焦点并同步更新可读的邻居清单。"
-    },
-    "canvasBgClass": "bg-slate-50",
-    "cssSnippet": ".node[aria-pressed=true] circle { stroke-width: 3; }\n.edge[data-incident=false] { stroke: #d5dbe1; }"
-  },
-  {
-    "id": "clustered-network",
-    "demoSize": "wide",
-    "moduleId": "components",
-    "enName": "Clustered Graph",
-    "group": "网络图探索",
-    "cnName": "可折叠分组图",
-    "tag": "从车站退到行政区",
-    "colloquialAliases": [
-      "按组折叠节点",
-      "聚合关系图",
-      "超级节点",
-      "簇图",
-      "聚类图"
-    ],
-    "oneLiner": "把同区车站折叠成一个组节点；组间仍相连，连线上的数字表示合并了多少条跨区线路。",
-    "whenToUse": "先看大图的分区和跨区联系，再展开查看组内有哪些成员。",
-    "pitfalls": "组间连线数不包含组内边。务必解释分组依据，避免把手工分类说成算法发现的社群。",
-    "anatomy": [
-      "组节点与成员数",
-      "跨组边计数",
-      "展开与收起",
-      "固定分组依据"
-    ],
-    "annotations": [
+        "label": "切换不同表面",
+        "positionClass": "top-3 left-3"
+      },
       {
-        "label": "展开组内车站",
-        "positionClass": "top-2 left-3"
+        "label": "保持内容与间距不变",
+        "positionClass": "bottom-3 left-3"
       }
     ],
-    "prompts": {
-      "basic": "给网络图增加按行政区折叠与展开，保留跨组边和真实连线数量。",
-      "pro": "按明确的成员分组生成组节点；只聚合跨组边，在线上标注数量。展开时显示原始节点与所有边，用同一组颜色和标签维持位置感，保留键盘可达的切换控件。"
-    },
     "canvasBgClass": "bg-slate-50",
-    "cssSnippet": ".group-node { fill: white; stroke-width: 3; }\n.bundled-link { stroke-width: 3.5; }"
-  },
-  {
-    "id": "graph-minimap",
-    "demoSize": "showcase",
-    "moduleId": "components",
-    "enName": "Graph Minimap",
-    "group": "网络图探索",
-    "cnName": "图导航缩略图",
-    "tag": "放大局部，不丢方向",
-    "colloquialAliases": [
-      "图缩略导航",
-      "全局与局部",
-      "视口框",
-      "小地图",
-      "网络鸟瞰"
-    ],
-    "oneLiner": "主视图放大局部，缩略图始终显示整个网络；切换地区时，缩略图上的框随视窗移动。",
-    "whenToUse": "节点很多、必须放大读标签，却又需要知道当前区域在全图中的位置。",
-    "pitfalls": "缩略图不是第二张独立布局。两者必须共享坐标；视口框要反映实际可见范围，而非装饰。",
-    "anatomy": [
-      "固定全局坐标",
-      "局部视窗",
-      "全图缩略图",
-      "同步视口框"
-    ],
-    "annotations": [
-      {
-        "label": "切换地区移动视窗",
-        "positionClass": "top-2 left-3"
-      }
-    ],
+    "cssSnippet": ".card { border-radius: 16px; padding: 16px; }\n.outlined { border: 1px solid var(--card-border); }\n.filled { background: var(--card-fill); }\n.elevated { box-shadow: var(--card-shadow); }",
     "prompts": {
-      "basic": "做网络图的全局与局部视图，切换地区时同步移动缩略图视口框。",
-      "pro": "复用同一组节点坐标和边渲染两张 SVG。主图使用由相机状态定义的 viewBox，缩略图使用全图 viewBox 并绘制相机矩形。提供键盘可操作的分区导航，窄屏也保留可读标签。"
-    },
-    "canvasBgClass": "bg-slate-50",
-    "cssSnippet": ".main-view { aspect-ratio: 5 / 2; }\n.viewport-frame { fill: #06b6d41c; stroke: #0e7490; }"
+      "basic": "为同一张卡片设计 outlined、filled、elevated 三种表面，统一圆角与内边距。",
+      "pro": "建立 Card tokens：radius 16px、padding 16/24px、border 1px、surface 与 elevation 语义变量；描边用于密集列表，填充用于低层级分组，阴影只用于强调；维持 AA 对比度，不可点击表面无 hover 提示。"
+    }
   },
 ];

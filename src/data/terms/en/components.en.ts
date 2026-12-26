@@ -78,158 +78,6 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       pro: "Implement the Tooltip: appears after 300ms of hover/focus, dismisses immediately on leave; an 8px arrow with edge-aware flipping; plain text, never interactive; long-press fallback or ignore on touch; role=tooltip + aria-describedby wiring.",
     },
   },
-  skeleton: {
-    group: "Status Feedback & Loading",
-    cnName: "Skeleton",
-    tag: "Gray placeholder outline",
-    colloquialAliases: ["skeleton screen", "gray placeholder", "the gray bars before data loads", "loading placeholder"],
-    oneLiner: "While the API request is pending, gray blocks laid out exactly like the real content hold the line: they soothe anxiety and prevent the page from 'jumping' (CLS) when data lands.",
-    backendAnalogy: "Render the schema before the data arrives: field positions reserved, values drop in.",
-    whenToUse: "First loads of lists, cards, articles — structure you can predict.",
-    pitfalls: "Don't fake it when structure is unknowable; past 3 seconds, explain or offer a cancel.",
-    anatomy: ["Shapes mimic real content", "Low-contrast gray", "shimmer micro-motion", "Cross-fades into real content"],
-    annotations: [
-      { label: "Toggle loading / loaded", positionClass: "top-3 left-3" },
-      { label: "Structure rehearsal", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Show a skeleton while the list loads: a gray avatar circle + two text bars, with a shimmer sweep.",
-      pro: "Implement a Skeleton family: composable avatar/title/text/media shapes; a 1.6s shimmer honoring prefers-reduced-motion (falls back to breathing opacity); a 150ms cross-fade into real content; skeleton layout pixel-aligned with the loaded content.",
-    },
-  },
-  toast: {
-    group: "Status Feedback & Loading",
-    cnName: "Toast / Snackbar",
-    tag: "Auto-dismiss notice",
-    colloquialAliases: ["snackbar", "light notice", "the little strip that pops up and vanishes seconds later"],
-    oneLiner: "A corner-popped, auto-dismissing result notice ('Saved', 'Copied'): non-blocking operation feedback that never takes a click from the user.",
-    backendAnalogy: "Fire-and-forget messaging: sent and gone, no receipt required.",
-    whenToUse: "Copy success, save complete, delete-with-undo feedback.",
-    pitfalls: "Cap the queue (~3); if it truly needs confirmation use a Modal/Alert; never block the primary CTA.",
-    anatomy: ["Corner stacking", "2.5–4s auto-dismiss", "Icon + single line", "Optional undo button"],
-    annotations: [
-      { label: "Click to fire one", positionClass: "top-3 left-3" },
-      { label: "Auto-dismiss at the bottom", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Implement a Toast: pops at bottom-center, auto-dismisses after 2.5s, with a slide-in animation.",
-      pro: "Implement a Toast system: max 3 stacked, FIFO; spring slide-in, sink-and-fade out; hover pauses the countdown; success/error/info colorways; aria-live=polite announcements; a global singleton API (toast.success(...)).",
-    },
-  },
-  "alert-banner": {
-    group: "Status Feedback & Loading",
-    cnName: "Alert / Callout / Banner",
-    tag: "Persistent status strip",
-    colloquialAliases: ["warning bar", "announcement strip", "the colored reminder box that stays on the page"],
-    oneLiner: "A persistent notice pinned to the page top or above a form (e.g. 'API Key expiring soon'): it never auto-dismisses and demands the user read it or close it manually.",
-    backendAnalogy: "A degraded-service notice: up until the incident closes, visible on every request.",
-    whenToUse: "Maintenance notices, form error summaries, quota warnings.",
-    pitfalls: "A persistent banner eats viewport height (squeezes the sticky header); not for marketing.",
-    anatomy: ["Full-width or section top", "Semantic color fill (10% opacity)", "Persistent + manual close", "Icon reinforces meaning"],
-    annotations: [
-      { label: "Stays until resolved", positionClass: "top-3 left-3" },
-      { label: "Manual close only", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Add an Alert Banner at the page top: amber semantic fill, icon, manual close button.",
-      pro: "Implement the Alert Banner: four semantic states (info/success/warning/error) using 8% fill + 30% border + dark text; stays until dismissed or resolved; dismissal remembered for the session; stacks below the sticky header.",
-    },
-  },
-  "empty-state": {
-    group: "Status Feedback & Loading",
-    cnName: "Empty State",
-    tag: "A friendly blank slate",
-    colloquialAliases: ["empty page", "no-data view", "the guidance panel when a list has no data"],
-    oneLiner: "When the database returns [], don't show a blank void or a cold 'No data': a soft icon + a friendly explanation + a create-first-one button ('No projects yet — create your first').",
-    backendAnalogy: "A 204 response with OPTIONS hints: nothing here, here's what you can do next.",
-    whenToUse: "First use, no search results, filtered-to-empty, insufficient permission.",
-    pitfalls: "'No data' alone wastes a teaching moment; illustration style must match the product.",
-    anatomy: ["A small illustration/icon", "One humane sentence", "A primary action button", "A secondary helper link"],
-    annotations: [
-      { label: "Illustration + guidance", positionClass: "top-3 left-3" },
-      { label: "Never skip the CTA", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Build an empty state: centered illustration + 'No projects yet' + a create button.",
-      pro: "Implement the Empty State: illustration + headline + sub-explanation + primary CTA 'New project' + a secondary 'Import data' link; distinct copy for first-use / no-results / filtered-empty; keep the empty card the same height as the populated one to avoid jumps.",
-    },
-  },
-  "command-palette": {
-    group: "Navigation & Workhorses",
-    cnName: "Command Palette / Cmd+K",
-    tag: "The keyboard-first power entry",
-    colloquialAliases: ["cmdk", "the quick-search box behind a shortcut", "command palette", "global search dialog", "Ctrl+K"],
-    oneLiner: "The global quick-search summoned with Cmd/Ctrl+K: jump to pages, run actions, search data — all from the keyboard. The signature of modern productivity tools.",
-    backendAnalogy: "One fuzzy-search API aggregating every operation: type to query, Enter to execute — the whole app's command space, indexed.",
-    whenToUse: "Tool-type products, consoles, docs; value compounds past ~10 actions.",
-    pitfalls: "Pick shortcuts that dodge browser/IME conflicts; the panel needs ↑↓ selection + Enter to run; don't let it become a second settings page.",
-    anatomy: ["Cmd/Ctrl+K summons it", "Fuzzy search + grouped results", "↑↓ select · Enter run · Esc close", "Recents on top"],
-    annotations: [
-      { label: "Button or Cmd+K", positionClass: "top-3 left-3" },
-      { label: "↑↓ select, Enter run", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Implement a Command Palette: summoned via Cmd/Ctrl+K, a search input on top + grouped command list, Esc to close.",
-      pro: "Implement the Command Palette: a global keydown for Cmd/Ctrl+K (skipped while an input is focused); scrim + centered panel springing in; fuzzy search with grouped results (pages/actions/recents), looping ↑↓ selection, Enter to run, Esc to close; aria-activedescendant on the selection; focus returns to the trigger on close.",
-    },
-  },
-  breadcrumb: {
-    group: "Navigation & Workhorses",
-    cnName: "Breadcrumb",
-    tag: "Hierarchy trail",
-    colloquialAliases: ["breadcrumbs", "path navigation", "current location", "the Home / Users / Edit trail"],
-    oneLiner: "The 'Home / User Management / Edit Profile' trail: it tells you exactly where you sit in the hierarchy and lets you jump back to any ancestor with one click.",
-    backendAnalogy: "A visualized URL routing table: /a/b/c at a glance, every segment clickable.",
-    whenToUse: "Sites with 3+ levels: docs, consoles, category trees.",
-    pitfalls: "Noise at ≤2 levels; collapse long middles into an ellipsis.",
-    anatomy: ["Path + / separators", "Current page highlighted, not clickable", "Long middles collapse", "Often paired with a back button"],
-    annotations: [
-      { label: "Click a level to go back", positionClass: "top-3 left-3" },
-      { label: "Current level not clickable", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Implement breadcrumbs: Home / Category / Detail with the current page highlighted and non-clickable.",
-      pro: "Implement the Breadcrumb: chevron separators; beyond 4 levels the middle collapses into an ellipsis (expandable dropdown); aria-current=page and non-clickable for the current level; mobile shows only parent / current; pinned under the sticky header.",
-    },
-  },
-  stepper: {
-    group: "Navigation & Workhorses",
-    cnName: "Stepper",
-    tag: "Step-by-step flow",
-    colloquialAliases: ["step bar", "progress steps", "wizard steps", "the 1-fill-2-validate-3-done flow"],
-    oneLiner: "Split a long form into steps: '1. Fill in info → 2. Validate → 3. Done', always telling the user the current progress and what remains.",
-    backendAnalogy: "A state machine made visible: each step is a node; you may only move along edges, never jump to a state whose preconditions aren't met.",
-    whenToUse: "Signup wizards, checkout flows, multi-step configs — 3+ steps with dependencies.",
-    pitfalls: "Past 5 steps switch to a paginated form; completed steps must stay clickable for edits; don't pile all validation onto the last step.",
-    anatomy: ["Numbered dots + connector line", "Done / current / upcoming states", "Completed steps click back", "Back / Next footer"],
-    annotations: [
-      { label: "Next advances the flow", positionClass: "top-3 left-3" },
-      { label: "Done steps click back", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Build a three-step Stepper: fill info → validate → done, current step highlighted, completed steps clickable to go back.",
-      pro: "Implement the Stepper: numbered dots + a gradient connector for progress; three states (done/current/upcoming); clicking completed steps returns, upcoming disabled; 150ms fade between step contents; Back/Next footer with disabled states; aria-current=step.",
-    },
-  },
-  tabs: {
-    group: "Navigation & Workhorses",
-    cnName: "Tabs",
-    tag: "Same-level switcher",
-    colloquialAliases: ["tab bar", "page tabs", "the switching strip"],
-    oneLiner: "Fold same-level content blocks behind one row of labels — click to switch, saving vertical space.",
-    backendAnalogy: "Multiple views of one resource (overview/logs/config): same data, different lens.",
-    whenToUse: "Detail-page views, grouped settings, multilingual code samples.",
-    pitfalls: "Past 6 switch to a dropdown; never nest tabs; lazy content should reserve height.",
-    anatomy: ["Underline/pill active state", "←→ keyboard switching", "Equal-height panels", "Optional count badges"],
-    annotations: [
-      { label: "Click to switch", positionClass: "top-3 left-3" },
-      { label: "The indicator follows", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Implement Tabs: three labels, a 2px underline for the active one, smooth content transitions.",
-      pro: "Implement Tabs: role=tablist semantics + arrow-key switching; the active underline slides via layoutId (magic line); 150ms content fades; the container animates between different panel heights; tabs support icons + count badges.",
-    },
-  },
   accordion: {
     group: "Navigation & Workhorses",
     cnName: "Accordion",
@@ -344,26 +192,6 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       pro: "Implement the comparison: the left Switch flips the card's theme instantly (a PATCH-style immediate effect with a 150ms transition); the right Checkbox gathers picks and applies them only on [Apply] (reversible before submitting); timing copy on both columns; Switch uses role=switch + aria-checked, Checkbox keeps native semantics.",
     },
   },
-  "data-table": {
-    group: "Form Controls & Data Selection",
-    cnName: "Data Table",
-    tag: "The backend soul component",
-    colloquialAliases: ["data table", "table spec", "enterprise table", "scrollable table"],
-    oneLiner: "The backend soul component: sticky headers, tabular right-aligned digits, hover-revealed row actions, truncated text, a pinned action column — five keywords that decide a table's professionalism.",
-    backendAnalogy: "A professional rendering of a SELECT result set: stable column widths (tabular-nums), long text truncated (LIMIT semantics), row actions collapsed into a pinned column.",
-    whenToUse: "Every console data list; critical at 4+ columns or with horizontal scrolling.",
-    pitfalls: "On mobile the table must be wrapped in overflow-x-auto; number columns align right or comparisons break; too many row actions collapse into a Dropdown Menu.",
-    anatomy: ["Sticky header", "tabular-nums right-aligned", "Hover reveals row actions", "Single-line truncated text", "Pinned action column"],
-    annotations: [
-      { label: "Scroll inside the frame", positionClass: "top-3 left-3" },
-      { label: "Header pins, never scrolls away", positionClass: "top-3 right-3" },
-      { label: "Hover a row for actions", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Implement a data table: sticky header, tabular-nums right-aligned number columns, hover-revealed row actions, truncated text.",
-      pro: "Implement a professional Data Table: wrap in overflow-auto (mobile never blows out); sticky top-0 header with bottom shadow; tabular-nums right-aligned numbers; Edit/Delete fading in on row hover with the action column pinned right; name column truncate with hover full text; row hover bg-slate-50; empty and loading states included.",
-    },
-  },
 
   carousel: {
     group: "Navigation & Workhorses",
@@ -382,44 +210,6 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
     prompts: {
       basic: "Build a 3-slide carousel: arrows + clickable dots, scroll-snap sliding, 5s auto-play that pauses on hover.",
       pro: "Implement a Carousel: scroll-snap-type: x mandatory with scroll-snap-align: center per slide; arrows and dots keyboard-focusable with aria-label 'slide x of n'; 5s auto-play pauses on hover / focus-within / prefers-reduced-motion plus an explicit pause button; touch drag supported; key info on slide one.",
-    },
-  },
-  "infinite-scroll": {
-    group: "Status Feedback & Loading",
-    cnName: "Infinite Scroll",
-    tag: "The list with no bottom",
-    colloquialAliases: ["infinite scroll", "scroll to load more", "endless feed", "virtualized list"],
-    oneLiner: "Scroll near the bottom and the next page appends itself; pair it with virtualization to render only visible rows — ten thousand items stay smooth.",
-    backendAnalogy: "Cursor pagination in frontend form: each request carries the last id of the previous batch; virtualization is SELECTing only the viewport window.",
-    whenToUse: "Feeds, log streams, product lists; when users hunt for something specific, use pagination instead.",
-    pitfalls: "The footer becomes unreachable — keep a 'load more' button as fallback; restore scroll position on back; long lists must virtualize or the DOM explodes.",
-    anatomy: ["IntersectionObserver sentinel", "Cursor-based appending", "Skeleton rows while loading", "Virtual window renders visible rows"],
-    annotations: [
-      { label: "Auto-appends near the bottom", positionClass: "top-3 left-3" },
-      { label: "Sentinel triggers the load", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Add infinite scroll to the log stream: an IntersectionObserver sentinel loads the next page near the bottom, skeleton rows while loading.",
-      pro: "Implement Infinite Scroll: cursor pagination (carry the last id), IntersectionObserver with rootMargin 200px pre-fetch; insert 3 skeleton rows while loading; show 'no more' at the end; keep a 'load more' button for keyboard users; restore scroll position on back; virtualize past 500 rows.",
-    },
-  },
-  "progress-indicators": {
-    group: "Status Feedback & Loading",
-    cnName: "Progress Indicators",
-    tag: "How much longer?",
-    colloquialAliases: ["progress bar", "spinner", "loading circle", "percentage progress"],
-    oneLiner: "Known percentage → progress bar (determinate); unknown → spinner (indeterminate). Choosing wrong makes the wait feel longer.",
-    backendAnalogy: "Task metrics: with a total you report percentage, without one you report heartbeats — never make the caller stare into a black box.",
-    whenToUse: "Uploads / exports / builds get progress bars; network requests and unknown durations get spinners or skeletons.",
-    pitfalls: "A fake bar stuck at 99% is worse than a spinner; waits over 10s need a cancel affordance; spinners never below 16px.",
-    anatomy: ["Determinate: 0→100% bar", "Indeterminate: looping animation", "Percentage text in sync", "Long tasks cancellable"],
-    annotations: [
-      { label: "Known total → bar", positionClass: "top-3 left-3" },
-      { label: "Unknown duration → spinner", positionClass: "bottom-3 left-3" },
-    ],
-    prompts: {
-      basic: "Add progress feedback to export: a 0→100% bar with percentage text when the total is known, a spinner otherwise.",
-      pro: "Implement Progress Indicators: determinate uses role=progressbar + aria-valuenow synced to the percentage, width animates 200ms linear; indeterminate uses a ≥16px spinner or skeleton; cancel button past 10s; completion shows a check + result summary; no fake 99% stalls; reduced-motion falls back to static percentage text.",
     },
   },
   dropzone: {
@@ -554,42 +344,6 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       "pro": "Build a reusable Card: title/subtitle header, flexible body, margin-top:auto footer; 16px padding and 12px gap tokens; keyboard-accessible actions without nested buttons, responsive content."
     }
   },
-  "metric-card": {
-    "group": "Card Structure & Content",
-    "cnName": "Metric / KPI Card",
-    "tag": "One primary number",
-    "colloquialAliases": [
-      "metric card",
-      "KPI card",
-      "stat card",
-      "dashboard metric",
-      "number tile"
-    ],
-    "oneLiner": "Lead with one number, label its meaning and units, then show change against a named baseline. Status should be clear at a glance.",
-    "backendAnalogy": "Like a metric DTO: value, unit, period, and comparison all matter.",
-    "whenToUse": "Dashboards, operational summaries and monitoring.",
-    "pitfalls": "Never convey change by color alone; up is not always good; name the comparison baseline and avoid competing primary numbers.",
-    "anatomy": [
-      "Metric label",
-      "Large tabular number + unit",
-      "Change and comparison period",
-      "Optional miniature trend"
-    ],
-    "annotations": [
-      {
-        "label": "Switch time range",
-        "positionClass": "top-3 left-3"
-      },
-      {
-        "label": "Show units and baseline",
-        "positionClass": "bottom-3 left-3"
-      }
-    ],
-    "prompts": {
-      "basic": "Build a KPI card with a label, large tabular number, unit, trend and comparison period.",
-      "pro": "Implement a metric card with a semantic title, number and units, explicit comparison period, tabular numerals, signed and textual trend cues in addition to color, and a sparkline as supporting detail. Keep legible on small screens."
-    }
-  },
   "selectable-card": {
     "group": "Card Structure & Content",
     "cnName": "Selectable Card",
@@ -662,99 +416,40 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       "pro": "Build a Media Card with aspect-ratio tokens and object-fit:cover; provide appropriate alt text, readable title and excerpt with full detail available, stable sizing to prevent layout shift, responsive columns and no unnecessary nested links."
     }
   },
-  "ego-network": {
-    "group": "Network Exploration",
-    "cnName": "Ego Network / Node Inspector",
-    "tag": "Who connects to this node?",
+  "card-surface-variants": {
+    group: "Card Structure & Content",
+    "cnName": "Card Surface Variants",
+    "tag": "Outline / filled / elevated",
     "colloquialAliases": [
-      "network graph",
-      "node and edge graph",
-      "one-hop neighbors",
-      "ego network",
-      "node inspector",
-      "focus and context"
+      "outlined card",
+      "elevated card",
+      "filled card",
+      "borderless card",
+      "card surface"
     ],
-    "oneLiner": "Select a station to highlight its immediate neighbors without moving the network. The inspector lists exactly which stops are connected.",
-    "whenToUse": "Inspect a service's direct dependencies, a person's immediate contacts, or a station's connections.",
-    "pitfalls": "One hop is not the entire reachable network. Don't relayout on selection or remove the rest of the map.",
+    "oneLiner": "Keep the content fixed and switch the surface: a border, tinted fill, or restrained shadow changes the visual hierarchy.",
+    "backendAnalogy": "Different views of the same DTO: data is constant, presentation establishes grouping and hierarchy.",
+    "whenToUse": "Tool lists, dashboards, entry points; choose the surface according to density.",
+    "pitfalls": "Do not mix unrelated shadows or radii in one list; static cards should not imply interaction.",
     "anatomy": [
-      "Stable node positions",
-      "Double-ring focus",
-      "Incident edges emphasized",
-      "Neighbor list"
+      "Outlined: 1px border",
+      "Filled: subtle tint",
+      "Elevated: soft shadow",
+      "Shared radius and padding"
     ],
     "annotations": [
       {
-        "label": "Select a station",
-        "positionClass": "top-2 left-3"
-      }
-    ],
-    "prompts": {
-      "basic": "Draw a one-hop ego network. Select a node to highlight its direct neighbors and list their names.",
-      "pro": "Use stable coordinates and an explicit undirected edge list. On pointer or keyboard selection, derive immediate neighbors from those edges; keep unrelated nodes visible, mark the focus with a double ring, and update a readable neighbor list."
-    }
-  },
-  "clustered-network": {
-    "group": "Network Exploration",
-    "cnName": "Clustered Graph",
-    "tag": "Stops → districts",
-    "colloquialAliases": [
-      "cluster graph",
-      "grouped network",
-      "collapse nodes",
-      "edge bundling",
-      "aggregate graph"
-    ],
-    "oneLiner": "Collapse stations into district nodes. Each district shows its member count; a link between districts is labeled with the number of original cross-district tracks.",
-    "whenToUse": "Reveal the structure of a busy graph before expanding it to inspect the individual members.",
-    "pitfalls": "Exclude internal links from cross-group counts. Explain the grouping rule; a predefined district is not an algorithmically discovered community.",
-    "anatomy": [
-      "Group nodes and sizes",
-      "Cross-group link counts",
-      "Expand/collapse control",
-      "Explicit grouping rule"
-    ],
-    "annotations": [
+        "label": "Switch the card surface",
+        "positionClass": "top-3 left-3"
+      },
       {
-        "label": "Expand the districts",
-        "positionClass": "top-2 left-3"
+        "label": "Content and spacing stay fixed",
+        "positionClass": "bottom-3 left-3"
       }
     ],
     "prompts": {
-      "basic": "Add district-level collapse and expansion to a network, preserving cross-group links and their true counts.",
-      "pro": "Group nodes by a stated membership field. Aggregate only cross-group edges, labeling each with its multiplicity. Expansion restores the original nodes and all edges; retain the group's color and offer a keyboard-accessible control."
-    }
-  },
-  "graph-minimap": {
-    "group": "Network Exploration",
-    "cnName": "Graph Minimap",
-    "tag": "Keep your bearings",
-    "colloquialAliases": [
-      "network map",
-      "graph overview",
-      "minimap",
-      "overview and detail",
-      "viewport rectangle",
-      "pan graph"
-    ],
-    "oneLiner": "The main view zooms into a region while a tiny map keeps the entire network visible. Move between districts and its viewport frame follows.",
-    "whenToUse": "Keep orientation when the graph is too large to read without zooming or panning.",
-    "pitfalls": "The overview is not a second layout. Use the same world coordinates and draw the actual camera extent, not a decorative rectangle.",
-    "anatomy": [
-      "Shared coordinates",
-      "Zoomed viewport",
-      "Whole-network overview",
-      "Synchronized viewport frame"
-    ],
-    "annotations": [
-      {
-        "label": "Move the viewport",
-        "positionClass": "top-2 left-3"
-      }
-    ],
-    "prompts": {
-      "basic": "Build an overview-and-detail network graph. Switching regions should move the minimap's viewport frame.",
-      "pro": "Render the same nodes and edges twice. Set the main SVG viewBox from a camera rectangle and draw that rectangle in a full-world minimap. Provide keyboard-operable region controls and keep labels readable on phones."
+      "basic": "Design outlined, filled, and elevated variants of the same card with consistent radius and padding.",
+      "pro": "Define card tokens for 16px radius, 16/24px padding, 1px border, semantic surface and elevation; use outlines for dense lists, filled surfaces for grouping, and shadows only for emphasis. Maintain AA contrast and avoid interactive hover on static cards."
     }
   },
 };

@@ -9,10 +9,12 @@ export type ModuleId =
   | "styles"
   | "layouts"
   | "components"
+  | "workflow"
   | "motion"
-  | "typography";
+  | "typography"
+  | "ai-native";
 
-/** App 顶层视图：6 大模块 + 「全部」+ 对照实验室 */
+/** App 顶层视图：8 大模块 + 「全部」+ 对照实验室 */
 export type ViewId = ModuleId | "all" | "versus";
 
 /** 界面语言：简体中文为源文；zh-TW 运行时简繁转换；其余走对应覆盖层或英文回落 */
@@ -54,7 +56,7 @@ export interface GlossaryTerm {
 
 export interface ModuleMeta {
   id: ModuleId;
-  no: string; // "01" ~ "06"
+  no: string; // "01" ~ "08"
   short: string; // 导航条上的两字短名
   name: string; // 模块名
   enName: string;

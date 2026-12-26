@@ -77,6 +77,9 @@ export const RECIPES: PromptRecipe[] = [
     suggestedTermIds: [
       "master-detail",
       "streaming-typewriter",
+      "chat-composer",
+      "tool-call-inspector",
+      "approval-card",
       "command-palette",
       "micro-interaction",
       "font-families",

@@ -125,7 +125,16 @@ const MetricCardDemo = lazy(() => import("./components/CardPatterns").then((m) =
 const SelectableCardDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.SelectableCardDemo })));
 const MediaCardDemo = lazy(() => import("./components/CardPatterns").then((m) => ({ default: m.MediaCardDemo })));
 
+const GanttTimelineDemo = lazy(() => import("./workflow/GanttTimelineDemo"));
+const ChatComposerDemo = lazy(() => import("./ai-native/AgentPatterns").then((m) => ({ default: m.ChatComposerDemo })));
+const ToolCallInspectorDemo = lazy(() => import("./ai-native/AgentPatterns").then((m) => ({ default: m.ToolCallInspectorDemo })));
+const ApprovalCardDemo = lazy(() => import("./ai-native/ApprovalCardDemo"));
+
 export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> = {
+  "gantt-timeline": GanttTimelineDemo,
+  "chat-composer": ChatComposerDemo,
+  "tool-call-inspector": ToolCallInspectorDemo,
+  "approval-card": ApprovalCardDemo,
   // —— Card design ——
   "card-surface-variants": CardSurfaceDemo,
   "card-anatomy": CardAnatomyDemo,

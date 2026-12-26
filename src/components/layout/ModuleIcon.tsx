@@ -1,5 +1,7 @@
 import {
   Blocks,
+  Network,
+  Bot,
   LayoutTemplate,
   MousePointerClick,
   Sparkles,
@@ -14,6 +16,8 @@ const ICONS: Record<string, LucideIcon> = {
   Sparkles,
   LayoutTemplate,
   Blocks,
+  Network,
+  Bot,
   MousePointerClick,
   Type,
 };

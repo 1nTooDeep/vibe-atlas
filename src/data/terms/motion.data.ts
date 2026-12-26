@@ -273,38 +273,6 @@ const fgX = useTransform(x, (v) => v * 1);`,
       pro: "实现视差层组：3 层（远/中/近）速率 0.25/0.55/1，鼠标移动用 motion values + spring 平滑（stiffness 60）；滚动视差用 IntersectionObserver + transform；移动端与 reduced-motion 下降级为静态；位移上限 ±10px 防晕。",
     },
   },
-  {
-    id: "streaming-typewriter",
-    moduleId: "motion",
-    group: G_PHYSICS,
-    enName: "Streaming Output",
-    cnName: "流式输出",
-    tag: "AI 回答逐字出现",
-    colloquialAliases: ["流式输出", "打字机效果", "逐字出现", "AI生成动画"],
-    oneLiner:
-      "AI 回答不要等 2 秒整段闪现：逐字流式输出 + 末尾闪烁光标 + 随时可停的生成按钮，等待感直接砍半。",
-    backendAnalogy:
-      "SSE / chunked transfer：不等完整响应，按 chunk 到达即渲染——TTFB 之后用户立刻有内容可读。",
-    whenToUse: "一切 AI 生成场景：对话回复、代码补全、长文摘要。",
-    pitfalls:
-      "流式别卡顿（按 chunk 而非逐字符定时）；代码块中途要保持 Markdown 结构；停止生成要中断请求而不只是停动画。",
-    anatomy: ["逐 chunk 渲染", "末尾光标脉动", "随时停止生成", "完成后光标消失"],
-    annotations: [
-      { label: "切换 整段/流式", positionClass: "top-3 left-3" },
-      { label: "流式可中途停止", positionClass: "bottom-3 left-3" },
-    ],
-    canvasBgClass: "bg-white",
-    cssSnippet: `// SSE chunk 渲染
-for await (const chunk of stream) {
-  setText((prev) => prev + chunk); // 逐 chunk 追加
-}
-.cursor { animation: blink 1s steps(2) infinite; }`,
-    prompts: {
-      basic:
-        "AI 回答改为流式输出：逐字出现 + 末尾闪烁光标，提供停止生成按钮。",
-      pro: "实现流式输出对比演示：整段模式（loading 2s 后一次性渲染）vs 流式模式（chunk 追加 + 末尾光标 steps 闪烁）；停止按钮中断流并保留已生成部分；完成后光标消失；按 SSE chunk 模拟而非逐字符定时；reduced-motion 退化为分段淡入。",
-    },
-  },
 
   {
     id: "stagger-reveal",
@@ -490,6 +458,170 @@ frame.textContent = target
     prompts: {
       basic: "待办列表行左滑露出置顶 / 删除：drag 跟手，过 60px 阈值吸附展开。",
       pro: "实现 Swipe Actions：motion drag=x 跟手（elastic 0.1），onDragEnd 按位移/速度吸附 0 或 -120px；操作色语义化（置顶品牌色、删除红）；删除走乐观更新 + 5s 可撤销 toast；方向锁：横向意图明确后才接管手势；每行提供键盘可达的等价操作菜单。",
+    },
+  },
+  {
+    id: "skeleton",
+    moduleId: "motion",
+    group: "加载与状态反馈",
+    enName: "Skeleton",
+    cnName: "骨架屏",
+    tag: "灰色占位轮廓",
+    colloquialAliases: ["骨架图", "灰色占位", "数据没加载出来前的灰色占位条", "占位屏"],
+    oneLiner:
+      "API 请求（Pending）期间，用与真实内容排版一致的灰色方块先行占位：缓解用户焦虑，也避免加载完页面突然『跳动（CLS）』。",
+    backendAnalogy:
+      "接口返回前先渲染表结构（schema）：字段位置先占住，数据到了按位填入。",
+    whenToUse: "列表、卡片、文章等结构可预期的首次加载。",
+    pitfalls: "结构不可预期时别硬画；超过 3 秒的等待要给出说明或取消选项。",
+    anatomy: ["形状模拟真实内容", "低对比灰底", "扫光 shimmer 微动", "出现即被真实内容替换"],
+    annotations: [
+      { label: "切换 加载/完成", positionClass: "top-3 left-3" },
+      { label: "结构预演", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.skeleton {
+  border-radius: 8px;
+  background: #e9edf3;
+  overflow: hidden;
+}
+.skeleton::after {
+  content: "";
+  background: linear-gradient(90deg, transparent, #fff8, transparent);
+  animation: shimmer 1.6s infinite;
+}`,
+    prompts: {
+      basic:
+        "列表加载时显示骨架屏：灰色头像圆 + 两行文字条，带扫光动画。",
+      pro: "实现 Skeleton 组件族：avatar/title/text/media 四种形状可组合；扫光 1.6s 循环并尊重 prefers-reduced-motion（退化为呼吸透明度）；数据到达后 150ms 交叉淡入替换骨架；骨架布局与真实内容像素级对齐。",
+    },
+    versusGroup: "loading-state",
+  },
+  {
+    id: "toast",
+    moduleId: "motion",
+    group: "加载与状态反馈",
+    enName: "Toast / Snackbar",
+    cnName: "轻提示",
+    tag: "自动消失小条",
+    colloquialAliases: ["轻提示", "小提示条", "snackbar", "右上角飘出来几秒后自动消失的提示"],
+    oneLiner:
+      "角落弹出、几秒后自动消失的非阻断式操作结果反馈：『保存成功』『已复制』——不占用用户任何点击操作。",
+    backendAnalogy:
+      "fire-and-forget 消息：发完就走，不阻塞主流程，也不需要用户回执。",
+    whenToUse: "复制成功、保存完成、删除已撤销类轻反馈。",
+    pitfalls:
+      "别堆太多（队列限 3 条）；重要到必须确认的信息请用 Modal/Alert；别挡主 CTA。",
+    anatomy: ["屏幕角落堆叠", "2.5~4s 自动消失", "图标 + 单行文案", "可选撤销按钮"],
+    annotations: [
+      { label: "点按钮触发", positionClass: "top-3 left-3" },
+      { label: "底部自动消失", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-100",
+    cssSnippet: `.toast {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(2 6 23 / .18);
+  animation: toast-in .25s cubic-bezier(.21, 1.02, .73, 1);
+}`,
+    prompts: {
+      basic:
+        "实现 Toast 通知：底部居中弹出，2.5 秒自动消失，带滑入动画。",
+      pro: "实现 Toast 系统：堆叠上限 3 条、FIFO；进场 spring 滑入、退场下沉淡出；可悬停暂停倒计时；成功/错误/信息三态配色；aria-live=polite 播报；全局单例 API（toast.success(...)）。",
+    },
+    versusGroup: "transient-feedback",
+  },
+  {
+    id: "alert-banner",
+    moduleId: "motion",
+    group: "加载与状态反馈",
+    enName: "Alert / Callout / Banner",
+    cnName: "警告横幅 / 提示块",
+    tag: "常驻状态横条",
+    colloquialAliases: ["警告条", "横幅通知", "公告条", "页面里一直挂着的彩色提醒框"],
+    oneLiner:
+      "常驻在页面顶部或表单上方的持久性通知（如『API Key 即将过期』）：不自动消失，需要用户明确阅读或手动关闭。",
+    backendAnalogy:
+      "服务降级公告页：事故没解除就一直挂着，用户每次请求都能看到。",
+    whenToUse: "系统维护公告、表单校验失败汇总、存储额度告警。",
+    pitfalls:
+      "全站常驻横幅会挤占视口高度（压缩 sticky 头部）；别拿它做营销弹窗。",
+    anatomy: ["通栏或区块顶部", "语义色底（10% 透明度）", "常驻 + 手动关闭", "图标强化语义"],
+    annotations: [
+      { label: "常驻不自动消失", positionClass: "top-3 left-3" },
+      { label: "必须手动关闭", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.banner {
+  border: 1px solid rgb(245 158 11 / .3);
+  background: rgb(245 158 11 / .08);
+  color: #92400e;
+  border-radius: 10px;
+}`,
+    prompts: {
+      basic:
+        "页面顶部加一条警告横幅（Alert Banner）：琥珀色语义底、图标、手动关闭按钮。",
+      pro: "实现 Alert Banner：语义四态（info/success/warning/error）配色体系（8% 底 + 30% 边 + 深色文字）；常驻显示直至用户关闭或状态解除；关闭有记忆（本次会话不再出现）；出现在 sticky 导航下方并支持多条堆叠。",
+    },
+    versusGroup: "transient-feedback",
+  },
+  {
+    id: "empty-state",
+    moduleId: "motion",
+    group: "加载与状态反馈",
+    enName: "Empty State",
+    cnName: "空状态",
+    tag: "有温度的空白页",
+    colloquialAliases: ["空页面", "无数据页", "列表没数据时中间那块引导画面"],
+    oneLiner:
+      "数据库返回 [] 时，别只显示一片白或冷冰冰的『无数据』：放一个柔和图标 + 友好说明 + 引导创建按钮（『暂无项目，点击新建第一个』）。",
+    backendAnalogy:
+      "返回 204 空响应时附带的 OPTIONS 提示：告诉你下一步能做什么。",
+    whenToUse: "首次使用、搜索无结果、筛选后为空、权限不足。",
+    pitfalls:
+      "只写『暂无数据』等于浪费一次教学机会；插画风格要与全站统一。",
+    anatomy: ["小插图/图标", "一句人话解释", "主行动按钮", "辅助说明链接"],
+    annotations: [
+      { label: "插图 + 引导文案", positionClass: "top-3 left-3" },
+      { label: "行动按钮别缺席", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `.empty { text-align: center; padding: 48px 24px; }
+.empty .art { width: 96px; opacity: .85; }`,
+    prompts: {
+      basic: "做一个空状态页：居中插图 + 『还没有项目』+ 引导创建按钮。",
+      pro: "实现 Empty State 组件：插图 + 主文案 + 次级解释 + 主 CTA『新建项目』+ 辅助『导入数据』链接；针对 首次使用/搜索无结果/筛选为空 三种语境提供差异化文案；空态卡片维持与有数据时相同的高度避免跳动。",
+    },
+  },
+  {
+    id: "progress-indicators",
+    moduleId: "motion",
+    group: "加载与状态反馈",
+    enName: "Progress Indicators",
+    cnName: "进度指示",
+    tag: "还要等多久",
+    colloquialAliases: ["进度条", "加载圈", "转圈", "百分比进度"],
+    oneLiner: "能算出百分比用进度条（determinate），算不出用转圈（indeterminate）——选错会让等待显得更漫长。",
+    backendAnalogy: "像任务的 metrics：有 total 就报 percentage，没有就报 heartbeat；别让调用方对着黑盒干等。",
+    whenToUse: "上传 / 导出 / 构建用进度条；网络请求、未知耗时用 spinner 或骨架屏。",
+    pitfalls: "假进度条（永远卡 99%）比转圈更败好感；超过 10s 的等待给取消入口；spinner 别小于 16px。",
+    anatomy: ["determinate：0→100% 进度条", "indeterminate：循环动画", "百分比文字同步", "长任务可取消"],
+    annotations: [
+      { label: "已知总量 → 进度条", positionClass: "top-3 left-3" },
+      { label: "未知耗时 → 转圈", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-white",
+    cssSnippet: `/* determinate */
+<progress value={pct} max={100} />
+/* indeterminate: 循环位移 */
+.spinner {
+  border: 2px solid #e2e8f0;
+  border-top-color: #0ea5e9;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}`,
+    prompts: {
+      basic: "给导出功能加进度反馈：已知总量用 0→100% 进度条 + 百分比文字，未知耗时用 spinner。",
+      pro: "实现 Progress Indicators：determinate 用 role=progressbar + aria-valuenow 同步百分比，宽度动画 200ms linear；indeterminate 用 ≥16px spinner 或骨架屏；超过 10s 提供取消按钮；完成态给对勾 + 结果摘要；禁止卡在 99% 的假进度；reduced-motion 用静态百分比文字。",
     },
   },
 ];

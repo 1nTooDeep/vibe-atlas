@@ -5,48 +5,54 @@ export const EN_MODULES: Record<
   ModuleId,
   Pick<ModuleMeta, "short" | "name" | "subtitle" | "description">
 > = {
-  basics: {
-    short: "Basic",
-    name: "Foundational Primitives",
-    subtitle: "Radius · Spacing · Masks · Dividers",
-    description:
-      "The atomic attributes that decide a page's 'precision' and 'spatial feel' — micro-tuning words for AI. Drag the sliders to build the feel, then quote numbers in your prompts.",
+  "basics": {
+    "short": "Basics",
+    "name": "Basics",
+    "subtitle": "Radius · Spacing · Elevation",
+    "description": "Build intuition for size, spacing, elevation and visual primitives."
   },
-  styles: {
-    short: "Style",
-    name: "Popular Visual Styles",
-    subtitle: "24 styles in vogue right now",
-    description:
-      "Name the style in your prompt — a hundred times more precise than 'make it pretty'. Every canvas is touchable.",
+  "styles": {
+    "short": "Styles",
+    "name": "Styles",
+    "subtitle": "Glass · Bento · Visual styles",
+    "description": "Explore visual styles in live canvases and name them in your prompts."
   },
-  layouts: {
-    short: "Layout",
-    name: "Page Layouts & Skeletons",
-    subtitle: "Shell · Master-detail · Sticky · Masonry",
-    description:
-      "How blocks are placed, and how they collapse as the screen narrows. Miniature wireframes with Desktop / Mobile toggles.",
+  "layouts": {
+    "short": "Layout & Nav",
+    "name": "Layout & Nav",
+    "subtitle": "Shell · Sidebar · Tabs · Navigation",
+    "description": "Learn page structures, navigation and responsive layouts that help users find their way."
   },
-  components: {
-    short: "Widget",
-    name: "High-Frequency Components",
-    subtitle: "Overlays · Feedback · Forms · Tables",
-    description:
-      "Where backend folks run out of words most often. Every canvas component really clicks — if you can't tell them apart, try them.",
+  "components": {
+    "short": "Components",
+    "name": "Components",
+    "subtitle": "Dialogs · Forms · Cards · Controls",
+    "description": "Reusable UI controls for ordinary applications. Interact with the examples."
   },
-  motion: {
-    short: "Motion",
-    name: "Micro-interactions & Feedback",
-    subtitle: "States · Springs · Streaming · Parallax",
-    description:
-      "The details that separate a toy demo from a professional product. Name the motion type plus curve parameters, and the output feels different immediately.",
+  "workflow": {
+    "short": "Data & Workflow",
+    "name": "Data & Workflow",
+    "subtitle": "Tables · Metrics · Graphs · Tasks",
+    "description": "Explore complex information, relationships, dependencies and workflow progress."
   },
-  typography: {
-    short: "Type",
-    name: "Typography & Color",
-    subtitle: "Fonts · Tabular figures · Semantic color",
-    description:
-      "The design-system rules that decide whether a page is easy on the eyes and whether data reads clearly. Size, weight and gray are your three levers.",
+  "motion": {
+    "short": "Motion & Feedback",
+    "name": "Motion & Feedback",
+    "subtitle": "States · Loading · Alerts · Transitions",
+    "description": "Show what the system is doing, what happened and what users can do next."
   },
+  "typography": {
+    "short": "Type & Color",
+    "name": "Type & Color",
+    "subtitle": "Type · Semantic color · Contrast",
+    "description": "Create legible typography, numeric hierarchy and meaningful color."
+  },
+  "ai-native": {
+    "short": "AI-native UI",
+    "name": "AI-native UI",
+    "subtitle": "Chat · Streaming · Tools · Approval",
+    "description": "Design understandable, controllable, traceable interfaces for AI applications."
+  }
 };
 
 /** 场景配方英文覆盖层（i18n） */

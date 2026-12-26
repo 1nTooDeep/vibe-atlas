@@ -42,7 +42,7 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       const typing = el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable;
-      if (e.key === "/" && !typing && !document.querySelector('[role="dialog"]')) {
+      if (e.key === "/" && !typing && !document.querySelector('[role="dialog"], dialog[open]')) {
         e.preventDefault();
         searchRef.current?.focus();
       } else if (e.key === "Escape" && el === searchRef.current && searchRef.current.value !== "") {
@@ -257,13 +257,13 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
                     onView(item.id);
                     browseToggle.current?.focus({ preventScroll: true });
                   }}
-                  className={`flex min-h-14 min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 text-left transition-colors ${active ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-700 hover:bg-sky-50"}`}
+                  className={`flex min-h-14 min-w-0 items-center gap-1.5 rounded-xl px-2 py-2 text-left transition-colors ${active ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-700 hover:bg-sky-50"}`}
                 >
                   <span className={`shrink-0 ${active ? "text-sky-400" : "text-slate-400"}`}>
                     {meta ? <ModuleIcon name={meta.icon} size={16} /> : item.id === "versus" ? <FlaskConical size={16} /> : <LayoutGrid size={16} />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block break-words text-sm font-medium leading-tight">{item.label}</span>
+                    <span className="block break-words text-xs min-[390px]:text-sm font-medium leading-tight">{item.label}</span>
                     {count !== undefined && (
                       <span className={`mt-0.5 block text-[11px] tabular-nums ${active ? "text-white/70" : "text-slate-400"}`}>{t(`${count} 个术语`, `${count} terms`)}</span>
                     )}

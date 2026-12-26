@@ -454,40 +454,4 @@ export const STYLES_EN: Record<string, EnTermOverlay> = {
       pro: "Implement Pixel Art style: sprites drawn as a single-element box-shadow matrix (or SVG shape-rendering: crispEdges); image-rendering: pixelated; hard offset shadows with zero blur; all animations use steps() for frame feel; pixel font for titles and numbers only; palette from classic 8-bit sets (≤16 colors).",
     },
   },
-  "card-surface-variants": {
-    "group": "Card Design Styles",
-    "cnName": "Card Surface Variants",
-    "tag": "Outline / filled / elevated",
-    "colloquialAliases": [
-      "outlined card",
-      "elevated card",
-      "filled card",
-      "borderless card",
-      "card surface"
-    ],
-    "oneLiner": "Keep the content fixed and switch the surface: a border, tinted fill, or restrained shadow changes the visual hierarchy.",
-    "backendAnalogy": "Different views of the same DTO: data is constant, presentation establishes grouping and hierarchy.",
-    "whenToUse": "Tool lists, dashboards, entry points; choose the surface according to density.",
-    "pitfalls": "Do not mix unrelated shadows or radii in one list; static cards should not imply interaction.",
-    "anatomy": [
-      "Outlined: 1px border",
-      "Filled: subtle tint",
-      "Elevated: soft shadow",
-      "Shared radius and padding"
-    ],
-    "annotations": [
-      {
-        "label": "Switch the card surface",
-        "positionClass": "top-3 left-3"
-      },
-      {
-        "label": "Content and spacing stay fixed",
-        "positionClass": "bottom-3 left-3"
-      }
-    ],
-    "prompts": {
-      "basic": "Design outlined, filled, and elevated variants of the same card with consistent radius and padding.",
-      "pro": "Define card tokens for 16px radius, 16/24px padding, 1px border, semantic surface and elevation; use outlines for dense lists, filled surfaces for grouping, and shadows only for emphasis. Maintain AA contrast and avoid interactive hover on static cards."
-    }
-  },
 };

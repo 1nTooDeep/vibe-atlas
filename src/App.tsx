@@ -25,7 +25,7 @@ const VersusPanel = lazy(() =>
 
 /**
  * App 全局状态中枢：
- * - 视图切换（6 大模块 / 全部 / 对照实验室），与 URL ?module= 同步
+ * - 视图切换（8 大模块 / 全部 / 对照实验室），与 URL ?module= 同步
  * - 大白话实时搜索（Fuse.js，索引随语言重建），覆盖模块视图
  * - 全局标注开关（关闭后卡片 hover 仍可局部显示）
  * - 术语详情弹窗，与 URL #hash 同步（如 ?module=styles#bento-grid）
@@ -69,7 +69,17 @@ export default function App() {
     const m = new URLSearchParams(window.location.search).get("module");
     if (m && (m === "versus" || MODULES.some((mod) => mod.id === m))) setView(m as ViewId);
     const hash = window.location.hash.replace(/^#/, "");
-    if (hash && TERM_MAP.has(hash)) setDetailId(hash);
+    if (hash && TERM_MAP.has(hash)) {
+      setDetailId(hash);
+      // Legacy links containing an old module still open the term in its new category.
+      if (m && MODULES.some((mod) => mod.id === m) && TERM_MAP.get(hash)!.moduleId !== m) {
+        const next = TERM_MAP.get(hash)!.moduleId;
+        setView(next);
+        const url = new URL(window.location.href);
+        url.searchParams.set("module", next);
+        window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    }
     // 已打开的标签页里粘贴 / 点击深链：同文档 hash 变化也要响应
     // （openDetail/closeDetail 用 replaceState，不会触发 hashchange，无回环）
     const onHash = () => {
