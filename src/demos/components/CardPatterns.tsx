@@ -74,10 +74,11 @@ export function MetricCardDemo() {
       <div className={`w-full max-w-[250px] ${card}`}>
         <div className="flex items-center justify-between gap-1">
           <span className="text-[11px] font-medium text-slate-600">{t("活跃用户", "Active users")}</span>
-          <div className="flex gap-0.5 rounded bg-slate-100 p-0.5">
+          <div role="group" aria-label={t("指标时间范围", "Metric time range")}
+            className="relative isolate flex h-11 shrink-0 items-center gap-0.5 px-[3px] before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-[7px] before:-z-10 before:rounded-[10px] before:border before:border-slate-200 before:bg-slate-100 before:content-[''] sm:h-[30px] sm:before:inset-y-0">
             {(["week", "month"] as const).map((v) => (
               <button key={v} type="button" aria-pressed={period === v} onClick={() => setPeriod(v)}
-                className={`${control} !px-2 !py-1 ${period === v ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}>{v === "week" ? "7d" : "30d"}</button>
+                className={`relative isolate inline-flex h-11 min-w-11 items-center justify-center px-2 rounded-[7px] text-[10px] font-semibold before:pointer-events-none before:absolute before:inset-x-0 before:inset-y-[10px] before:-z-10 before:rounded-[7px] before:content-[''] motion-safe:before:transition-colors sm:h-[30px] sm:min-w-9 sm:before:inset-y-[3px] ${CARD.focus} ${period === v ? "before:bg-white before:shadow-sm text-slate-900" : "text-slate-600 hover:before:bg-white/60"}`}>{v === "week" ? "7d" : "30d"}</button>
             ))}
           </div>
         </div>
