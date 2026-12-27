@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { motion } from "motion/react";
+import { useChartMotion } from "./ChartMotion";
 import { useI18n } from "../../i18n";
 import { ChartFrame, PointSelect } from "./ChartFrame";
 
@@ -7,6 +9,7 @@ const px=(x:number)=>38+x*2.58, py=(y:number)=>114-y*.95;
 
 export default function ScatterPlotDemo(){
   const {t}=useI18n();
+  const {transition}=useChartMotion();
   const [selected,setSelected]=useState(4);
   const p=POINTS[selected];
   return <ChartFrame title={t("CPU 与响应延迟","CPU vs. response latency")} subtitle={t("每个点是一分钟观测","One point per minute")}
@@ -17,8 +20,8 @@ export default function ScatterPlotDemo(){
       <text x="296" y="142" textAnchor="end" fill="#475569">CPU (%)</text>
       {POINTS.map((point,i)=><g key={i} onClick={()=>setSelected(i)} className="cursor-pointer">
         <circle cx={px(point.x)} cy={py(point.y)} r="12" fill="transparent"/>
-        {i===selected&&<circle cx={px(point.x)} cy={py(point.y)} r="8" fill="none" stroke="#0f172a" strokeDasharray="3 2"/>}
-        <circle cx={px(point.x)} cy={py(point.y)} r={i===selected?4.5:3.5} fill={i===selected?"#0f766e":"#5eead4"} stroke="#0f766e" strokeWidth="1"/>
+        <motion.circle data-chart-motion="scatter-focus" initial={false} animate={{opacity:i===selected?1:0,r:i===selected?8:5}} transition={transition} cx={px(point.x)} cy={py(point.y)} fill="none" stroke="#0f172a" strokeDasharray="3 2" pointerEvents="none"/>
+        <motion.circle initial={false} animate={{r:i===selected?4.5:3.5,fill:i===selected?"#0f766e":"#5eead4"}} transition={transition} cx={px(point.x)} cy={py(point.y)} stroke="#0f766e" strokeWidth="1"/>
       </g>)}
     </svg>
     <PointSelect label={t("观测点","Observation")} options={POINTS.map((point,i)=>`#${i+1} · CPU ${point.x}% / ${point.y} ms`)} selected={selected} onChange={setSelected}/>

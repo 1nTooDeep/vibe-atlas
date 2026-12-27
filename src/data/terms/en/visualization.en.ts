@@ -14,7 +14,7 @@ export const VISUALIZATION_EN: Record<string, EnTermOverlay> = {
     annotations: [{ label: "Switch time window", positionClass: "top-2 right-3" }],
     prompts: {
       basic: "Build a line chart of request throughput over the past 7 or 14 days, with units and selectable dates.",
-      pro: "Plot chronological data in a line chart; changing the range changes the data. Label the Y axis in req/s, preserve gaps for missing data, support selecting a point with touch or a keyboard-accessible date selector, and show the change from the previous period. Keep date labels readable on small screens."
+      pro: "Plot chronological data in a line chart; changing the range changes the data. Label the Y axis in req/s, preserve gaps for missing data, support selecting a point with touch or a keyboard-accessible date selector, and show the change from the previous period. Keep date labels readable on small screens. Keep date identity when changing the visible window; zoom and clip the geometry over about 220ms, snapping immediately for reduced motion."
     }
   },
   "bar-chart": {
@@ -30,7 +30,7 @@ export const VISUALIZATION_EN: Record<string, EnTermOverlay> = {
     annotations: [{ label: "Switch metric and sort", positionClass: "top-2 right-3" }],
     prompts: {
       basic: "Build horizontal bars for service performance with metric switching, values, units and sorting.",
-      pro: "Implement bars with a common zero baseline and scale, visible labels and exact values. Update units, scale and values together when switching metrics. Maintain selection when sorting; support touch and keyboard activation for each bar. At 320px, all labels and numbers must remain readable."
+      pro: "Implement bars with a common zero baseline and scale, visible labels and exact values. Update units, scale and values together when switching metrics. Maintain selection when sorting; support touch and keyboard activation for each bar. At 320px, all labels and numbers must remain readable. Animate bar length from the fixed baseline and reorder whole category rows; skip the transition for reduced motion."
     }
   },
   "heatmap": {
@@ -46,7 +46,7 @@ export const VISUALIZATION_EN: Record<string, EnTermOverlay> = {
     annotations: [{ label: "Select a cell for details", positionClass: "top-2 right-3" }],
     prompts: {
       basic: "Build a task heatmap by weekday and time bucket, with one shared color scale and selectable cells.",
-      pro: "Use consistent count buckets and a labeled legend, with different styling for zero and missing values. Build a CSS grid with high-contrast numbers on each cell, accessible labels, selection indicators and keyboard control. The detail panel should show the selected day, time and exact count."
+      pro: "Use consistent count buckets and a labeled legend, with different styling for zero and missing values. Build a CSS grid with high-contrast numbers on each cell, accessible labels, selection indicators and keyboard control. The detail panel should show the selected day, time and exact count. Transition only the selection outline, retaining the same color scale and data; snap for reduced motion."
     }
   },
   "scatter-plot": {
@@ -62,7 +62,7 @@ export const VISUALIZATION_EN: Record<string, EnTermOverlay> = {
     annotations: [{ label: "Select an observation", positionClass: "top-2 right-3" }],
     prompts: {
       basic: "Build a scatter plot of CPU utilization versus latency. Select a point to inspect its exact values.",
-      pro: "Each point represents a raw observation, with CPU (%) on X and latency (ms) on Y. Don't connect unrelated points. Highlight selection using both outline and numeric detail, with a keyboard-accessible observation selector. Treat outliers as potential anomalies, never proof of causality."
+      pro: "Each point represents a raw observation, with CPU (%) on X and latency (ms) on Y. Don't connect unrelated points. Highlight selection using both outline and numeric detail, with a keyboard-accessible observation selector. Treat outliers as potential anomalies, never proof of causality. Transition the selected outline and point size without moving any observation coordinates; snap for reduced motion."
     }
   },
   "gauge-chart": {
@@ -78,7 +78,7 @@ export const VISUALIZATION_EN: Record<string, EnTermOverlay> = {
     annotations: [{ label: "Switch example state", positionClass: "top-2 right-3" }],
     prompts: {
       basic: "Make a capacity gauge with utilization, normal/warning/critical thresholds, and remaining capacity.",
-      pro: "Build a 0–100% gauge with explicit bands (<60%, 60–84%, ≥85%), status text and exact values beyond color. Switching simulated state updates the marker, reading and remaining capacity together. Use only for one bounded metric with known thresholds."
+      pro: "Build a 0–100% gauge with explicit bands (<60%, 60–84%, ≥85%), status text and exact values beyond color. Switching simulated state updates the marker, reading and remaining capacity together. Use only for one bounded metric with known thresholds. Move the marker along the arc, not across the center; snap to the target for reduced motion."
     }
   },
 };

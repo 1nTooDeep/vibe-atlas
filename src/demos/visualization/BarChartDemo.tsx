@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { motion } from "motion/react";
+import { useChartMotion } from "./ChartMotion";
 import { useI18n } from "../../i18n";
 import { ChartFrame, Segments } from "./ChartFrame";
 
@@ -11,6 +13,7 @@ const ROWS = [
 
 export default function BarChartDemo(){
   const { t }=useI18n();
+  const {reduced,transition}=useChartMotion();
   const [metric,setMetric]=useState<"requests"|"latency">("requests");
   const [selected,setSelected]=useState<string>("gateway");
   const [sort,setSort]=useState(false);
@@ -26,12 +29,12 @@ export default function BarChartDemo(){
         <button type="button" aria-pressed={sort} onClick={()=>setSort(!sort)} className="min-h-9 rounded-md border border-slate-200 px-2 py-1 text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-sky-700">{sort?t("数值降序 ↓","Value ↓"):t("默认顺序","Default order")}</button>
       </div>
       <div className="mt-1 space-y-1">
-        {data.map(item=><button key={item.id} type="button" onClick={()=>setSelected(item.id)} aria-pressed={item.id===selected} aria-label={`${t(item.zh,item.label)}: ${item[metric]} ${unit}`}
+        {data.map(item=><motion.button layout={reduced?false:"position"} transition={transition} key={item.id} type="button" onClick={()=>setSelected(item.id)} aria-pressed={item.id===selected} aria-label={`${t(item.zh,item.label)}: ${item[metric]} ${unit}`}
           className="grid min-h-[clamp(40px,6cqw,52px)] w-full grid-cols-[78px_minmax(0,1fr)_40px] items-center gap-2 rounded-md p-1 text-left text-xs hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-sky-700">
           <span className={item.id===selected?"font-semibold text-teal-800":"text-slate-600"}>{t(item.zh,item.label)}</span>
-          <span className="flex h-5 items-center overflow-hidden rounded bg-slate-100"><span className={`block h-full rounded-r ${item.id===selected?"bg-teal-700":"bg-teal-300"}`} style={{width:`${item[metric]/max*100}%`}}/></span>
+          <span className="flex h-5 items-center overflow-hidden rounded bg-slate-100"><motion.span data-chart-motion="bar" initial={false} animate={{scaleX:item[metric]/max}} transition={transition} style={{transformOrigin:"left center"}} className={`block h-full w-full rounded-r motion-safe:transition-colors motion-safe:duration-200 ${item.id===selected?"bg-teal-700":"bg-teal-300"}`}/></span>
           <span className="text-right font-semibold tabular-nums text-slate-700">{item[metric]}</span>
-        </button>)}
+        </motion.button>)}
       </div>
       <div aria-hidden="true" className="ml-[86px] mr-[45px] flex justify-between border-t border-slate-200 pt-1 text-[10px] tabular-nums text-slate-500"><span>0</span><span>{max/2}</span><span>{max}</span></div>
     </ChartFrame>;

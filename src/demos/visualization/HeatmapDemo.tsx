@@ -21,7 +21,7 @@ export default function HeatmapDemo(){
       {COUNTS.flatMap((counts,r)=>[
         <span key={`label-${r}`} className="whitespace-nowrap text-[10px] tabular-nums text-slate-500">{HOURS[r]}</span>,
         ...counts.map((n,c)=><button key={`${r}-${c}`} type="button" onClick={()=>setCell([r,c])} aria-pressed={row===r&&col===c} aria-label={`${t(FULL[c][0],FULL[c][1])} ${HOURS[r]}h: ${n} ${t("个任务","tasks")}`}
-          className={`min-h-[clamp(36px,6cqw,52px)] rounded-sm text-center text-[10px] font-medium tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-700 ${row===r&&col===c?"ring-2 ring-slate-800 ring-offset-1":""}`} style={{backgroundColor:COLORS[level(n)],color:level(n)>=3?"white":"#0f172a"}}>{n}</button>)
+          className={`min-h-[clamp(36px,6cqw,52px)] rounded-sm text-center motion-safe:transition-shadow motion-safe:duration-200 text-[10px] font-medium tabular-nums focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-700 ${row===r&&col===c?"ring-2 ring-slate-800 ring-offset-1":""}`} style={{backgroundColor:COLORS[level(n)],color:level(n)>=3?"white":"#0f172a"}}>{n}</button>)
       ])}
     </div>
     <div className="mt-3 flex flex-wrap items-center justify-end gap-1 text-[10px] text-slate-600"><span className="mr-1">{t("任务数","Tasks")}</span>{["0","1–8","9–16","17–24","25+"].map((label,i)=><span key={label} className="flex items-center gap-1"><span className="size-2.5 rounded-sm border border-slate-200" style={{backgroundColor:COLORS[i]}}/>{label}</span>)}</div>

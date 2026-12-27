@@ -20,7 +20,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
     cssSnippet: '/* 原生 SVG：保持轴与数据点使用同一坐标转换 */\n<polyline points={points} fill="none" stroke="currentColor" />',
     prompts: {
       basic: "实现折线图，显示过去 7/14 天的请求吞吐量、单位与趋势，选中日期查看准确数值。",
-      pro: "按时间升序绘制 Line Chart，时间范围切换改变实际数据；Y 轴标注 req/s 与刻度，保留缺失值的断点；点击/触摸选择点，键盘用户可通过日期选择器读取数值；选中点显示前一周期变化。移动端保留首尾日期和必要间隔，不让标签重叠。"
+      pro: "按时间升序绘制 Line Chart，时间范围切换改变实际数据；Y 轴标注 req/s 与刻度，保留缺失值的断点；点击/触摸选择点，键盘用户可通过日期选择器读取数值；选中点显示前一周期变化。移动端保留首尾日期和必要间隔，不让标签重叠。窗口变化时按日期保持点的身份，在约 220ms 内缩放并裁剪可视范围；减弱动效时直接切换。"
     }
   },
   {
@@ -42,7 +42,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
     cssSnippet: '.bar { width: calc(var(--value) / var(--max) * 100%); }',
     prompts: {
       basic: "实现可切换指标的横向条形图，显示各服务数值、单位及排序。",
-      pro: "实现 Bar Chart：统一零起点与量程，条旁提供数值和分类标签；指标切换时同步更换数值、单位和刻度，排序不会丢失选中类别；每条支持键盘激活与触摸。至少验证 320px 宽时数值和标签仍能完整看见。"
+      pro: "实现 Bar Chart：统一零起点与量程，条旁提供数值和分类标签；指标切换时同步更换数值、单位和刻度，排序不会丢失选中类别；每条支持键盘激活与触摸。至少验证 320px 宽时数值和标签仍能完整看见。动画沿固定基线调整条长，排序移动整个类别行；减弱动效时取消过渡。"
     }
   },
   {
@@ -64,7 +64,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
     cssSnippet: '.cell { background: var(--bucket-color); color: var(--contrast-text); }',
     prompts: {
       basic: "做星期 × 小时时段的任务热力图，按统一色阶显示任务数，点格子查看详情。",
-      pro: "实现 Heatmap：固定 count 分桶及图例，0 与缺失值采用不同样式；使用二维 CSS Grid，单元格显示可读数字并保证对比度；提供 aria-label 与选中态、键盘操作，触摸后下方详情给出两个维度和精确数值。"
+      pro: "实现 Heatmap：固定 count 分桶及图例，0 与缺失值采用不同样式；使用二维 CSS Grid，单元格显示可读数字并保证对比度；提供 aria-label 与选中态、键盘操作，触摸后下方详情给出两个维度和精确数值。选择反馈只过渡轮廓，不改变色阶与数值；减弱动效时直接显示选中态。"
     }
   },
   {
@@ -86,7 +86,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
     cssSnippet: '<circle cx={scaleX(observation.cpu)} cy={scaleY(observation.latency)} r="4" />',
     prompts: {
       basic: "实现 CPU 使用率与响应延迟的散点图，点击一个点查看真实观测。",
-      pro: "实现 Scatter Plot：每个点对应原始观测记录，x 轴 CPU (%)、y 轴延迟 (ms)，清晰刻度；不随意连线；选中点以描边和数值强调，并同步一个键盘可达的观察记录选择器。离群值只标记为待调查，不能宣称因果关系。"
+      pro: "实现 Scatter Plot：每个点对应原始观测记录，x 轴 CPU (%)、y 轴延迟 (ms)，清晰刻度；不随意连线；选中点以描边和数值强调，并同步一个键盘可达的观察记录选择器。离群值只标记为待调查，不能宣称因果关系。只过渡选中描边和点大小，不移动原始观测坐标；减弱动效时立即更新。"
     }
   },
   {
@@ -108,7 +108,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
     cssSnippet: 'const pct = current / capacity * 100;\nconst status = pct >= 85 ? "critical" : pct >= 60 ? "warning" : "normal";',
     prompts: {
       basic: "做一个容量仪表盘，标明使用率、正常/预警/严重阈值与剩余容量。",
-      pro: "实现 Gauge Chart：固定 0–100% 量程，阈值 <60%、60–84%、≥85% 清晰标注；状态不仅用颜色，还显示文字与精确数值；模拟状态切换时读数、标记和剩余容量同步更新。仅在单指标有明确上下限时使用。"
+      pro: "实现 Gauge Chart：固定 0–100% 量程，阈值 <60%、60–84%、≥85% 清晰标注；状态不仅用颜色，还显示文字与精确数值；模拟状态切换时读数、标记和剩余容量同步更新。仅在单指标有明确上下限时使用。标记沿半环弧线平滑移动，而非穿过图心；减弱动效时直接定位。"
     }
   },
 ];

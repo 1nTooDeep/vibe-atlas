@@ -8,7 +8,7 @@ const arc=(start:number,end:number)=>{const a=arcPoint(start),b=arcPoint(end);re
 export default function GaugeChartDemo(){
   const {t}=useI18n();
   const [level,setLevel]=useState<keyof typeof LEVELS>("normal");
-  const value=LEVELS[level],tip=arcPoint(value);
+  const value=LEVELS[level];
   const label=level==="normal"?t("正常","Normal"):level==="warning"?t("预警","Warning"):t("严重","Critical");
   const color=level==="normal"?"#0f766e":level==="warning"?"#92400e":"#b91c1c";
   return <ChartFrame title={t("实时容量使用率","Capacity utilization")} subtitle={t("总容量的百分比","Percent of total capacity")}
@@ -18,7 +18,9 @@ export default function GaugeChartDemo(){
       <path d={arc(0,60)} fill="none" stroke="#99f6e4" strokeWidth="14"/>
       <path d={arc(60,85)} fill="none" stroke="#fcd34d" strokeWidth="14"/>
       <path d={arc(85,100)} fill="none" stroke="#fca5a5" strokeWidth="14"/>
-      <circle cx={tip.x} cy={tip.y} r="7" fill={color} stroke="white" strokeWidth="2"/>
+      <g data-chart-motion="gauge" className="motion-safe:transition-transform motion-safe:duration-[220ms] motion-safe:ease-out" style={{transformOrigin:"120px 106px",transformBox:"view-box",transform:"rotate("+(value*1.8)+"deg)"}}>
+        <circle cx="34" cy="106" r="7" fill={color} stroke="white" strokeWidth="2"/>
+      </g>
       <text x="120" y="75" textAnchor="middle" fontSize="23" fontWeight="bold" fill="#0f172a">{value}%</text>
       <text x="120" y="90" textAnchor="middle" fontSize="10" fontWeight="600" fill={color}>{label}</text>
       <text x="32" y="124" textAnchor="middle" fontSize="10" fill="#64748b">0%</text><text x="208" y="124" textAnchor="middle" fontSize="10" fill="#64748b">100%</text>

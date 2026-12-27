@@ -29,7 +29,7 @@ export function Segments<T extends string>({ label, items, selected, onChange }:
   return <div role="group" aria-label={label} className="flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-0.5">
     {items.map(item => (
       <button type="button" key={item.value} aria-pressed={item.value === selected} onClick={() => onChange(item.value)}
-        className={`min-h-9 rounded-md px-2.5 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-sky-700 ${item.value === selected ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{item.label}</button>
+        className={`min-h-9 rounded-md px-2.5 py-1 text-xs font-medium motion-safe:transition-colors motion-safe:duration-200 focus-visible:outline-2 focus-visible:outline-sky-700 ${item.value === selected ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{item.label}</button>
     ))}
   </div>;
 }
