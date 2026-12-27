@@ -624,4 +624,92 @@ frame.textContent = target
       pro: "实现 Progress Indicators：determinate 用 role=progressbar + aria-valuenow 同步百分比，宽度动画 200ms linear；indeterminate 用 ≥16px spinner 或骨架屏；超过 10s 提供取消按钮；完成态给对勾 + 结果摘要；禁止卡在 99% 的假进度；reduced-motion 用静态百分比文字。",
     },
   },
+  {
+    id: "enter-exit-transition",
+    moduleId: "motion",
+    group: "过渡动画",
+    enName: "Enter & Exit Transition",
+    cnName: "入场与退场过渡",
+    tag: "Fade · Slide · Scale",
+    colloquialAliases: ["淡入淡出", "滑入滑出", "缩放动画", "进入动画", "退出动画", "浮现", "消失", "transition", "fade", "slide", "scale"],
+    oneLiner: "让元素出现和消失有清楚的起点、终点和持续时间。淡入传递状态，滑动表达方向，轻微缩放表达浮层出现。",
+    backendAnalogy: "像有明确定义的生命周期：进入、稳定、退出；退出动画完成后再卸载元素。",
+    whenToUse: "通知、浮层、工具栏、临时内容及按需出现的面板。",
+    pitfalls: "避免大幅位移和过长动画；只在必要时阻止交互；退出期间不可保留隐藏内容的焦点；尊重系统减弱动效。",
+    anatomy: ["Fade：透明度 0 ↔ 1", "Slide：短距离位移 + 透明度", "Scale：轻微缩放 + 透明度", "180–300ms 普通时长", "进入和退出均有定义"],
+    annotations: [{label: "切换效果或时长，再显示/隐藏", positionClass: "top-2 left-3"}],
+    demoSize: "showcase",
+    canvasBgClass: "bg-slate-50",
+    prompts: {
+      basic: "实现浮层的淡入淡出、短距离滑入滑出或轻微缩放，支持 180–300ms 缓动。",
+      pro: "用 opacity / transform 实现显隐过渡，保证退出动画完成后卸载，控制用户操作和焦点生命周期。位移不超过 20px、缩放约 0.92–1；按场景选 180–300ms 时长；快速反复点击仍满足最终状态；系统 reduced-motion 改为无动画切换。"
+    }
+  },
+  {
+    id: "expand-collapse-transition",
+    moduleId: "motion",
+    group: "过渡动画",
+    enName: "Expand & Collapse Transition",
+    cnName: "展开与收起过渡",
+    tag: "布局高度动态变化",
+    colloquialAliases: ["折叠动画", "高度动画", "手风琴动效", "展开收起动画", "布局过渡", "height auto", "collapse"],
+    oneLiner: "展开内容时，在实际布局中平滑增加高度，下方元素同步移动；收起时逆向进行，不会突然跳动。",
+    backendAnalogy: "像可变大小的结构化文档：不是覆盖另一层，而是更新本体占用空间并重新排布后续节点。",
+    whenToUse: "详情展开、高级设置、手风琴、行内检查器与折叠说明。",
+    pitfalls: "不要假设内容固定高度或动画到任意大 max-height；控制复杂布局的重排成本；折叠内容不能继续接收焦点。",
+    anatomy: ["自然内容高度", "0fr ↔ 1fr 布局轨道", "下方元素同步重排", "展开状态与键盘操作", "减弱动效瞬时切换"],
+    annotations: [{label: "展开高级设置，对比瞬时与平滑", positionClass: "top-2 left-3"}],
+    demoSize: "wide",
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `.details { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.details[data-open="true"] { grid-template-rows: 1fr; }
+.details > div { min-height: 0; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .details { transition: none; } }`,
+    prompts: {
+      basic: "给高级设置区域添加平滑的展开与收起动画，下方内容随布局自然移动。",
+      pro: "用单行 CSS Grid 的 grid-template-rows 0fr ↔ 1fr 实现自然高度展开，内部 min-height:0 + overflow:hidden；250–300ms ease；触发器同步 aria-expanded 与 aria-controls，折叠时隐藏内部焦点；快速切换可反向过渡；系统 reduced-motion 禁用动画。"
+    }
+  },
+  {
+    id: "crossfade",
+    moduleId: "motion",
+    group: "过渡动画",
+    enName: "Crossfade",
+    cnName: "交叉淡化",
+    tag: "旧状态与新状态同时过渡",
+    colloquialAliases: ["交叉淡入淡出", "交叠淡化", "状态替换", "切换渐变", "cross fade", "opacity transition"],
+    oneLiner: "同一容器中旧内容逐渐淡出，新内容同时淡入，让状态切换连续，避免突兀闪白和容器高度跳变。",
+    backendAnalogy: "像原子更新展示的过渡窗口：面向用户只有一个有效状态，视觉上允许两个快照短暂交叠。",
+    whenToUse: "卡片状态、图片切换、内容快照与固定区域的信息更新。",
+    pitfalls: "重叠层不应有双重焦点和重复播报；不能用动画延迟错误、确认或其他重要状态；容器尺寸保持稳定。",
+    anatomy: ["固定的显示区域", "旧态 opacity 1→0", "新态 opacity 0→1", "同时过渡", "单一可访问状态"],
+    annotations: [{label: "模拟状态变化，对比瞬时与交叉淡化", positionClass: "top-2 left-3"}],
+    demoSize: "wide",
+    canvasBgClass: "bg-slate-50",
+    prompts: {
+      basic: "同一张状态卡在两种内容间交叉淡入淡出，保持卡片尺寸不变。",
+      pro: "稳定容器内叠放旧态与新态，opacity 同步 1→0 / 0→1，时长 200–300ms；旧态即时退出可访问树并阻止交互；真实状态和 aria-live 提示及时更新；减少动效时直接显示最终状态，不改变布局尺寸。"
+    }
+  },
+  {
+    id: "error-shake",
+    moduleId: "motion",
+    group: "强调与提示动画",
+    enName: "Error Shake / Attention Nudge",
+    cnName: "错误抖动与注意力提示",
+    tag: "一次性轻微位移",
+    colloquialAliases: ["抖动效果", "错误动画", "输入错误抖一下", "shake", "nudge", "校验反馈", "注意力提示"],
+    oneLiner: "表单校验失败后，让错误字段短促左右移动一次，把注意力引向需要修正的地方，并保留文字说明。",
+    backendAnalogy: "像一次校验失败的可见信号：动画是瞬时提醒，错误信息与校验结果才是持续状态。",
+    whenToUse: "输入错误、必填缺失、用户发起但暂时无法执行的低风险操作。",
+    pitfalls: "不要循环抖动、夸张晃动或只靠红色提示；别打断输入；成功和失败都需真实状态；尊重系统减弱动效。",
+    anatomy: ["小幅来回平移", "200–300ms 仅一次", "错误字段与焦点", "持久文本提示", "减弱动效关闭位移"],
+    annotations: [{label: "提交空名称，观察一次抖动与错误提示", positionClass: "top-2 left-3"}],
+    demoSize: "wide",
+    canvasBgClass: "bg-slate-50",
+    prompts: {
+      basic: "表单提交校验失败时，让输入框轻微左右抖动一次（280ms），并显示明确错误文字。",
+      pro: "真实本地校验失败时触发一次 translateX(0,-5,5,-3,3,0) 动画，280ms ease-out；重复提交重播，输入修正即停止旧动画；字段 aria-invalid 与 aria-describedby 同步，错误说明持续可见，焦点回到问题字段；系统 reduced-motion 关闭位移，禁止永久循环。"
+    }
+  },
 ];

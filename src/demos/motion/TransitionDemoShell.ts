@@ -1,0 +1,4 @@
+export const frame = "flex h-full min-w-0 flex-col [justify-content:safe_center] overflow-y-auto px-2 pb-3 pt-10 sm:px-4";
+export const panel = "mx-auto flex w-full max-w-2xl min-w-0 shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm";
+export const button = "inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 aria-pressed:border-sky-300 aria-pressed:bg-sky-100 aria-pressed:font-semibold aria-pressed:text-sky-800";
+export const primary = "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 text-xs font-semibold text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600";

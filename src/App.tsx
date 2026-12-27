@@ -3,7 +3,8 @@ import { AnimatePresence } from "motion/react";
 import { SearchX } from "lucide-react";
 import { ALL_TERMS, TERM_MAP, TERMS_BY_MODULE } from "./data/all-terms";
 import { MODULES } from "./data/modules";
-import type { GlossaryTerm, ModuleId, ModuleMeta, ViewId } from "./types/glossary";
+import { isFeatureId } from "./data/features";
+import type { FeatureId, GlossaryTerm, ModuleId, ModuleMeta, ViewId } from "./types/glossary";
 import { localizeModule, localizeTerm } from "./utils/localize";
 import { clearMixerUrlParams, loadInitialMixerState, saveMixerState } from "./utils/mixerStorage";
 import { createTermSearch, type TermSearchMatch } from "./utils/search";
@@ -13,6 +14,7 @@ import { TopNavbar } from "./components/layout/TopNavbar";
 import { HeroBanner } from "./components/layout/HeroBanner";
 import { ModuleIcon } from "./components/layout/ModuleIcon";
 import { TermCard } from "./components/glossary/TermCard";
+import { FeatureFilterBar } from "./components/glossary/FeatureFilterBar";
 import { TermDetailModal } from "./components/glossary/TermDetailModal";
 import { PromptMixerDrawer } from "./components/prompt-mixer/PromptMixerDrawer";
 import { useInWindow } from "./utils/useInWindow";
@@ -36,6 +38,7 @@ export default function App() {
   const { locale, t } = useI18n();
   const [view, setView] = useState<ViewId>("all");
   const [query, setQuery] = useState("");
+  const [feature, setFeature] = useState<FeatureId | null>(null);
   const [annotations, setAnnotations] = useState(true);
   const [detailId, setDetailId] = useState<string | null>(null);
   const [initialMixer] = useState(loadInitialMixerState);
@@ -64,10 +67,21 @@ export default function App() {
   }, [locale]);
   const allLocalized = useMemo(() => ALL_TERMS.map((term) => localizeTerm(term, locale)), [locale]);
 
-  // 初始化：解析 ?module= 与 #term-id 深链
+  // 初始化：解析 ?module=、?feature= 与 #term-id 深链
   useEffect(() => {
-    const m = new URLSearchParams(window.location.search).get("module");
+    const params = new URLSearchParams(window.location.search);
+    const m = params.get("module");
+    const initialFeature = params.get("feature");
     if (m && (m === "versus" || MODULES.some((mod) => mod.id === m))) setView(m as ViewId);
+    // Direct feature links remain meaningful even with an incompatible module parameter.
+    if (isFeatureId(initialFeature)) {
+      setFeature(initialFeature);
+      if (m && !TERMS_BY_MODULE[m as ModuleId]?.some(term => term.features?.includes(initialFeature))) {
+        setView("all");
+        params.delete("module");
+        window.history.replaceState(null, "", `${window.location.pathname}?${params}${window.location.hash}`);
+      }
+    }
     const hash = window.location.hash.replace(/^#/, "");
     if (hash && TERM_MAP.has(hash)) {
       setDetailId(hash);
@@ -75,7 +89,9 @@ export default function App() {
       if (m && MODULES.some((mod) => mod.id === m) && TERM_MAP.get(hash)!.moduleId !== m) {
         const next = TERM_MAP.get(hash)!.moduleId;
         setView(next);
+        if (isFeatureId(initialFeature) && !TERMS_BY_MODULE[next].some(term => term.features?.includes(initialFeature))) setFeature(null);
         const url = new URL(window.location.href);
+        if (isFeatureId(initialFeature) && !TERMS_BY_MODULE[next].some(term => term.features?.includes(initialFeature))) url.searchParams.delete("feature");
         url.searchParams.set("module", next);
         window.history.replaceState(null, "", url.pathname + url.search + url.hash);
       }
@@ -94,7 +110,9 @@ export default function App() {
   const changeView = useCallback((v: ViewId) => {
     setView(v);
     setQuery("");
+    setFeature(null);
     const params = new URLSearchParams(window.location.search);
+    params.delete("feature");
     if (v === "all") params.delete("module");
     else params.set("module", v);
     const qs = params.toString();
@@ -105,6 +123,22 @@ export default function App() {
     );
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
+
+  const selectFeature = useCallback((next: FeatureId | null) => {
+    setFeature(next);
+    const params = new URLSearchParams(window.location.search);
+    if (next) {
+      params.set("feature", next);
+      // Search is global, so selecting a search result's feature may require an All view.
+      if (view !== "all" && (view === "versus" || !TERMS_BY_MODULE[view].some(term => term.features?.includes(next)))) {
+        setView("all");
+        params.delete("module");
+      }
+    } else params.delete("feature");
+    const qs = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [view]);
 
   const openDetail = useCallback((id: string) => {
     setDetailId(id);
@@ -132,7 +166,16 @@ export default function App() {
   }, []);
 
   const search = useMemo(() => createTermSearch(allLocalized), [allLocalized]);
-  const results = useMemo(() => (query.trim() ? search(query) : null), [query, search]);
+  const results = useMemo(() => query.trim() ? search(query).filter(({ term }) => !feature || term.features?.includes(feature)) : null, [query, search, feature]);
+  const featureCounts = useMemo(() => {
+    const candidates = query.trim() || view === "all" ? ALL_TERMS : view === "versus" ? [] : TERMS_BY_MODULE[view];
+    const counts: Partial<Record<FeatureId, number>> = {};
+    for (const term of candidates) for (const id of term.features ?? []) counts[id] = (counts[id] ?? 0) + 1;
+    return counts;
+  }, [query, view]);
+  const visibleModules = (view === "all" ? localizedModules : localizedModules.filter(meta => meta.id === view))
+    .map(meta => ({ meta, terms: localizedByModule[meta.id].filter(term => !feature || term.features?.includes(feature)) }))
+    .filter(({ terms }) => terms.length > 0);
   const detailTerm = useMemo(
     () => (detailId ? (allLocalized.find((term) => term.id === detailId) ?? null) : null),
     [detailId, allLocalized],
@@ -152,7 +195,9 @@ export default function App() {
           resultCount={results?.length ?? null}
         />
 
-        {query.trim() === "" && view === "all" && <HeroBanner onView={changeView} />}
+        {Object.keys(featureCounts).length > 0 && <FeatureFilterBar selected={feature} counts={featureCounts} onSelect={selectFeature} onMotion={() => changeView("motion")} />}
+
+        {query.trim() === "" && view === "all" && !feature && <HeroBanner onView={changeView} />}
 
         <main>
           {results ? (
@@ -164,17 +209,21 @@ export default function App() {
               onOpenDetail={openDetail}
               onToggleMixer={toggleMixer}
               onReset={() => setQuery("")}
+              activeFeature={feature}
+              onFeatureSelect={selectFeature}
             />
           ) : view === "versus" ? (
             <VersusSection />
           ) : (
             <>
-              {(view === "all" ? localizedModules : [localizedModules.find((m) => m.id === view)!]).map(
-                (meta) => (
+              {visibleModules.map(
+                ({ meta, terms }) => (
                   <ModuleSection
                     key={meta.id}
                     meta={meta}
-                    terms={localizedByModule[meta.id]}
+                    terms={terms}
+                    activeFeature={feature}
+                    onFeatureSelect={selectFeature}
                     annotationsOn={annotations}
                     mixerIds={mixerIds}
                     onOpenDetail={openDetail}
@@ -182,7 +231,7 @@ export default function App() {
                   />
                 ),
               )}
-              {view === "all" && <VersusSection />}
+              {view === "all" && !feature && <VersusSection />}
             </>
           )}
         </main>
@@ -244,6 +293,8 @@ interface SectionHandlers {
   mixerIds: string[];
   onOpenDetail: (id: string) => void;
   onToggleMixer: (id: string) => void;
+  activeFeature: FeatureId | null;
+  onFeatureSelect: (feature: FeatureId | null) => void;
 }
 
 /** A wide-only group can fill two half-width slots instead of leaving empty columns. */
@@ -261,6 +312,8 @@ function ModuleSection({
   mixerIds,
   onOpenDetail,
   onToggleMixer,
+  activeFeature,
+  onFeatureSelect,
 }: {
   meta: ModuleMeta;
   terms: GlossaryTerm[];
@@ -317,6 +370,8 @@ function ModuleSection({
                 inMixer={mixerIds.includes(term.id)}
                 onOpenDetail={() => onOpenDetail(term.id)}
                 onToggleMixer={() => onToggleMixer(term.id)}
+                activeFeature={activeFeature}
+                onFeatureSelect={onFeatureSelect}
               />
             ))}
           </div>
@@ -334,6 +389,8 @@ function SearchResults({
   onOpenDetail,
   onToggleMixer,
   onReset,
+  activeFeature,
+  onFeatureSelect,
 }: {
   results: TermSearchMatch[];
   query: string;
@@ -377,6 +434,8 @@ function SearchResults({
               inMixer={mixerIds.includes(r.term.id)}
               onOpenDetail={() => onOpenDetail(r.term.id)}
               onToggleMixer={() => onToggleMixer(r.term.id)}
+              activeFeature={activeFeature}
+              onFeatureSelect={onFeatureSelect}
             />
           ))}
         </div>

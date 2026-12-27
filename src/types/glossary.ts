@@ -30,6 +30,9 @@ export interface AnnotationPoint {
 
 export type DemoSize = "compact" | "wide" | "showcase";
 
+/** Cross-module properties, independent of a term’s category. */
+export type FeatureId = "transition-animation";
+
 export interface GlossaryTerm {
   id: string; // 全局唯一 ID，与 demos/registry.tsx 的 key 严格一致
   moduleId: ModuleId;
@@ -38,6 +41,7 @@ export interface GlossaryTerm {
   enName: string; // 标准英文术语，如 "Drawer"
   cnName: string; // 中文名称，如 "抽屉 / 侧滑面板"
   tag: string; // 简短副标签，如 "非阻断式侧滑"
+  features?: FeatureId[]; // 可跨分类筛选的特性标记
   colloquialAliases: string[]; // 【大白话反查关键词】如 ["侧边弹窗", "右边滑出来的面板"]
   oneLiner: string; // 一句话直白解释
   backendAnalogy?: string; // 给后端看的概念类比（可选但推荐）

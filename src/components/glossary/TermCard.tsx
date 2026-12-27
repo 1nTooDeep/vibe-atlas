@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Copy, Maximize2, Plus, Search } from "lucide-react";
 import { useState } from "react";
-import type { GlossaryTerm } from "../../types/glossary";
+import type { FeatureId, GlossaryTerm } from "../../types/glossary";
+import { FEATURES } from "../../data/features";
 import { copyTextToClipboard } from "../../utils/clipboard";
 import { useI18n } from "../../i18n";
 import { useToast } from "../layout/ToastNotification";
@@ -14,6 +15,7 @@ const FIELD_LABELS: Record<string, [string, string]> = {
   tag: ["标签", "Tag"],
   oneLiner: ["一句话解释", "One-liner"],
   anatomy: ["视觉特征", "Visual cues"],
+  features: ["特性", "Feature"],
 };
 
 interface Props {
@@ -24,10 +26,12 @@ interface Props {
   inMixer: boolean;
   onOpenDetail: () => void;
   onToggleMixer: () => void;
+  activeFeature: FeatureId | null;
+  onFeatureSelect: (feature: FeatureId | null) => void;
 }
 
 /** 统一卡片外壳：挂载 Demo 画布 + 渲染标注气泡 + 加入配方 + 复制 Prompt */
-export function TermCard({ term, annotationsOn, matchedFields, inMixer, onOpenDetail, onToggleMixer }: Props) {
+export function TermCard({ term, annotationsOn, matchedFields, inMixer, onOpenDetail, onToggleMixer, activeFeature, onFeatureSelect }: Props) {
   const { locale, t } = useI18n();
   const toast = useToast();
   const size = term.demoSize ?? "compact";
@@ -69,6 +73,16 @@ export function TermCard({ term, annotationsOn, matchedFields, inMixer, onOpenDe
             {term.tag}
           </span>
         </div>
+
+        {term.features?.length ? <div className="flex flex-wrap items-center gap-1.5">
+          {term.features.map(id => (
+            <button key={id} type="button" aria-pressed={activeFeature === id}
+              onClick={event => { event.stopPropagation(); onFeatureSelect(activeFeature === id ? null : id); }}
+              className={`relative isolate inline-flex h-11 items-center rounded-full px-2.5 text-xs font-semibold before:absolute before:pointer-events-none before:inset-x-0 before:inset-y-2 before:-z-10 before:rounded-full before:border before:content-[''] focus-visible:outline-2 focus-visible:outline-sky-600 sm:h-7 sm:before:inset-y-0 ${activeFeature === id ? "before:border-sky-600 before:bg-sky-600 text-white" : "before:border-sky-200 before:bg-sky-50 text-sky-800 hover:before:border-sky-300"}`}>
+              {t(FEATURES[id].zh, FEATURES[id].en)}
+            </button>
+          ))}
+        </div> : null}
 
         <p className="text-sm leading-relaxed text-slate-600">{term.oneLiner}</p>
 

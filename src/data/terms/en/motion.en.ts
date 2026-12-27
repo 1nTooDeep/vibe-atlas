@@ -365,4 +365,68 @@ export const MOTION_EN: Record<string, EnTermOverlay> = {
       pro: "Implement Progress Indicators: determinate uses role=progressbar + aria-valuenow synced to the percentage, width animates 200ms linear; indeterminate uses a ≥16px spinner or skeleton; cancel button past 10s; completion shows a check + result summary; no fake 99% stalls; reduced-motion falls back to static percentage text.",
     },
   },
+  "enter-exit-transition": {
+    group: "Transition Patterns",
+    cnName: "Enter & Exit Transition",
+    tag: "Fade · Slide · Scale",
+    colloquialAliases: ["fade in", "fade out", "slide in", "slide out", "scale animation", "enter animation", "exit animation", "transition", "fade", "slide", "scale"],
+    oneLiner: "Give elements a defined start, end and duration as they appear or disappear. Fading communicates a state, sliding expresses direction and subtle scaling suggests an overlay.",
+    backendAnalogy: "A well-defined lifecycle: entering, stable and exiting. Remove the element after the exit finishes.",
+    whenToUse: "Notices, overlays, toolbars, temporary content and on-demand panels.",
+    pitfalls: "Avoid large movement and long durations; don't block input unnecessarily or leave focus in hidden elements. Honor reduced-motion preferences.",
+    anatomy: ["Fade: opacity 0 ↔ 1", "Slide: small translation + opacity", "Scale: subtle scaling + opacity", "180–300ms ordinary duration", "Defined entrance and exit"],
+    annotations: [{label: "Choose an effect or duration, then show/hide", positionClass: "top-2 left-3"}],
+    prompts: {
+      basic: "Add fade, short slide, or subtle scale entrance and exit transitions, generally easing over 180–300ms.",
+      pro: "Use opacity and transform for show/hide transitions, unmount after exit, and handle interaction and focus lifecycle. Keep movement within 20px, scale about 0.92–1, normally 180–300ms. Fast repeated clicks must preserve the intended final state. With reduced motion, switch without animation."
+    }
+  },
+  "expand-collapse-transition": {
+    group: "Transition Patterns",
+    cnName: "Expand & Collapse Transition",
+    tag: "Changing layout height",
+    colloquialAliases: ["collapse animation", "height animation", "accordion motion", "expand collapse", "layout transition", "height auto", "collapse"],
+    oneLiner: "Smoothly increase actual layout height as content expands and move following elements with it. Collapse reverses the change without a sudden jump.",
+    backendAnalogy: "Like a variable-size structured document: changing its occupied space rearranges following nodes rather than placing an overlay over them.",
+    whenToUse: "Expandable details, advanced settings, accordions, inline inspectors and collapsible explanations.",
+    pitfalls: "Don't assume fixed height or animate an arbitrary large max-height. Limit layout costs and keep collapsed content out of the keyboard focus order.",
+    anatomy: ["Natural content height", "0fr ↔ 1fr layout track", "Following elements move with layout", "Expansion state and keyboard support", "Instant reduced-motion fallback"],
+    annotations: [{label: "Expand the settings and compare instant vs smooth", positionClass: "top-2 left-3"}],
+    prompts: {
+      basic: "Animate the natural expansion and collapse of advanced settings so the content below moves smoothly.",
+      pro: "Animate a single CSS Grid row between 0fr and 1fr, with min-height:0 and overflow:hidden inside. Ease over 250–300ms; synchronize aria-expanded and aria-controls, remove collapsed descendants from focus, allow immediate reversal and remove motion for prefers-reduced-motion."
+    }
+  },
+  "crossfade": {
+    group: "Transition Patterns",
+    cnName: "Crossfade",
+    tag: "Simultaneous old/new state transition",
+    colloquialAliases: ["cross fade", "cross dissolve", "state replacement", "opacity transition", "fade between states"],
+    oneLiner: "Fade old content out at the same time as new content fades in within a stable region, avoiding a flash of blank space or layout jumping.",
+    backendAnalogy: "Like a transition window between snapshots: only one state is logically active while the two visual versions briefly overlap.",
+    whenToUse: "Status cards, image changes, content snapshots and updates in a fixed display region.",
+    pitfalls: "Overlapping layers must not create duplicate focus or announcements. Do not delay critical status updates; keep the container size stable.",
+    anatomy: ["Stable display region", "Old state opacity 1→0", "New state opacity 0→1", "Simultaneous transition", "One accessible active state"],
+    annotations: [{label: "Simulate a status update; compare instant and crossfade", positionClass: "top-2 left-3"}],
+    prompts: {
+      basic: "Crossfade between two contents within the same status card without changing the card size.",
+      pro: "Overlay old and new states in a stable region, transitioning opacity 1→0 and 0→1 concurrently for 200–300ms. Remove inactive layers from accessibility and interaction immediately; update real state and live announcements promptly. Reduced motion shows the final state instantly."
+    }
+  },
+  "error-shake": {
+    group: "Attention & Feedback Motion",
+    cnName: "Error Shake / Attention Nudge",
+    tag: "One short movement",
+    colloquialAliases: ["shake effect", "error animation", "shake field", "shake", "nudge", "validation feedback", "attention cue"],
+    oneLiner: "After failed validation, briefly move the incorrect field left and right once to direct attention to the problem, while a readable error message remains.",
+    backendAnalogy: "A visible validation failure signal: motion is a momentary cue, whereas the validation result and explanation are durable state.",
+    whenToUse: "Invalid input, missing required fields and low-risk actions that cannot proceed.",
+    pitfalls: "Avoid looping, excessive movement, or using red alone. Do not interrupt typing. Success and failure must be real states, and reduced motion must be honored.",
+    anatomy: ["Small horizontal keyframes", "200–300ms once", "Invalid field and focus", "Persistent error text", "No movement with reduced motion"],
+    annotations: [{label: "Submit an empty name; observe the shake and error", positionClass: "top-2 left-3"}],
+    prompts: {
+      basic: "On failed form validation, gently shake the input once over 280ms and show a clear error message.",
+      pro: "Trigger one translateX(0,-5,5,-3,3,0) animation on actual local validation failure, 280ms ease-out. Replay on repeat submission, stop stale motion on edit, synchronize aria-invalid and aria-describedby and retain readable error details. Focus the invalid field and disable movement for prefers-reduced-motion; never loop."
+    }
+  },
 };

@@ -25,6 +25,7 @@ async function loadData() {
   const entry = `
     export { ALL_TERMS, TERMS_BY_MODULE } from "./src/data/all-terms.ts";
     export { MODULES } from "./src/data/modules.ts";
+    export { FEATURES } from "./src/data/features.ts";
     export { RECIPES } from "./src/data/recipes.ts";
     export { EN_TERM_OVERLAYS } from "./src/data/terms/en/index.ts";
     export { EN_MODULES, EN_RECIPES } from "./src/data/en-meta.ts";
@@ -55,7 +56,7 @@ async function loadDemoKeys() {
   return keys;
 }
 
-const { ALL_TERMS, TERMS_BY_MODULE, MODULES, RECIPES, EN_TERM_OVERLAYS, EN_MODULES, EN_RECIPES } =
+const { ALL_TERMS, TERMS_BY_MODULE, MODULES, FEATURES, RECIPES, EN_TERM_OVERLAYS, EN_MODULES, EN_RECIPES } =
   await loadData();
 const demoKeys = await loadDemoKeys();
 
@@ -71,6 +72,11 @@ for (const term of ALL_TERMS) {
   if (!isKebab(term.id)) fail(`${term.id}: id 必须是 kebab-case（与 demo 文件名、URL hash 一致）`);
   if (term.demoSize !== undefined && !["compact", "wide", "showcase"].includes(term.demoSize)) {
     fail(`${term.id}: 未知 demoSize=${term.demoSize}`);
+  }
+  if (term.features !== undefined) {
+    if (!Array.isArray(term.features) || new Set(term.features).size !== term.features.length || term.features.some(id => !Object.hasOwn(FEATURES, id))) {
+      fail(`${term.id}: features 含未知或重复的特性`);
+    }
   }
   for (const field of REQUIRED_TEXT) {
     if (typeof term[field] !== "string" || term[field].trim() === "") fail(`${term.id}: 字段 ${field} 为空`);

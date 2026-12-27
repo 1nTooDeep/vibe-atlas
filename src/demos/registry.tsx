@@ -94,6 +94,10 @@ const InteractiveStatesDemo = lazy(() => import("./motion/InteractiveStatesDemo"
 const MicroInteractionDemo = lazy(() => import("./motion/MicroInteractionDemo"));
 const SkeletonShimmerDemo = lazy(() => import("./motion/SkeletonShimmerDemo"));
 const SpringPhysicsDemo = lazy(() => import("./motion/SpringPhysicsDemo"));
+const EnterExitTransitionDemo = lazy(() => import("./motion/EnterExitTransitionDemo"));
+const ExpandCollapseTransitionDemo = lazy(() => import("./motion/ExpandCollapseTransitionDemo"));
+const CrossfadeDemo = lazy(() => import("./motion/CrossfadeDemo"));
+const ErrorShakeDemo = lazy(() => import("./motion/ErrorShakeDemo"));
 const ScrollSnapDemo = lazy(() => import("./motion/ScrollSnapDemo"));
 const ParallaxDemo = lazy(() => import("./motion/ParallaxDemo"));
 
@@ -267,6 +271,10 @@ export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> =
   "optimistic-ui": OptimisticUIDemo,
   "skeleton-shimmer": SkeletonShimmerDemo,
   "spring-physics": SpringPhysicsDemo,
+  "enter-exit-transition": EnterExitTransitionDemo,
+  "expand-collapse-transition": ExpandCollapseTransitionDemo,
+  crossfade: CrossfadeDemo,
+  "error-shake": ErrorShakeDemo,
   "micro-interaction": MicroInteractionDemo,
   "scroll-snap": ScrollSnapDemo,
   parallax: ParallaxDemo,

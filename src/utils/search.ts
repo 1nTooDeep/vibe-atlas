@@ -1,4 +1,5 @@
 import Fuse, { type IFuseOptions, type FuseResultMatch } from "fuse.js";
+import { FEATURES } from "../data/features";
 import type { GlossaryTerm } from "../types/glossary";
 
 export interface TermSearchMatch {
@@ -20,6 +21,7 @@ const OPTIONS: IFuseOptions<GlossaryTerm> = {
     { name: "tag", weight: 0.45 },
     { name: "oneLiner", weight: 0.35 },
     { name: "anatomy", weight: 0.3 },
+    { name: "features", weight: 0.8, getFn: term => (term.features ?? []).flatMap(id => [FEATURES[id].zh, FEATURES[id].en]) },
   ],
 };
 

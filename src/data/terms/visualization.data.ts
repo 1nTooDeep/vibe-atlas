@@ -4,6 +4,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
   {
     id: "line-chart",
     moduleId: "visualization",
+    features: ["transition-animation"],
     group: "趋势与比较",
     demoSize: "wide",
     enName: "Line Chart",
@@ -26,6 +27,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
   {
     id: "bar-chart",
     moduleId: "visualization",
+    features: ["transition-animation"],
     group: "趋势与比较",
     demoSize: "wide",
     enName: "Bar Chart",
@@ -48,6 +50,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
   {
     id: "heatmap",
     moduleId: "visualization",
+    features: ["transition-animation"],
     group: "分布与密度",
     demoSize: "wide",
     enName: "Heatmap",
@@ -70,6 +73,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
   {
     id: "scatter-plot",
     moduleId: "visualization",
+    features: ["transition-animation"],
     group: "分布与密度",
     demoSize: "wide",
     enName: "Scatter Plot",
@@ -92,6 +96,7 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
   {
     id: "gauge-chart",
     moduleId: "visualization",
+    features: ["transition-animation"],
     group: "状态与阈值",
     demoSize: "wide",
     enName: "Gauge Chart",
