@@ -1,6 +1,6 @@
 import type { ModuleId, ModuleMeta } from "../types/glossary";
 
-/** Eight modules, ordered from foundations to application patterns. */
+/** Ten modules, ordered from foundations to application patterns. */
 export const MODULES: ModuleMeta[] = [
   {
     "id": "basics",
@@ -81,6 +81,26 @@ export const MODULES: ModuleMeta[] = [
     "icon": "Bot",
     "subtitle": "对话 · 流式输出 · 工具调用 · 审批",
     "description": "为 AI 应用设计可理解、可控制、可追踪的交互。"
+  },
+  {
+    "id": "visualization",
+    "no": "09",
+    "short": "数据可视化",
+    "name": "数据可视化",
+    "enName": "Visualization",
+    "icon": "ChartNoAxesColumn",
+    "subtitle": "趋势 · 比较 · 分布 · 指标",
+    "description": "用图表表达数量、变化和分布，选择适合数据与分析目标的视觉编码。"
+  },
+  {
+    "id": "content",
+    "no": "10",
+    "short": "长文本与编辑",
+    "name": "长文本与编辑",
+    "enName": "Content & Editing",
+    "icon": "FileText",
+    "subtitle": "文档 · Markdown · 代码 · 版本对比",
+    "description": "为长篇文章、报告、代码与编辑界面提供可阅读、可定位、可操作的设计模式。"
   }
 ];
 

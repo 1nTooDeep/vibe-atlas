@@ -25,7 +25,7 @@ const VersusPanel = lazy(() =>
 
 /**
  * App 全局状态中枢：
- * - 视图切换（8 大模块 / 全部 / 对照实验室），与 URL ?module= 同步
+ * - 视图切换（10 大模块 / 全部 / 对照实验室），与 URL ?module= 同步
  * - 大白话实时搜索（Fuse.js，索引随语言重建），覆盖模块视图
  * - 全局标注开关（关闭后卡片 hover 仍可局部显示）
  * - 术语详情弹窗，与 URL #hash 同步（如 ?module=styles#bento-grid）

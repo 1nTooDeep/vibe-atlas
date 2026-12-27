@@ -7,6 +7,8 @@ import { STYLES_EN } from "./styles.en";
 import { WORKFLOW_EN } from "./workflow.en";
 import { AI_NATIVE_EN } from "./ai-native.en";
 import { TYPOGRAPHY_EN } from "./typography.en";
+import { VISUALIZATION_EN } from "./visualization.en";
+import { CONTENT_EN } from "./content.en";
 
 /** TermId → 英文覆盖层（i18n 本地化的数据源） */
 export const EN_TERM_OVERLAYS: Record<string, EnTermOverlay> = {
@@ -18,4 +20,6 @@ export const EN_TERM_OVERLAYS: Record<string, EnTermOverlay> = {
   ...MOTION_EN,
   ...TYPOGRAPHY_EN,
   ...AI_NATIVE_EN,
+  ...VISUALIZATION_EN,
+  ...CONTENT_EN,
 };

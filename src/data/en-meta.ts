@@ -52,6 +52,18 @@ export const EN_MODULES: Record<
     "name": "AI-native UI",
     "subtitle": "Chat · Streaming · Tools · Approval",
     "description": "Design understandable, controllable, traceable interfaces for AI applications."
+  },
+  "visualization": {
+    "short": "Visualization",
+    "name": "Data Visualization",
+    "subtitle": "Trends · Comparison · Distribution · Metrics",
+    "description": "Choose visual encodings that suit quantities, changes, distributions and analytical goals."
+  },
+  "content": {
+    "short": "Content & Editing",
+    "name": "Long-form Content & Editing",
+    "subtitle": "Documents · Markdown · Code · Diff",
+    "description": "Make articles, reports, code and editing surfaces readable, navigable and interactive."
   }
 };
 

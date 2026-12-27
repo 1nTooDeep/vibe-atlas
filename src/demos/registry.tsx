@@ -130,7 +130,29 @@ const ChatComposerDemo = lazy(() => import("./ai-native/AgentPatterns").then((m)
 const ToolCallInspectorDemo = lazy(() => import("./ai-native/AgentPatterns").then((m) => ({ default: m.ToolCallInspectorDemo })));
 const ApprovalCardDemo = lazy(() => import("./ai-native/ApprovalCardDemo"));
 
+const LineChartDemo = lazy(() => import("./visualization/LineChartDemo"));
+const BarChartDemo = lazy(() => import("./visualization/BarChartDemo"));
+const HeatmapDemo = lazy(() => import("./visualization/HeatmapDemo"));
+const ScatterPlotDemo = lazy(() => import("./visualization/ScatterPlotDemo"));
+const GaugeChartDemo = lazy(() => import("./visualization/GaugeChartDemo"));
+const MarkdownEditorDemo = lazy(() => import("./content/MarkdownEditorDemo"));
+const RichTextEditorDemo = lazy(() => import("./content/RichTextEditorDemo"));
+const CodeBlockDemo = lazy(() => import("./content/CodeBlockDemo"));
+const DiffViewerDemo = lazy(() => import("./content/DiffViewerDemo"));
+const DocumentOutlineDemo = lazy(() => import("./content/DocumentOutlineDemo"));
+
 export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> = {
+  // —— Data visualization and long-form content ——
+  "line-chart": LineChartDemo,
+  "bar-chart": BarChartDemo,
+  "heatmap": HeatmapDemo,
+  "scatter-plot": ScatterPlotDemo,
+  "gauge-chart": GaugeChartDemo,
+  "markdown-editor": MarkdownEditorDemo,
+  "rich-text-editor": RichTextEditorDemo,
+  "code-block": CodeBlockDemo,
+  "diff-viewer": DiffViewerDemo,
+  "document-outline": DocumentOutlineDemo,
   "gantt-timeline": GanttTimelineDemo,
   "chat-composer": ChatComposerDemo,
   "tool-call-inspector": ToolCallInspectorDemo,

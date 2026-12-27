@@ -1,5 +1,7 @@
 import {
   Blocks,
+  ChartNoAxesColumn,
+  FileText,
   Network,
   Bot,
   LayoutTemplate,
@@ -12,6 +14,8 @@ import {
 
 /** modules.ts 中的 icon 字符串 → lucide 图标映射 */
 const ICONS: Record<string, LucideIcon> = {
+  ChartNoAxesColumn,
+  FileText,
   Square,
   Sparkles,
   LayoutTemplate,
