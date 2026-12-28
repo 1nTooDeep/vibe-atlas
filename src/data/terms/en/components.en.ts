@@ -132,7 +132,7 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
     ],
     prompts: {
       basic: "Implement a segmented control: [Day|Week|Month] joined pills, selected segment white and raised, indicator sliding between them.",
-      pro: "Implement the Segmented Control: gray pill container + white raised selection (layoutId slide, 200ms spring); aria-pressed states; 2–5 options, dropdown beyond that; arrow-key switching; the Tabs distinction: it switches parameters/local views only, never page navigation.",
+      pro: "Implement the Segmented Control: gray pill container + horizontal selection indicator (200ms ease-out, fixed height, immediate under reduced motion); aria-pressed states; 2–5 options, dropdown beyond that; arrow-key switching; the Tabs distinction: it switches parameters/local views only, never page navigation.",
     },
   },
   "dropdown-menu": {

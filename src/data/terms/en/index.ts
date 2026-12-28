@@ -1,5 +1,7 @@
 import type { EnTermOverlay } from "../../../types/glossary";
 import { BASICS_EN } from "./basics.en";
+import { FLOATING_TOOLBAR_EN } from "./floating-toolbar.en";
+import { NATIVE_CONTROLS_EN } from "./native-controls.en";
 import { COMPONENTS_EN } from "./components.en";
 import { LAYOUTS_EN } from "./layouts.en";
 import { MOTION_EN } from "./motion.en";
@@ -16,6 +18,8 @@ export const EN_TERM_OVERLAYS: Record<string, EnTermOverlay> = {
   ...STYLES_EN,
   ...LAYOUTS_EN,
   ...COMPONENTS_EN,
+  ...NATIVE_CONTROLS_EN,
+  ...FLOATING_TOOLBAR_EN,
   ...WORKFLOW_EN,
   ...MOTION_EN,
   ...TYPOGRAPHY_EN,

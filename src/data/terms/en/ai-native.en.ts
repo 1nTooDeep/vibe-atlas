@@ -5,19 +5,19 @@ export const AI_NATIVE_EN: Record<string, EnTermOverlay> = {
     group: "Conversation & Output",
     cnName: "Streaming Output",
     tag: "AI answers arrive token by token",
-    colloquialAliases: ["streaming output", "typewriter effect", "token-by-token", "AI generation animation"],
+    colloquialAliases: ["streaming output", "typewriter effect", "token-by-token", "AI generation animation", "shimmer reveal"],
     oneLiner: "Don't blank-wait 2 seconds then flash the whole answer: stream token by token with a pulsing caret and a stop button — it halves the felt wait.",
     backendAnalogy: "SSE / chunked transfer: render each chunk on arrival instead of the full response — content is readable right after TTFB.",
     whenToUse: "Every AI generation surface: chat replies, code completion, long summaries.",
     pitfalls: "Streaming must not stutter (render per chunk, not per character with a timer); keep Markdown structure intact mid-code-block; 'stop generating' must abort the request, not just the animation.",
     anatomy: ["Render per chunk", "Caret pulsing at the end", "Stoppable at any time", "Caret disappears when done"],
     annotations: [
-      { label: "Toggle one-shot / streaming", positionClass: "top-3 left-3" },
+      { label: "One shot / typewriter / shimmer", positionClass: "top-3 left-3" },
       { label: "Stream can be stopped", positionClass: "bottom-3 left-3" },
     ],
     prompts: {
-      basic: "Switch the AI answer to streaming: token-by-token with a pulsing caret and a stop button.",
-      pro: "Implement a streaming comparison demo: one-shot mode (2s loading, then full render) vs streaming mode (chunk appends + a steps-blinking caret); stop aborts the stream and keeps the partial; the caret disappears when done; simulate SSE chunks, not per-character timers; reduced-motion degrades to staged fades.",
+      basic: "Offer streaming with a choice of typing or a gentle highlight sweep on new text; include Stop, honor reduced motion.",
+      pro: "Implement a streaming comparison demo: one-shot mode (2s loading, then full render) vs streaming (chunk appends + caret) vs shimmer reveal (new chunk highlight; previous chunks stay static); stop aborts the stream and keeps the partial; the caret disappears when done; simulate SSE chunks, not per-character timers; reduced-motion degrades to staged fades.",
     },
   },
   "chat-composer": {
@@ -48,7 +48,7 @@ export const AI_NATIVE_EN: Record<string, EnTermOverlay> = {
     ],
     "prompts": {
       "basic": "Build a chat composer with a text area, attachment, mode and send button.",
-      "pro": "Use controlled multiline input, removable attachments and mutually exclusive modes. Disable empty submission, retain sent messages and clear drafts; adapt the button row for mobile and keyboard navigation."
+      "pro": "Use controlled multiline input, removable attachments and mutually exclusive modes with icons; a circular send button and hairline divider. Disable empty submission, retain sent messages and clear drafts; adapt the button row for mobile and keyboard navigation."
     }
   },
   "tool-call-inspector": {

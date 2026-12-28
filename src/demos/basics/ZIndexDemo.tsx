@@ -16,28 +16,28 @@ export default function ZIndexDemo() {
             key={i}
             onClick={() => setFront(i)}
             aria-label={t(`把卡片 ${i + 1} 置顶`, `Bring card ${i + 1} to front`)}
-            className={`absolute h-24 w-36 rounded-2xl border p-3 text-left shadow-md transition-all duration-200 ${
+            className={`absolute h-24 w-[clamp(108px,46cqw,144px)] rounded-2xl border p-3 text-left shadow-md motion-safe:transition-[border-color,box-shadow] motion-safe:duration-200 ${
               front === i
                 ? "border-indigo-400 ring-2 ring-indigo-300/60"
                 : "border-slate-200"
             }`}
             style={{
-              zIndex: front === i ? 30 : BASE_Z[i],
+              zIndex: front === i ? 40 : BASE_Z[i],
               left: `${8 + i * 14}%`,
-              top: `${18 + i * 16}%`,
+              top: `${12 + i * 16}%`,
               backgroundColor: ["#ffffff", "#f1f5f9", "#eef2ff"][i],
             }}
           >
             <div className="text-[10px] font-bold text-slate-500">
               {t("卡片", "Card")} {i + 1}
             </div>
-            <div className="mt-1 font-mono text-[10px] text-slate-400">
-              z-index: {front === i ? 30 : BASE_Z[i]}
+            <div className="mt-1 font-mono text-[10px] text-slate-700">
+              z-index: {front === i ? 40 : BASE_Z[i]}
             </div>
           </button>
         ))}
       </div>
-      <p className="absolute bottom-3 left-1/2 z-40 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium text-slate-500 shadow-sm">
+      <p className="absolute bottom-3 left-1/2 z-50 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1 text-[10px] font-medium text-slate-500 shadow-sm">
         {t("点击任意卡片置顶", "Click a card to bring it to front")}
       </p>
     </div>

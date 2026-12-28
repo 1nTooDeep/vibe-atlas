@@ -19,8 +19,8 @@ export function DemoStage({ term, annotationsOn, className = "" }: { term: Gloss
   const fallback = <div className="grid h-full place-items-center text-xs text-slate-400">{t("Demo 施工中", "Demo under construction")}</div>;
   return <div data-demo-stage className={`relative min-w-0 overflow-hidden [container-type:inline-size] ${term.canvasBgClass ?? "bg-slate-50"} ${className}`}>
     {Demo ? <LazyDemo Demo={Demo} fallback={fallback} /> : fallback}
-    <div className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${annotationsOn ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
-      {term.annotations.map((point) => <AnnotationBadge key={point.label} point={point} />)}
+    <div className={`pointer-events-none absolute inset-0 motion-safe:transition-opacity motion-safe:duration-200 ${annotationsOn ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}>
+      {term.annotations.slice(0, 3).map((point) => <AnnotationBadge key={point.label} point={point} />)}
     </div>
   </div>;
 }

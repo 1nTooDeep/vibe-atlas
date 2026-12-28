@@ -66,7 +66,7 @@ export const BASICS_EN: Record<string, EnTermOverlay> = {
     ],
     prompts: {
       basic: "Three stacked cards; clicking toggles z-10/z-20/z-30 to show who sits on top.",
-      pro: "Build a z-index demo: three offset cards, click any to bring it to front (raise z + 200ms transition); include the stacking-context trap where a transformed parent breaks child z; define a z ladder token (dropdown 100 / drawer 200 / modal 300 / toast 400) consumed site-wide.",
+      pro: "Build a z-index demo: three offset cards, click any to bring it to front (raise z immediately; border and shadow transition 200ms); include the stacking-context trap where a transformed parent breaks child z; define a z ladder token (dropdown 100 / drawer 200 / modal 300 / toast 400) consumed site-wide.",
     },
   },
   "border-radius": {
@@ -188,14 +188,14 @@ export const BASICS_EN: Record<string, EnTermOverlay> = {
     whenToUse: "Every layout. When a page feels 'off but you can't say why', the spacing is usually off-grid.",
     pitfalls:
       "Mixing arbitrary values like 10px/15px on one page; inverted proximity (a title far from its content while unrelated elements sit close); magic numbers without tokens.",
-    anatomy: ["4/8px steps (p-6 / gap-4 / gap-1.5)", "Decreasing: outer > group > element", "Proximity: related things sit close", "Spacing via tokens, never magic numbers"],
+    anatomy: ["4/8px steps (p-6 / gap-3 / gap-2)", "Decreasing: outer > group > element", "Proximity: related things sit close", "Spacing via tokens, never magic numbers"],
     annotations: [
       { label: "Toggle cramped / grid", positionClass: "top-3 left-3" },
       { label: "Outer > group > inner", positionClass: "bottom-3 left-3" },
     ],
     prompts: {
-      basic: "Re-layout this card on an 8px grid: outer p-6, group gap-4, text gap-1.5 — no arbitrary spacing values.",
-      pro: "Build a spacing system: all values step in 4px tokens; outer padding (24) > group spacing (16) > inner spacing (6), decreasing by proximity; a chaotic-vs-grid toggle to show the difference; replace every magic number with spacing tokens.",
+      basic: "Re-layout this card on a 4px grid: outer p-6, group gap-3, text gap-2 — no arbitrary spacing values.",
+      pro: "Build a spacing system: all values step in 4px tokens; outer padding (24) > group spacing (12) > inner spacing (8), decreasing by proximity; a chaotic-vs-grid toggle to show the difference; reserve stable preview height and use a 200ms segmented selector; replace every magic number with spacing tokens.",
     },
   },
   "scroll-fade-mask": {

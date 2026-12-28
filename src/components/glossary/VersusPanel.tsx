@@ -260,7 +260,7 @@ function SpinnerStage() {
     <div className="relative h-44 border-b border-slate-100 bg-white p-3">
       <div className="flex h-[80%] flex-col items-center justify-center gap-2.5">
         <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-slate-200 border-t-sky-500" />
-        <span className="text-[10px] text-slate-400">Loading…</span>
+        <span className="text-[10px] text-slate-400">{t("加载中…","Loading…")}</span>
       </div>
       <p className="mt-1.5 text-center text-[9px] text-slate-400">{t("结构未知，只能干等", "Structure unknown — just wait")}</p>
     </div>
@@ -714,26 +714,26 @@ export function VersusPanel() {
   const groups: Group[] = [
     {
       id: "overlay",
-      title: "Modal·Drawer·Popover",
+      title: t("模态框·抽屉·弹出层", "Modal·Drawer·Popover"),
       subtitle: t("都是弹层，但打断程度完全不同。", "All overlays — wildly different interruption levels."),
       options: [
         {
           id: "modal",
-          name: t("Modal 模态框", "Modal"),
+          name: t("模态框 · Modal", "Modal"),
           subtitle: t("全屏阻断式：必须处理完确认框才能继续。", "Fully blocking: handle the dialog before anything else."),
           keyword: t("弹出一个居中 Modal 确认框，遮罩 + Esc 可关，焦点圈定", "A centered Modal confirm dialog with scrim, Esc close and focus trap"),
           stage: <ModalStage />,
         },
         {
           id: "drawer",
-          name: t("Drawer 抽屉", "Drawer"),
+          name: t("抽屉 · Drawer", "Drawer"),
           subtitle: t("侧滑查看长详情：保留列表上下文。", "Slide in to inspect long details: list context preserved."),
           keyword: t("做一个右侧 Drawer 详情面板，宽 420px，弹簧滑入", "A right-side Drawer detail panel, 420px wide, spring slide-in"),
           stage: <DrawerStage />,
         },
         {
           id: "popover",
-          name: t("Popover 气泡", "Popover"),
+          name: t("气泡 · Popover", "Popover"),
           subtitle: t("按钮旁轻量菜单：点外即关，不遮罩。", "A light menu beside the button: outside-click close, no scrim."),
           keyword: t("按钮下方弹出 Popover 筛选气泡，边缘自动翻转", "A filter Popover anchored below the button with edge-aware flipping"),
           stage: <PopoverStage />,
@@ -742,19 +742,19 @@ export function VersusPanel() {
     },
     {
       id: "feedback",
-      title: "Toast·Banner",
+      title: t("轻提示·横幅", "Toast·Banner"),
       subtitle: t("临时反馈还是常驻状态？", "Transient feedback or persistent status?"),
       options: [
         {
           id: "toast",
-          name: t("Toast 轻提示", "Toast"),
+          name: t("轻提示 · Toast", "Toast"),
           subtitle: t("3 秒自动消失的轻量提示：看完即走。", "A light notice that auto-dismisses in ~3s: read and gone."),
           keyword: t("操作成功后弹 Toast，2.5 秒自动消失，堆叠上限 3 条", "A success Toast that auto-dismisses in 2.5s, max 3 stacked"),
           stage: <ToastStage />,
         },
         {
           id: "banner",
-          name: t("Alert 横幅", "Alert Banner"),
+          name: t("横幅 · Alert", "Alert Banner"),
           subtitle: t("常驻页面内的持久警示：问题不解决不消失。", "A persistent in-page warning: stays until the problem resolves."),
           keyword: t("页面顶部加警告横幅，语义色底 + 图标，用户手动关闭", "A warning banner at the page top with semantic fill, icon and manual close"),
           stage: <BannerStage />,
@@ -763,19 +763,19 @@ export function VersusPanel() {
     },
     {
       id: "loading",
-      title: "Skeleton·Spinner",
+      title: t("骨架屏·加载圈", "Skeleton·Spinner"),
       subtitle: t("两种『加载中』的脾气。", "Two temperaments of 'loading'."),
       options: [
         {
           id: "skeleton",
-          name: t("Skeleton 骨架屏", "Skeleton"),
+          name: t("骨架屏 · Skeleton", "Skeleton"),
           subtitle: t("已知布局结构的优雅灰框占位。", "The elegant gray placeholder for known layouts."),
           keyword: t("列表加载用骨架屏，头像圆 + 两行文字条 + 扫光", "A list skeleton with avatar circle + text bars + shimmer"),
           stage: <SkeletonStage />,
         },
         {
           id: "spinner",
-          name: t("Spinner 转圈", "Spinner"),
+          name: t("转圈 · Spinner", "Spinner"),
           subtitle: t("未知结构或按钮内等待的旋转圈。", "A spinner for unknown structure or in-button waits."),
           keyword: t("等待期间显示居中 spinner 转圈，主色 500ms 一圈", "A centered spinner while waiting, brand color, 500ms per revolution"),
           stage: <SpinnerStage />,
@@ -784,19 +784,19 @@ export function VersusPanel() {
     },
     {
       id: "position",
-      title: "Sticky·Fixed",
+      title: t("粘性·固定定位", "Sticky·Fixed"),
       subtitle: t("吸顶的两种姿势。", "Two ways to pin a header."),
       options: [
         {
           id: "sticky",
-          name: t("Sticky 粘性定位", "Sticky"),
+          name: t("粘性定位 · Sticky", "Sticky"),
           subtitle: t("不脱离文档流、滚到边缘才吸住。", "Stays in flow; pins only when reaching the edge."),
           keyword: t("导航用 position: sticky 吸顶 + 毛玻璃背景", "A sticky-positioned navbar with a frosted backdrop"),
           stage: <StickyStage />,
         },
         {
           id: "fixed",
-          name: t("Fixed 固定定位", "Fixed"),
+          name: t("固定定位 · Fixed", "Fixed"),
           subtitle: t("永远悬浮钉死在视口某处，会盖住内容。", "Forever pinned to the viewport, covering whatever is under it."),
           keyword: t("顶栏用 position: fixed 固定视口，内容加 padding-top 补偿", "A fixed-position top bar with padding-top compensation on content"),
           stage: <FixedStage />,
@@ -805,19 +805,19 @@ export function VersusPanel() {
     },
     {
       id: "paging",
-      title: "Pagination·Infinite",
+      title: t("分页·无限滚动", "Pagination·Infinite"),
       subtitle: t("精准取数还是信息流？", "Precise paging or an endless feed?"),
       options: [
         {
           id: "pagination",
-          name: t("Pagination 分页器", "Pagination"),
+          name: t("分页器 · Pagination", "Pagination"),
           subtitle: t("后台精准查某页数据：页码明确、可跳转、可分享 URL。", "Console-grade precision: explicit pages, jumpable, shareable URLs."),
           keyword: t("后台列表用分页器：页码 + 每页条数 + 总数，支持 URL 同步页码", "A console list with pagination: page numbers, page size, total count, URL-synced page"),
           stage: <PaginationStage />,
         },
         {
           id: "infinite",
-          name: t("Infinite Scroll 无限滚动", "Infinite Scroll"),
+          name: t("无限滚动 · Infinite Scroll", "Infinite Scroll"),
           subtitle: t("信息流刷内容：滚到底自动追加，沉浸不断流。", "Feeds for browsing: auto-append at the bottom, never breaking the flow."),
           keyword: t("信息流用无限滚动：触底自动加载下一页 + 加载指示器", "An infinite-scroll feed: auto-load the next page at the bottom with a loading indicator"),
           stage: <InfiniteScrollStage />,
@@ -826,19 +826,19 @@ export function VersusPanel() {
     },
     {
       id: "tabs-seg",
-      title: "Tabs·Segmented",
+      title: t("选项卡·分段控制", "Tabs·Segmented"),
       subtitle: t("页面级切换还是局部参数？", "Page-level switching or local params?"),
       options: [
         {
           id: "tabs",
-          name: t("Tabs 选项卡", "Tabs"),
+          name: t("选项卡 · Tabs", "Tabs"),
           subtitle: t("页面级大内容切换：整块区域换页。", "Page-level content blocks: whole sections swap."),
           keyword: t("页面级内容用 Tabs，键盘可达 + 指示线滑动", "Use Tabs for page-level content, keyboard reachable with a sliding indicator"),
           stage: <PageTabsStage />,
         },
         {
           id: "segmented",
-          name: t("Segmented 分段控制器", "Segmented Control"),
+          name: t("分段控制器 · Segmented", "Segmented Control"),
           subtitle: t("局部参数/视图单选：切换就地生效。", "Local param/view single-select: applies in place."),
           keyword: t("时间粒度切换用 Segmented Control（日/周/月），不承担导航", "Granularity switching uses a Segmented Control (day/week/month), never navigation"),
           stage: <SegmentedVsStage />,
@@ -847,26 +847,26 @@ export function VersusPanel() {
     },
     {
       id: "form-toggles",
-      title: "Switch·Checkbox·Radio",
+      title: t("开关·复选·单选", "Switch·Checkbox·Radio"),
       subtitle: t("即时生效、提交生效、互斥单选。", "Instant, on-submit, and mutually exclusive."),
       options: [
         {
           id: "switch",
-          name: t("Switch 开关", "Switch"),
+          name: t("开关 · Switch", "Switch"),
           subtitle: t("即时生效：一翻就改运行状态。", "Instant: one flip changes state right away."),
           keyword: t("即时生效的设置用 Switch（role=switch），翻转即 PATCH", "Use a Switch (role=switch) for instant-effect settings — a PATCH per flip"),
           stage: <SwitchVsStage />,
         },
         {
           id: "checkbox",
-          name: t("Checkbox 复选框", "Checkbox"),
+          name: t("复选框 · Checkbox", "Checkbox"),
           subtitle: t("多选暂存，随表单提交才生效。", "Multi-select staged, applied with the form."),
           keyword: t("批量勾选/同意条款用 Checkbox，随表单提交生效", "Use Checkboxes for batch picks and consent — applied on submit"),
           stage: <CheckboxVsStage />,
         },
         {
           id: "radio",
-          name: t("Radio 单选框", "Radio"),
+          name: t("单选框 · Radio", "Radio"),
           subtitle: t("互斥单选：选了 A 就不能选 B。", "Mutually exclusive: pick A, lose B."),
           keyword: t("互斥选项用 Radio group，默认选中一项", "Use a Radio group for mutually exclusive options, one pre-selected"),
           stage: <RadioVsStage />,
@@ -875,19 +875,19 @@ export function VersusPanel() {
     },
     {
       id: "menu-vs-select",
-      title: "Dropdown·Combobox",
+      title: t("下拉菜单·组合框", "Dropdown·Combobox"),
       subtitle: t("触发命令还是选择表单值？", "Triggering commands or picking values?"),
       options: [
         {
           id: "menu",
-          name: t("Dropdown Menu 命令菜单", "Dropdown Menu"),
+          name: t("命令菜单 · Dropdown Menu", "Dropdown Menu"),
           subtitle: t("⋮ 展开命令清单：编辑 / 复制 / 删除。", "The ⋮ command list: edit / copy / delete."),
           keyword: t("行级操作用 Dropdown Menu（role=menu），破坏项标红二次确认", "Row actions use a Dropdown Menu (role=menu) with destructive items red and confirmed"),
           stage: <DropdownVsStage />,
         },
         {
           id: "combobox",
-          name: t("Combobox 选择器", "Combobox"),
+          name: t("选择器 · Combobox", "Combobox"),
           subtitle: t("带输入过滤，选一个值填进表单。", "Typed filtering; picks one value into the form."),
           keyword: t("大数据量选值用 Combobox：输入过滤 + 键盘可达 + 多选标签", "Large option sets use a Combobox: typed filtering + keyboard + multi-select tags"),
           stage: <ComboboxVsStage />,
@@ -929,7 +929,7 @@ export function VersusPanel() {
           {groups.map((g) => (
             <button
               key={g.id}
-              onClick={() => setGid(g.id)}
+              onClick={() => setGid(g.id)} aria-pressed={g.id===gid}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 g.id === gid
                   ? "bg-violet-600 text-white shadow-sm"

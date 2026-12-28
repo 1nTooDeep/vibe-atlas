@@ -157,7 +157,7 @@ section { scroll-margin-top: 72px; }`,
     annotations: [
       { label: "大标题 ≤ 2 行", positionClass: "top-3 left-3" },
       { label: "唯一主 CTA", positionClass: "bottom-11 left-3" },
-      { label: "氛围背景层", positionClass: "top-3 right-3" },
+      { label: "氛围背景层", positionClass: "bottom-3 right-3" },
     ],
     canvasBgClass: "bg-slate-100",
     cssSnippet: `.hero {

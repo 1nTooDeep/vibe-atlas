@@ -14,11 +14,11 @@ export const WORKFLOW_EN: Record<string, EnTermOverlay> = {
     annotations: [
       { label: "Scroll inside the frame", positionClass: "top-3 left-3" },
       { label: "Header pins, never scrolls away", positionClass: "top-3 right-3" },
-      { label: "Hover a row for actions", positionClass: "bottom-3 left-3" },
+      { label: "Edit / confirm deletion", positionClass: "bottom-3 left-3" },
     ],
     prompts: {
       basic: "Implement a data table: sticky header, tabular-nums right-aligned number columns, hover-revealed row actions, truncated text.",
-      pro: "Implement a professional Data Table: wrap in overflow-auto (mobile never blows out); sticky top-0 header with bottom shadow; tabular-nums right-aligned numbers; Edit/Delete fading in on row hover with the action column pinned right; name column truncate with hover full text; row hover bg-slate-50; empty and loading states included.",
+      pro: "Implement a professional Data Table: wrap in overflow-auto (mobile never blows out); sticky top-0 header with bottom shadow; tabular-nums right-aligned numbers; Edit/Delete fading in on row hover with the action column pinned right; name column truncate with hover full text; row hover bg-slate-50; edit in a compact form; confirm destructive deletion and restore focus; empty and loading states included.",
     },
   },
   "metric-card": {

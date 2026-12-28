@@ -10,10 +10,12 @@ export default function FocusTrapDemo() {
   const [open, setOpen] = useState(false);
   const [focusLabel, setFocusLabel] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const openedRef=useRef(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) { if (openedRef.current && triggerRef.current) triggerRef.current.focus({preventScroll:true}); return; }
+    openedRef.current=true;
     const panel = panelRef.current;
     if (!panel) return;
     const first = panel.querySelector<HTMLElement>(FOCUSABLE);
@@ -53,7 +55,8 @@ export default function FocusTrapDemo() {
 
   return (
     <div className="absolute inset-0 grid place-items-center bg-slate-50 p-4 pb-10 pt-11">
-      {!open ? (
+      <div className="relative grid h-full w-full place-items-center">
+      <div inert={open} aria-hidden={open} className={`absolute inset-0 grid place-items-center motion-safe:transition-opacity motion-safe:duration-200 ${open?"pointer-events-none opacity-0":"opacity-100"}`}>
         <div className="text-center">
           <button
             ref={triggerRef}
@@ -67,13 +70,13 @@ export default function FocusTrapDemo() {
             {t("打开后连按 Tab：焦点出不去", "Open it, hammer Tab: focus can't escape")}
           </p>
         </div>
-      ) : (
+      </div>
         <div
           ref={panelRef}
           role="dialog"
-          aria-modal="true"
+          aria-modal={open} inert={!open} aria-hidden={!open}
           aria-label={t("焦点圈禁演示", "Focus trap demo")}
-          className="w-full max-w-[250px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl"
+          className={`w-full max-w-[250px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl motion-safe:transition-[opacity,transform] motion-safe:duration-200 ${open?"opacity-100 scale-100":"pointer-events-none opacity-0 scale-95"}`}
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-800">{t("圈禁中", "Trapped")}</span>
@@ -103,7 +106,7 @@ export default function FocusTrapDemo() {
             focus → <span className="text-sky-600">{focusLabel}</span>
           </p>
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useI18n } from "../../i18n";
+import { StyledSelect } from "../components/StyledSelect";
 
 export function ChartFrame({ title, subtitle, controls, children, detail }: {
   title: string; subtitle: string; controls?: ReactNode; children: ReactNode; detail: ReactNode;
@@ -35,10 +36,8 @@ export function Segments<T extends string>({ label, items, selected, onChange }:
 }
 
 export function PointSelect({ label, selected, options, onChange }: { label: string; selected: number; options: string[]; onChange: (index: number) => void }) {
-  return <label className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600">
+  return <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-slate-600">
     <span className="shrink-0">{label}</span>
-    <select value={selected} onChange={e => onChange(Number(e.target.value))} className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800 focus-visible:outline-2 focus-visible:outline-sky-700">
-      {options.map((option, index) => <option key={index} value={index}>{option}</option>)}
-    </select>
-  </label>;
+    <div className="min-w-0 flex-1"><StyledSelect label={label} value={String(selected)} options={options.map((option, index) => ({value:String(index),label:option}))} onChange={value=>onChange(Number(value))} placement="top"/></div>
+  </div>;
 }

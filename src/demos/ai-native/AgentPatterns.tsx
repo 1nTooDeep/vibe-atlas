@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ArrowUp, ChevronDown, FileText, Paperclip, Terminal, X } from "lucide-react";
+import { ArrowUp, ChevronDown, FileText, MessageCircle, ListChecks, Paperclip, Terminal, X } from "lucide-react";
 import { useI18n } from "../../i18n";
 
 function Frame({ title, badge, children }: { title: string; badge: string; children: ReactNode }) {
@@ -33,8 +33,8 @@ export function ChatComposerDemo() {
         <textarea aria-label={t("消息内容","Message")} rows={2} maxLength={180} value={value} onChange={(e)=>setValue(e.target.value)} placeholder={t("例如：解释什么是死锁…","e.g. Explain deadlock…")} className="w-full resize-none rounded-lg px-2 py-2 text-sm text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-sky-400"/>
         <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2">
           <button type="button" aria-pressed={attached} aria-label={t("添加示例附件","Attach sample file")} className="grid size-10 place-items-center rounded-lg border border-slate-200 hover:bg-slate-50" onClick={()=>setAttached(v=>!v)}><Paperclip size={16}/></button>
-          {(["ask","plan"] as const).map(m=><button type="button" key={m} aria-pressed={mode===m} className={`${control} ${mode===m?"border-sky-400 bg-sky-50 text-sky-800":""}`} onClick={()=>setMode(m)}>{m==="ask"?t("提问","Ask"):t("计划","Plan")}</button>)}
-          <button type="submit" disabled={!value.trim()} aria-label={t("发送消息","Send message")} className="ml-auto grid size-10 shrink-0 place-items-center rounded-lg bg-slate-900 text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"><ArrowUp size={18}/></button>
+          {(["ask","plan"] as const).map(m=><button type="button" key={m} aria-pressed={mode===m} className={`${control} inline-flex items-center gap-1 ${mode===m?"border-sky-400 bg-sky-50 text-sky-800":""}`} onClick={()=>setMode(m)}>{m==="ask"?<MessageCircle size={14}/>:<ListChecks size={14}/>} {m==="ask"?t("提问","Ask"):t("计划","Plan")}</button>)}
+          <button type="submit" disabled={!value.trim()} aria-label={t("发送消息","Send message")} className="ml-auto grid size-10 shrink-0 place-items-center rounded-full bg-slate-900 text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"><ArrowUp size={18}/></button>
         </div>
       </form>
     </div>

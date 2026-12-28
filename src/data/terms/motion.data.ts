@@ -69,7 +69,7 @@ export const MOTION_TERMS: GlossaryTerm[] = [
     prompts: {
       basic:
         "给按钮和输入框加 focus-visible 聚焦环：2px 天蓝色 outline + 2px offset。",
-      pro: "实现 Focus Ring 规范：统一 focus-visible:outline-2 outline-offset-2 主色 token；圆角元素环随形状；暗色模式换亮色环；禁止全局 outline:none；输入框聚焦时 label 同步变色；Tab 顺序符合 DOM 顺序。",
+      pro: "实现 Focus Ring 规范：统一 focus-visible:outline-2 outline-offset-2 主色 token；圆角元素环随形状；暗色模式换亮色环；禁止全局 outline:none；输入框聚焦时 label 同步变色；Tab 顺序符合 DOM 顺序；演示按钮调用真实 focus()、明确显示聚焦环。",
     },
   },
   {
@@ -136,7 +136,7 @@ if (!ok) setCount((c) => c - 1); // 3. 失败回滚 + Toast`,
     prompts: {
       basic:
         "骨架屏加 shimmer 扫光：1.6s 循环的白色高光从左到右扫过占位块。",
-      pro: "实现 shimmer 扫光：::after 光带 translateX(-100%→100%) 1.6s infinite；光带颜色 rgb(255 255 255/.6)；prefers-reduced-motion 时替换为 2s 呼吸透明度；长列表用 content-visibility 限制动画范围；提供重播按钮（演示用）。",
+      pro: "实现 shimmer 扫光：::after 光带 translateX(-100%→100%) 1.6s infinite；光带颜色 rgb(255 255 255/.6)；prefers-reduced-motion 时关闭扫光、保留静态占位；长列表用 content-visibility 限制动画范围；提供重播按钮（演示用）。",
     },
   },
   {
@@ -478,6 +478,7 @@ frame.textContent = target
     annotations: [
       { label: "切换 加载/完成", positionClass: "top-3 left-3" },
       { label: "结构预演", positionClass: "bottom-3 left-3" },
+      { label: "1.6s Shimmer 高光", positionClass: "top-3 right-3" },
     ],
     canvasBgClass: "bg-white",
     cssSnippet: `.skeleton {
@@ -493,7 +494,7 @@ frame.textContent = target
     prompts: {
       basic:
         "列表加载时显示骨架屏：灰色头像圆 + 两行文字条，带扫光动画。",
-      pro: "实现 Skeleton 组件族：avatar/title/text/media 四种形状可组合；扫光 1.6s 循环并尊重 prefers-reduced-motion（退化为呼吸透明度）；数据到达后 150ms 交叉淡入替换骨架；骨架布局与真实内容像素级对齐。",
+      pro: "实现 Skeleton 组件族：avatar/title/text/media 四种形状可组合；扫光 1.6s 循环并尊重 prefers-reduced-motion（关闭扫光、保留静态占位）；数据到达后 150ms 交叉淡入替换骨架；骨架布局与真实内容像素级对齐。",
     },
     versusGroup: "loading-state",
   },

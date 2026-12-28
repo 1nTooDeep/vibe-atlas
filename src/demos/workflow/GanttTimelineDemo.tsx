@@ -33,17 +33,17 @@ export default function GanttTimelineDemo() {
             {TASKS.map((item) => {
               const active = selected === item.id;
               const prerequisite = (task.deps as readonly string[]).includes(item.id);
-              return <button type="button" key={item.id} aria-pressed={active} onClick={() => setSelected(item.id)} className={`grid min-h-12 w-full grid-cols-[minmax(84px,1fr)_3fr] items-center gap-3 rounded-md border-b border-slate-100 px-1 text-left focus-visible:outline-2 focus-visible:outline-sky-600 ${active ? "bg-sky-50" : "hover:bg-slate-50"}`}>
+              return <button type="button" key={item.id} aria-pressed={active} onClick={() => setSelected(item.id)} className={`grid min-h-12 w-full grid-cols-[minmax(84px,1fr)_3fr] items-center gap-3 rounded-md border-b border-slate-100 px-1 text-left focus-visible:outline-2 focus-visible:outline-sky-600 motion-safe:transition-colors motion-safe:duration-200 ${active ? "bg-sky-50" : "hover:bg-slate-50"}`}>
                 <span className="text-xs font-semibold text-slate-700">{t(item.zh,item.en)} {prerequisite && <span className="ml-1 text-[10px] text-indigo-700">↗</span>}</span>
                 <span className="relative h-7 rounded bg-slate-50" style={{backgroundImage:"repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 6 - 1px), #e2e8f0 calc(100% / 6 - 1px), #e2e8f0 calc(100% / 6))"}}>
-                  <span className={`absolute inset-y-1 rounded-sm ${item.color} ${active ? "ring-2 ring-sky-800 ring-offset-1" : prerequisite ? "opacity-90" : "opacity-60"}`} style={{left:`${item.start/6*100}%`,width:`${(item.end-item.start)/6*100}%`}}/>
+                  <span className={`absolute inset-y-1 rounded-sm motion-safe:transition-[opacity,box-shadow] motion-safe:duration-200 ${item.color} ${active ? "ring-2 ring-sky-800 ring-offset-1" : prerequisite ? "opacity-90" : "opacity-60"}`} style={{left:`${item.start/6*100}%`,width:`${(item.end-item.start)/6*100}%`}}/>
                 </span>
               </button>
             })}
           </div>
         </div>
         <div aria-live="polite" className="border-t border-slate-200 bg-slate-50 px-4 py-3">
-          <strong className="text-sm text-slate-800">{t(task.zh,task.en)} · {task.end-task.start}m</strong>
+          <strong key={selected} className="atlas-fade-in text-sm text-slate-800">{t(task.zh,task.en)} · {task.end-task.start}m</strong>
           <p className="mt-1 text-xs leading-relaxed text-slate-600">{t("前置依赖：","Depends on: ")}{task.deps.length ? names(task.deps) : t("无","None")}</p>
         </div>
       </div>

@@ -8,7 +8,7 @@ export const AI_NATIVE_TERMS: GlossaryTerm[] = [
     enName: "Streaming Output",
     cnName: "流式输出",
     tag: "AI 回答逐字出现",
-    colloquialAliases: ["流式输出", "打字机效果", "逐字出现", "AI生成动画"],
+    colloquialAliases: ["流式输出", "打字机效果", "逐字出现", "AI生成动画", "扫光生成文字", "shimmer reveal"],
     oneLiner:
       "AI 回答不要等 2 秒整段闪现：逐字流式输出 + 末尾闪烁光标 + 随时可停的生成按钮，等待感直接砍半。",
     backendAnalogy:
@@ -18,7 +18,7 @@ export const AI_NATIVE_TERMS: GlossaryTerm[] = [
       "流式别卡顿（按 chunk 而非逐字符定时）；代码块中途要保持 Markdown 结构；停止生成要中断请求而不只是停动画。",
     anatomy: ["逐 chunk 渲染", "末尾光标脉动", "随时停止生成", "完成后光标消失"],
     annotations: [
-      { label: "切换 整段/流式", positionClass: "top-3 left-3" },
+      { label: "整段 / 打字 / 扫光", positionClass: "top-3 left-3" },
       { label: "流式可中途停止", positionClass: "bottom-3 left-3" },
     ],
     canvasBgClass: "bg-white",
@@ -29,8 +29,8 @@ for await (const chunk of stream) {
 .cursor { animation: blink 1s steps(2) infinite; }`,
     prompts: {
       basic:
-        "AI 回答改为流式输出：逐字出现 + 末尾闪烁光标，提供停止生成按钮。",
-      pro: "实现流式输出对比演示：整段模式（loading 2s 后一次性渲染）vs 流式模式（chunk 追加 + 末尾光标 steps 闪烁）；停止按钮中断流并保留已生成部分；完成后光标消失；按 SSE chunk 模拟而非逐字符定时；reduced-motion 退化为分段淡入。",
+        "AI 回答用流式输出：选择打字或高光扫过新增文字效果，提供停止按钮。尊重减少动态效果。",
+      pro: "实现流式输出对比演示：整段模式（loading 2s 后一次性渲染）vs 流式模式（chunk 追加 + 末尾光标 steps 闪烁）vs 扫光模式（新增 chunk 轻量高光显现，历史内容保持静态）；停止按钮中断流并保留已生成部分；完成后光标消失；按 SSE chunk 模拟而非逐字符定时；reduced-motion 退化为分段淡入。",
     },
   },
 
@@ -67,7 +67,7 @@ for await (const chunk of stream) {
     "canvasBgClass": "bg-slate-50",
     "prompts": {
       "basic": "实现带文本框、附件、模式选择和发送按钮的对话输入区。",
-      "pro": "实现受控多行输入，附件可移除，模式采用互斥选项；空内容禁用发送，提交后保留已发消息并清理草稿；移动端按钮换行且可键盘操作。"
+      "pro": "实现受控多行输入，附件可移除，模式采用带图标的互斥选项，圆形发送按钮与发丝线分隔；空内容禁用发送，提交后保留已发消息并清理草稿；移动端按钮换行且可键盘操作。"
     }
   },
 

@@ -21,20 +21,20 @@ export const BASICS_TERMS: GlossaryTerm[] = [
     whenToUse: "一切布局。页面『哪里怪怪的但说不出』，八成是间距没走栅格。",
     pitfalls:
       "同一页面混用 10px/15px 这类任意值；亲密性倒置（标题离内容远、无关元素反而近）；全靠魔法数字没有 token。",
-    anatomy: ["4/8 步进（p-6 / gap-4 / gap-1.5）", "外层 > 组间 > 元素的递减", "亲密性原则：相关内容靠近", "间距用 token 不用魔法数"],
+    anatomy: ["4/8 步进（p-6 / gap-3 / gap-2）", "外层 > 组间 > 元素的递减", "亲密性原则：相关内容靠近", "间距用 token 不用魔法数"],
     annotations: [
       { label: "切换 拥挤/栅格", positionClass: "top-3 left-3" },
       { label: "外层 > 组间 > 元素", positionClass: "bottom-3 left-3" },
     ],
     canvasBgClass: "bg-slate-50",
     cssSnippet: `.card { padding: 24px; }              /* 外层 p-6 */
-.section + .section { margin-top: 16px; } /* 组间 gap-4 */
-.label  { margin-bottom: 6px; }           /* 元素内 gap-1.5 */
+.section + .section { margin-top: 12px; } /* 组间 gap-3 */
+.label  { margin-bottom: 8px; }           /* 元素内 gap-2 */
 /* 全部是 4 的倍数 */`,
     prompts: {
       basic:
-        "用 8px 栅格体系重排这张卡片：外层 p-6、组间 gap-4、文字 gap-1.5，杜绝任意间距值。",
-      pro: "建立间距体系：全部间距取 4px 步进 token；外层容器 padding(24) > 分组间距(16) > 元素内间距(6) 递减（亲密性原则）；提供 拥挤随机间距 vs 栅格化 对比开关；清除所有魔法数字，改用 spacing token。",
+        "用 4px 栅格体系重排这张卡片：外层 p-6、组间 gap-3、文字 gap-2，杜绝任意间距值。",
+      pro: "建立间距体系：全部间距取 4px 步进 token；外层容器 padding(24) > 分组间距(12) > 元素内间距(8) 递减（亲密性原则）；提供 拥挤随机间距 vs 栅格化 对比开关；稳定预留展示区、分段选择 200ms 过渡；清除所有魔法数字，改用 spacing token。",
     },
   },
   {
@@ -131,7 +131,7 @@ export const BASICS_TERMS: GlossaryTerm[] = [
     prompts: {
       basic:
         "三张叠放卡片，点击切换 z-10/z-20/z-30，演示谁在最前面。",
-      pro: "实现 z-index 层级演示：三张错位叠放卡片，点击任意一张把它带到最前（z 值提升 + 200ms 过渡）；附 stacking context 陷阱对照：父级带 transform 时子级 z 失效；建立 z 阶梯 token（dropdown 100 / drawer 200 / modal 300 / toast 400）并全站统一消费。",
+      pro: "实现 z-index 层级演示：三张错位叠放卡片，点击任意一张把它带到最前（z 值立即提升，描边与阴影过渡 200ms）；附 stacking context 陷阱对照：父级带 transform 时子级 z 失效；建立 z 阶梯 token（dropdown 100 / drawer 200 / modal 300 / toast 400）并全站统一消费。",
     },
   },
   {

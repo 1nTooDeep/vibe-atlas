@@ -10,27 +10,27 @@ export const CONTENT_EN: Record<string, EnTermOverlay> = {
     backendAnalogy: "A conversion pipeline with a clear input and output: Markdown is the portable persistent format, HTML is the view.",
     whenToUse: "Knowledge bases, AI reports, technical documentation, READMEs and engineering notes.",
     pitfalls: "Never inject untrusted HTML. State the supported Markdown subset, adapt split layout to small screens, and retain the draft when switching modes.",
-    anatomy: ["Source text input", "Live rendered preview", "Edit, split and preview modes", "Character count and draft state"],
-    annotations: [{label: "Edit the source and watch the live preview", positionClass: "top-2 left-3"}],
+    anatomy: ["Source text input", "Live rendered preview", "Smooth edit/split/preview switching", "Persistent draft, caret and scroll", "Character count"],
+    annotations: [{label: "Switch modes without losing the draft or caret", positionClass: "top-2 left-3"}],
     prompts: {
-      basic: "Build a Markdown editor with source input, live preview and edit, split and preview modes.",
-      pro: "Keep the Markdown source as the only draft state; safely render headings, lists, fenced code and quotes, disallow raw HTML and restrict URL protocols. Use two columns on desktop and tabs or stacking on narrow screens, preserve edits across modes, and label inputs and mode controls accessibly."
+      basic: "Build a Markdown editor with source input, live preview, edit/split/preview modes and restrained layout transitions.",
+      pro: "Keep the Markdown source as the only draft state; safely render headings, lists, fenced code and quotes, disallow raw HTML and restrict URL protocols. Use desktop columns and stacked narrow-screen rows; keep panels mounted and animate grid tracks and opacity over about 200ms. Mark hidden panes inert and aria-hidden. Preserve drafts, selection/caret and reasonable scroll positions through rapid switches; use immediate reduced-motion updates and accessible labels."
     }
   },
   "rich-text-editor": {
     group: "Document editors",
     cnName: "Rich Text Editor",
-    tag: "WYSIWYG · Text blocks",
-    colloquialAliases: ["rich text", "WYSIWYG", "article editor", "block editor", "format toolbar"],
-    oneLiner: "Display styled headings, paragraphs and quotes directly in the editor so users can modify both text and formatting without learning markup.",
+    tag: "WYSIWYG · Floating formatting controls",
+    colloquialAliases: ["rich text", "WYSIWYG", "article editor", "block editor", "format toolbar", "Bubble Menu", "selection toolbar"],
+    oneLiner: "Display styled headings, paragraphs and quotes directly in the editor, with formatting controls floating above selected text. See Floating Toolbar under Components.",
     backendAnalogy: "Like a document's list of blocks with stable IDs: text and formatting properties are stored separately for persistence and review.",
     whenToUse: "Knowledge authoring, content management, explanatory documents and visually driven editing.",
-    pitfalls: "Do not format the wrong content. Make selection versus whole-block scope explicit; sanitize pasted content and support undo, keyboard editing and safe serialization in production.",
-    anatomy: ["Formatting toolbar", "Editable text", "Active block indicator", "Block styles and bold/italic", "Add and remove blocks"],
-    annotations: [{label: "Select a block and try the formatting toolbar", positionClass: "top-2 left-3"}],
+    pitfalls: "Make block headings versus inline selection formatting explicit; sanitize pasted content, restrict link protocols, preserve undo and keyboard access. This lightweight example uses browser-native editing commands; a production editor should use a structured model.",
+    anatomy: ["Editable document", "Range-anchored bubble menu", "Block headings and inline formatting", "Safe links, undo and redo", "Add/remove blocks"],
+    annotations: [{label: "Select text to reveal the floating toolbar", positionClass: "top-2 left-3"}],
     prompts: {
-      basic: "Create a rich text editor with a formatting toolbar, editable content, headings, quotes, bold and italic controls.",
-      pro: "Use a structured document model; synchronize toolbar state with the selection or active block; preserve focus, support keyboard interactions and undo, and sanitize pasted content. Wrap the toolbar on mobile. This lightweight example formats whole blocks and adds/removes blocks without claiming full inline formatting."
+      basic: "Create a working rich text editor with a selection-anchored toolbar, headings, bold, italic, links and undo.",
+      pro: "Use a structured document model in production. Anchor the Bubble Menu to the selection Range; place it above or flip below, clamp to visible bounds and retain selection/focus. Apply bold, italic and links to the range, headings to its block. Support undo/redo, plaintext paste, HTTP(S) links, keyboard entry to the toolbar and Escape back to text; prevent mobile overflow, use a 150ms enter/exit transition or immediate reduced-motion update. Keep document actions in the fixed header, without duplicating formatting controls."
     }
   },
   "code-block": {

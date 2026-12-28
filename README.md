@@ -14,9 +14,9 @@ VibeAtlas teaches those words with working demos instead of definitions. Every t
 
 ## What's inside
 
-- 125 terms in ten modules: basics, visual styles, layout & navigation, common components, data & workflow, motion & feedback, typography & color, AI-native UI, data visualization, and long-form content & editing. Each one has a demo you can poke at: inspect a station’s neighbors, collapse a network into districts, pan a graph with a minimap, or open a modal.
+- 128 terms in ten modules: basics, visual styles, layout & navigation, common components, data & workflow, motion & feedback, typography & color, AI-native UI, data visualization, and long-form content & editing. Each one has a demo you can poke at: inspect a station’s neighbors, collapse a network into districts, pan a graph with a minimap, or open a modal.
 - The Data & Workflow module includes graphs, metric cards, tables and an interactive Gantt timeline. AI-native UI includes streaming output, chat composer, tool-call inspector and approval card.
-- Data Visualization covers line and bar charts, heatmaps, scatter plots and gauges. Long-form Content & Editing covers Markdown and rich text editors, code blocks, diff views and document outlines.
+- Data Visualization covers line/bar charts, heatmaps, scatter plots, gauges and a linked chart-filter dashboard. Long-form Content & Editing covers Markdown and rich text editors, code blocks, diff views and document outlines. Common Components includes a standalone floating selection toolbar (Bubble Menu) and native/custom control comparison.
 - Motion & Feedback includes enter/exit (fade, slide, scale), expandable layout, crossfade, and error shake demos. A filterable Transition animation feature tag links the five charts to motion principles.
 - Responsive demo footprints: compact (default), wide (two columns), and showcase (full row). Wide and showcase demos support an expanded interactive view.
 - Breathing annotation badges on every canvas. Toggle them globally from the navbar, or hover a card to peek.
@@ -24,7 +24,7 @@ VibeAtlas teaches those words with working demos instead of definitions. Every t
 - A backend analogy on every term: elevation is a call stack, optimistic UI is write-cache-before-commit, a combobox is a WHERE clause wearing a form field.
 - Eight confusion labs for the pairs people mix up: Modal / Drawer / Popover, Toast / Banner, Skeleton / Spinner, Sticky / Fixed, Pagination / Infinite scroll, Tabs / Segmented control, Switch / Checkbox / Radio, Dropdown menu / Combobox. Each lab is a live side-by-side stage.
 - Five scenario recipes: SaaS admin, AI tool hero, CRUD list page, AI chat workbench, indie landing. Picking one pulls its recommended terms into the prompt mixer, which composes a structured agent prompt with a Don'ts checklist at the bottom.
-- Bilingual throughout: Chinese and English, switched in the navbar. The search index rebuilds per language.
+- Bilingual glossary content (Chinese/English), with seven UI locale options. The search index rebuilds per language.
 
 ## How to use it
 
@@ -46,7 +46,7 @@ npm run preview
 npm run check
 ```
 
-The build runs the data check and the type checker first (`check-data && tsc && vite build`). `npm run check` asserts the things a human would otherwise have to eyeball across 125 terms: every term has a canvas in `src/demos/registry.tsx`, every term has an English overlay, no orphan overlays or registrations, every recipe only references terms that exist. CI runs it on every push and pull request (`.github/workflows/ci.yml`).
+The build runs the data check and the type checker first (`check-data && tsc && vite build`). `npm run check` asserts the things a human would otherwise have to eyeball across 128 terms: every term has a canvas in `src/demos/registry.tsx`, every term has an English overlay, no orphan overlays or registrations, every recipe only references terms that exist. CI runs it on every push and pull request (`.github/workflows/ci.yml`).
 
 The codebase separates data, demos, and the app shell: term data in `src/data`, one canvas per term in `src/demos`, the app shell in `src/components`. Canvases are lazy: each one is its own chunk, mounted only when it comes within 400px of the viewport (`LazyDemo`), and the non-default UI dictionaries are fetched on demand.
 

@@ -18,6 +18,7 @@ export default function CountUpDemo() {
 
   const play = () => {
     cancelAnimationFrame(raf.current);
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setVals(TARGETS.map(x=>x.value));return;}
     const start = performance.now();
     const tick = (now: number) => {
       const p = Math.min((now - start) / 1200, 1);
@@ -35,10 +36,10 @@ export default function CountUpDemo() {
 
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-white p-4">
-      <div className="flex gap-6">
+      <div className="grid w-full max-w-[300px] grid-cols-3 gap-1">
         {TARGETS.map((x, i) => (
           <div key={x.en} className="text-center">
-            <div className="text-xl font-black tabular-nums tracking-tight text-slate-900">
+            <div className="text-base sm:text-lg font-mono font-black tabular-nums tracking-tight text-slate-900">
               {fmt(vals[i], x.decimals)}
               <span className="text-xs font-bold text-slate-400">{x.suffix}</span>
             </div>

@@ -21,7 +21,7 @@ export const WORKFLOW_TERMS: GlossaryTerm[] = [
     annotations: [
       { label: "在框内上下滚动", positionClass: "top-3 left-3" },
       { label: "表头吸顶不滚走", positionClass: "top-3 right-3" },
-      { label: "悬停行看操作", positionClass: "bottom-3 left-3" },
+      { label: "编辑/删除确认", positionClass: "bottom-3 left-3" },
     ],
     canvasBgClass: "bg-white",
     cssSnippet: `.table-head { position: sticky; top: 0; background: #f8fafc; }
@@ -32,7 +32,7 @@ export const WORKFLOW_TERMS: GlossaryTerm[] = [
     prompts: {
       basic:
         "实现数据表格：吸顶表头、数值列 tabular-nums 右对齐、行悬停显示操作按钮、长文本省略。",
-      pro: "实现专业 Data Table：容器 overflow-auto 包裹（手机不撑爆）；表头 sticky top-0 + 底边阴影；数值列 tabular-nums 右对齐；行悬停淡入 编辑/删除 操作（操作列固定右侧）；名称列 truncate 单行省略悬停看全文；行 hover bg-slate-50；空态与加载态齐备。",
+      pro: "实现专业 Data Table：容器 overflow-auto 包裹（手机不撑爆）；表头 sticky top-0 + 底边阴影；数值列 tabular-nums 右对齐；行悬停淡入 编辑/删除 操作（操作列固定右侧）；名称列 truncate 单行省略悬停看全文；行 hover bg-slate-50；编辑弹层保存数据，删除二次确认，关闭后焦点回到触发按钮；空态与加载态齐备。",
     },
   },
   {

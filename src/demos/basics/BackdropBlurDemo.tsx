@@ -18,11 +18,11 @@ export default function BackdropBlurDemo() {
       </div>
       {/* 毛玻璃面板 */}
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/60 bg-white/25 px-6 py-4 text-center transition-all duration-150"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/60 bg-white/65 px-6 py-4 text-center transition-all duration-150"
         style={{ backdropFilter: `blur(${blur}px)`, WebkitBackdropFilter: `blur(${blur}px)` }}
       >
-        <div className="text-sm font-bold text-white drop-shadow-sm">Frosted Panel</div>
-        <div className="mt-0.5 text-[10px] font-medium text-white/80">blur({blur}px)</div>
+        <div className="text-sm font-bold text-slate-900">Frosted Panel</div>
+        <div className="mt-0.5 text-[10px] font-medium text-slate-800">blur({blur}px)</div>
       </div>
       <label className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm backdrop-blur">
         {t("模糊度", "Blur")}

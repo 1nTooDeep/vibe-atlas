@@ -56,7 +56,7 @@ export const MOTION_EN: Record<string, EnTermOverlay> = {
     ],
     prompts: {
       basic: "Add shimmer to the skeleton: a white highlight sweeping left-to-right every 1.6s.",
-      pro: "Implement shimmer: ::after band translating -100%→100% on a 1.6s loop; band color rgb(255 255 255/.6); prefers-reduced-motion swaps to a 2s breathing opacity; limit animation scope with content-visibility on long lists; a replay button for the demo.",
+      pro: "Implement shimmer: ::after band translating -100%→100% on a 1.6s loop; band color rgb(255 255 255/.6); prefers-reduced-motion keeps a static placeholder; limit animation scope with content-visibility on long lists; a replay button for the demo.",
     },
   },
   "spring-physics": {
@@ -283,10 +283,11 @@ export const MOTION_EN: Record<string, EnTermOverlay> = {
     annotations: [
       { label: "Toggle loading / loaded", positionClass: "top-3 left-3" },
       { label: "Structure rehearsal", positionClass: "bottom-3 left-3" },
+      { label: "1.6s shimmer sweep", positionClass: "top-3 right-3" },
     ],
     prompts: {
       basic: "Show a skeleton while the list loads: a gray avatar circle + two text bars, with a shimmer sweep.",
-      pro: "Implement a Skeleton family: composable avatar/title/text/media shapes; a 1.6s shimmer honoring prefers-reduced-motion (falls back to breathing opacity); a 150ms cross-fade into real content; skeleton layout pixel-aligned with the loaded content.",
+      pro: "Implement a Skeleton family: composable avatar/title/text/media shapes; a 1.6s shimmer honoring prefers-reduced-motion (keeps a static placeholder); a 150ms cross-fade into real content; skeleton layout pixel-aligned with the loaded content.",
     },
   },
   toast: {

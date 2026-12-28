@@ -2,6 +2,8 @@ import type { GlossaryTerm, ModuleId } from "../types/glossary";
 import { BASICS_TERMS } from "./terms/basics.data";
 import { STYLES_TERMS } from "./terms/styles.data";
 import { LAYOUTS_TERMS } from "./terms/layouts.data";
+import { FLOATING_TOOLBAR_TERM } from "./terms/floating-toolbar.data";
+import { NATIVE_CONTROLS_TERMS } from "./terms/native-controls.data";
 import { COMPONENTS_TERMS } from "./terms/components.data";
 import { MOTION_TERMS } from "./terms/motion.data";
 import { WORKFLOW_TERMS } from "./terms/workflow.data";
@@ -16,6 +18,8 @@ export const ALL_TERMS: GlossaryTerm[] = [
   ...STYLES_TERMS,
   ...LAYOUTS_TERMS,
   ...COMPONENTS_TERMS,
+  ...NATIVE_CONTROLS_TERMS,
+  FLOATING_TOOLBAR_TERM,
   ...WORKFLOW_TERMS,
   ...MOTION_TERMS,
   ...TYPOGRAPHY_TERMS,
@@ -32,7 +36,7 @@ export const TERMS_BY_MODULE: Record<ModuleId, GlossaryTerm[]> = {
   basics: BASICS_TERMS,
   styles: STYLES_TERMS,
   layouts: LAYOUTS_TERMS,
-  components: COMPONENTS_TERMS,
+  components: [...COMPONENTS_TERMS,...NATIVE_CONTROLS_TERMS,FLOATING_TOOLBAR_TERM],
   workflow: WORKFLOW_TERMS,
   motion: MOTION_TERMS,
   typography: TYPOGRAPHY_TERMS,

@@ -336,3 +336,14 @@
   outline: 2px solid #0ea5e9;
   outline-offset: 2px;
 }
+
+@keyframes atlas-fade { from { opacity: .25; } to { opacity: 1; } }
+@keyframes atlas-text-sweep { from { background-position: 130% 0; opacity: .35; } to { background-position: 0 0; opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-fade-in { animation: atlas-fade 180ms ease-out both; }
+  .atlas-stream-highlight { color: #334155; background: linear-gradient(90deg,#334155 30%,#0ea5e9 48%,#334155 68%) 0 0 / 220% 100%; background-clip:text; -webkit-text-fill-color:transparent; animation:atlas-text-sweep 180ms ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-shimmer::after { animation: none; background: none; }
+}

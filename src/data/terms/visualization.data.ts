@@ -15,13 +15,13 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
     backendAnalogy: "将按时间桶聚合的指标序列（timestamp, value）映射到 x/y 轴；切换时间范围相当于变更查询窗口。",
     whenToUse: "请求吞吐量、延迟趋势、资源使用率、收入等有时间先后关系的数值。",
     pitfalls: "别连接本无顺序的分类；不要把缺失点当成零；多条曲线要有能区分的标签；轴的范围和采样周期必须明确。",
-    anatomy: ["时间轴", "带单位的数值轴", "数据点与连线", "范围切换", "精确数值检查器"],
-    annotations: [{ label: "切换时间窗口", positionClass: "top-2 right-3" }],
+    anatomy: ["时间轴", "带单位的数值轴", "数据点与连线", "范围切换", "精确数值检查器", "定制日期选择器与数据提示"],
+    annotations: [{ label: "切换时间窗口", positionClass: "top-2 right-3" }, { label: "悬停或点选查看数值", positionClass: "top-2 left-3" }],
     canvasBgClass: "bg-slate-50",
     cssSnippet: '/* 原生 SVG：保持轴与数据点使用同一坐标转换 */\n<polyline points={points} fill="none" stroke="currentColor" />',
     prompts: {
       basic: "实现折线图，显示过去 7/14 天的请求吞吐量、单位与趋势，选中日期查看准确数值。",
-      pro: "按时间升序绘制 Line Chart，时间范围切换改变实际数据；Y 轴标注 req/s 与刻度，保留缺失值的断点；点击/触摸选择点，键盘用户可通过日期选择器读取数值；选中点显示前一周期变化。移动端保留首尾日期和必要间隔，不让标签重叠。窗口变化时按日期保持点的身份，在约 220ms 内缩放并裁剪可视范围；减弱动效时直接切换。"
+      pro: "按时间升序绘制 Line Chart，时间范围切换改变实际数据；Y 轴标注 req/s 与刻度，保留缺失值的断点；点击/触摸选择点，键盘用户可通过日期选择器读取数值；选中点显示前一周期变化。移动端保留首尾日期和必要间隔，不让标签重叠。窗口变化时按日期保持点的身份，在约 220ms 内缩放并裁剪可视范围；减弱动效时直接切换。日期选择复用可访问的定制 Select（箭头键、Enter、Esc、触屏）；悬停、点选或日期选择均显示高对比、边缘钳制的日期和 req/s 提示，避免原生 title。"
     }
   },
   {
@@ -114,6 +114,29 @@ export const VISUALIZATION_TERMS: GlossaryTerm[] = [
     prompts: {
       basic: "做一个容量仪表盘，标明使用率、正常/预警/严重阈值与剩余容量。",
       pro: "实现 Gauge Chart：固定 0–100% 量程，阈值 <60%、60–84%、≥85% 清晰标注；状态不仅用颜色，还显示文字与精确数值；模拟状态切换时读数、标记和剩余容量同步更新。仅在单指标有明确上下限时使用。标记沿半环弧线平滑移动，而非穿过图心；减弱动效时直接定位。"
+    }
+  },
+  {
+    id: "filtered-dashboard",
+    moduleId: "visualization",
+    features: ["transition-animation"],
+    group: "筛选联动与分析看板",
+    demoSize: "showcase",
+    enName: "Filter-linked Dashboard",
+    cnName: "图表与筛选联动",
+    tag: "同一筛选驱动多组件",
+    colloquialAliases: ["筛选联动", "组合看板", "监控看板", "多图联动", "dashboard filter", "全局筛选", "图表组合"],
+    oneLiner: "时间范围和服务维度共享同一筛选状态，指标卡与折线图从同一批观测值计算；无数据则明确说明，不画成零值。",
+    backendAnalogy: "一次受控查询参数（range, service）得到唯一视图数据；KPI 与趋势是该结果集的派生投影，不维护两份容易漂移的筛选。",
+    whenToUse: "监控、运营与分析看板；当多个图表应针对同一时间段、服务或区域同步变化时。",
+    pitfalls: "避免每张图维护独立筛选，旧响应不可覆盖新条件；区分缺失和零。数据更新动画只辅助理解，不当成加载动画，不移动控制区或丢失焦点。",
+    anatomy: ["共享时间与服务筛选", "当前条件与一键重置", "同一结果派生指标和趋势", "固定量程与随时间更新刻度", "明确无数据状态"],
+    annotations: [{label:"共享筛选条件",positionClass:"top-2 left-3"},{label:"重置恢复默认",positionClass:"top-2 right-3"}],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: 'const rows = filter(observations, range, service);\nconst kpis = summarize(rows);\nconst series = toSeries(rows); // 保留 null，勿补零',
+    prompts: {
+      basic: "做一张监控组合看板，用近 7/14 天和服务筛选同步更新 KPI 与折线图，保留当前条件、重置及无数据状态。",
+      pro: "共享时间和服务筛选状态，指标卡与趋势均从同一批筛选后的观测派生；标记单位、缺失记录与有效天数，过滤无结果时显示无数据、数值为 — 而非 0，折线中断缺失点。时间轴随范围更新且量程固定；以约 150–220ms 短淡入表现最新结果，连续切换只保留最新状态，减弱动效时直接更新；筛选控制和图例位置稳定，键盘焦点保留。手机端换行，可清除/重置到默认条件。"
     }
   },
 ];

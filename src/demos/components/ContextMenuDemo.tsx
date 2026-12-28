@@ -5,8 +5,11 @@ import { useI18n } from "../../i18n";
 /** Context Menu —— 右键在光标处落菜单：clamp 进画布，Esc / 点外部关闭 */
 export default function ContextMenuDemo() {
   const { t } = useI18n();
+  const triggerRef=useRef<HTMLButtonElement>(null);
+  const menuRef=useRef<HTMLDivElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const [lastPos,setLastPos]=useState<{x:number;y:number}|null>(null);
   const [acted, setActed] = useState<string | null>(null);
 
   const items = [
@@ -21,13 +24,17 @@ export default function ContextMenuDemo() {
     // clamp：菜单 128×108，不溢出画布
     const x = Math.min(clientX - r.left, r.width - 132);
     const y = Math.min(clientY - r.top, r.height - 112);
-    setPos({ x: Math.max(4, x), y: Math.max(4, y) });
+    const next={x:Math.max(4,x),y:Math.max(4,y)}; setLastPos(next);setPos(next);
     setActed(null);
   };
 
   useEffect(() => {
     if (!pos) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPos(null);
+    menuRef.current?.querySelector("button")?.focus({preventScroll:true});
+    const onKey = (e: KeyboardEvent) => {
+      if(e.key==="Escape"){setPos(null);triggerRef.current?.focus({preventScroll:true})}
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){const items=Array.from(menuRef.current?.querySelectorAll("button")??[]);if(!items.length)return;e.preventDefault(); const i=items.indexOf(document.activeElement as HTMLButtonElement);items[(i+(e.key==="ArrowDown"?1:-1)+items.length)%items.length]?.focus()}
+    };
     const onDown = (e: MouseEvent) => {
       if (!(e.target as HTMLElement).closest("[data-ctx-menu]")) setPos(null);
     };
@@ -59,18 +66,18 @@ export default function ContextMenuDemo() {
             </p>
           </div>
         </div>
-        {pos && (
+        {lastPos && (
           <div
-            data-ctx-menu
-            role="menu"
-            className="absolute z-10 w-32 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
-            style={{ left: pos.x, top: pos.y }}
+            ref={menuRef} data-ctx-menu
+            role="menu" inert={!pos} aria-hidden={!pos}
+            className={`absolute z-10 w-32 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl motion-safe:transition-[opacity,transform] motion-safe:duration-150 ${pos?"atlas-fade-in opacity-100 translate-y-0":"pointer-events-none opacity-0 -translate-y-1"}`}
+            style={{ left: lastPos.x, top: lastPos.y }}
           >
             {items.map((it) => (
               <button
                 key={it.en}
                 role="menuitem"
-                onClick={() => { setActed(t(it.zh, it.en)); setPos(null); }}
+                onClick={() => { setActed(t(it.zh, it.en)); setPos(null);triggerRef.current?.focus({preventScroll:true}); }}
                 className={`flex w-full items-center gap-2 px-3 py-1.5 text-left text-[10px] font-medium transition hover:bg-slate-50 ${it.danger ? "text-rose-600" : "text-slate-700"}`}
               >
                 <it.icon size={11} className={it.danger ? "text-rose-400" : "text-slate-400"} />
@@ -80,7 +87,7 @@ export default function ContextMenuDemo() {
           </div>
         )}
       </div>
-      <button
+      <button ref={triggerRef} aria-expanded={!!pos}
         onClick={() => {
           const r = areaRef.current?.getBoundingClientRect();
           if (r) openAt(r.left + r.width * 0.55, r.top + r.height * 0.4);

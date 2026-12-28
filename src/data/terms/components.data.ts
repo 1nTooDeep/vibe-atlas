@@ -244,7 +244,7 @@ export const COMPONENTS_TERMS: GlossaryTerm[] = [
     prompts: {
       basic:
         "实现分段控制器：[日|周|月] 连体胶囊，选中白色浮起，指示块滑动过渡。",
-      pro: "实现 Segmented Control：容器灰底胶囊 + 选中白底浮起（layoutId 滑动 200ms spring）；aria-pressed 标注；选项 2~5 个超出转下拉；键盘左右切换；与 Tabs 的职责区分：它只切换参数/局部视图，不承担页面导航。",
+      pro: "实现 Segmented Control：容器灰底胶囊 + 选中指示条水平移动 200ms ease-out，保持高度稳定，减少动效时直接切换；aria-pressed 标注；选项 2~5 个超出转下拉；键盘左右切换；与 Tabs 的职责区分：它只切换参数/局部视图，不承担页面导航。",
     },
   },
   {

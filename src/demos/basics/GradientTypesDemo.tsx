@@ -28,17 +28,17 @@ export default function GradientTypesDemo() {
           <button
             key={x.k}
             onClick={() => setKind(x.k)}
-            className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${kind === x.k ? "bg-slate-900 text-white" : "text-slate-500 hover:text-slate-800"}`}
+            className={`rounded-full px-2 py-1 text-[11px] font-medium transition-colors ${kind === x.k ? "bg-slate-900 text-white" : "text-slate-500 hover:text-slate-800"}`}
           >
             {x.label}
           </button>
         ))}
       </div>
-      {kind === "linear" && (
-        <label className="flex items-center gap-2 text-[11px] font-medium text-slate-500">
+      {(
+        <label className={`flex h-5 items-center gap-2 text-[11px] font-medium text-slate-500 ${kind==="linear"?"":"invisible"}`}>
           {t("角度", "Angle")}
           <input
-            type="range"
+            type="range" disabled={kind!=="linear"}
             min={0}
             max={360}
             value={angle}

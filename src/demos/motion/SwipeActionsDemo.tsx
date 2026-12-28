@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Pin, RotateCcw, Trash2 } from "lucide-react";
 import { useI18n } from "../../i18n";
 
@@ -14,7 +14,9 @@ const OPEN_W = 104;
 /** Swipe Actions —— 行左滑露出置顶/删除：drag 跟手，过阈值吸附 */
 export default function SwipeActionsDemo() {
   const { t } = useI18n();
+  const reduce=useReducedMotion();
   const [rows, setRows] = useState<Row[]>(INITIAL);
+  const [draggingId,setDraggingId]=useState<number|null>(null);
   const [openId, setOpenId] = useState<number | null>(null);
 
   const remove = (id: number) => {
@@ -31,7 +33,7 @@ export default function SwipeActionsDemo() {
       {rows.map((row) => (
         <div key={row.id} className="relative overflow-hidden rounded-xl">
           {/* 底层操作 */}
-          <div className="absolute inset-y-0 right-0 flex" style={{ width: OPEN_W }}>
+          <div inert={openId!==row.id} aria-hidden={openId!==row.id} className={`absolute inset-y-0 right-0 flex ${openId===row.id||draggingId===row.id?"visible":"invisible"}`} style={{ width: OPEN_W }}>
             <button onClick={() => pin(row.id)} aria-label={t("置顶", "Pin")} className="grid w-1/2 place-items-center bg-sky-500 text-white transition hover:bg-sky-400">
               <Pin size={13} />
             </button>
@@ -41,16 +43,18 @@ export default function SwipeActionsDemo() {
           </div>
           {/* 行本体：drag 跟手 + 吸附 */}
           <motion.div
+            tabIndex={0} role="button" aria-expanded={openId===row.id} aria-label={t(row.zh,row.en)+t("，显示操作",", reveal actions")} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setOpenId(openId===row.id?null:row.id)}if(e.key==="Escape"){setOpenId(null)}}}
             drag="x"
             dragConstraints={{ left: -OPEN_W, right: 0 }}
-            dragElastic={0.12}
+            dragElastic={0} onDragStart={()=>setDraggingId(row.id)}
             animate={{ x: openId === row.id ? -OPEN_W : 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 34 }}
+            transition={reduce?{duration:0}:{type:"spring",stiffness:400,damping:34}}
             onDragEnd={(_, info) => {
+              setDraggingId(null);
               const shouldOpen = info.offset.x < -48 || info.velocity.x < -300;
               setOpenId(shouldOpen ? row.id : null);
             }}
-            className="relative flex cursor-grab items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 active:cursor-grabbing"
+            className="relative flex cursor-grab items-center gap-2 rounded-none border border-slate-200 bg-white px-3 py-2.5 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-sky-600"
           >
             <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${row.pinned ? "bg-sky-500" : "bg-slate-300"}`} />
             <span className="truncate text-[10px] font-medium text-slate-700">{t(row.zh, row.en)}</span>

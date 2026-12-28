@@ -72,7 +72,7 @@ export const LAYOUTS_EN: Record<string, EnTermOverlay> = {
     annotations: [
       { label: "Headline ≤ 2 lines", positionClass: "top-3 left-3" },
       { label: "One primary CTA", positionClass: "bottom-11 left-3" },
-      { label: "Atmosphere backdrop", positionClass: "top-3 right-3" },
+      { label: "Atmosphere backdrop", positionClass: "bottom-3 right-3" },
     ],
     prompts: {
       basic: "Build a hero: centered headline + subhead + primary CTA + a secondary link, over a soft gradient.",

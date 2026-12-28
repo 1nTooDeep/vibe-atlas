@@ -1,5 +1,8 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
+const FloatingToolbarDemo=lazy(()=>import("./content/FloatingToolbarDemo"));
+const NativeCustomControlsDemo=lazy(()=>import("./components/NativeCustomControlsDemo"));
+const FilteredDashboardDemo=lazy(()=>import("./visualization/FilteredDashboardDemo"));
 const SpacingScaleDemo = lazy(() => import("./basics/SpacingScaleDemo"));
 const ScrollFadeMaskDemo = lazy(() => import("./basics/ScrollFadeMaskDemo"));
 const MasterDetailDemo = lazy(() => import("./layouts/MasterDetailDemo"));
@@ -278,6 +281,9 @@ export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> =
   "micro-interaction": MicroInteractionDemo,
   "scroll-snap": ScrollSnapDemo,
   parallax: ParallaxDemo,
+  "floating-toolbar": FloatingToolbarDemo,
+  "native-vs-custom-controls": NativeCustomControlsDemo,
+  "filtered-dashboard": FilteredDashboardDemo,
   "streaming-typewriter": StreamingTypewriterDemo,
 
   // —— typography（9）——

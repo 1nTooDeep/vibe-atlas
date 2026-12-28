@@ -10,6 +10,7 @@
 html {
   scroll-behavior: smooth;
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* 日文 / 韩文环境优先使用各自的原生字体栈 */
 html[lang="ja"] {

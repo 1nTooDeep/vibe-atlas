@@ -52,12 +52,12 @@ function Diagram({ dots, links = tracks, active, neighbors, onSelect, view = `0 
   onSelect?: (id: string) => void; view?: string; mini?: boolean; children?: ReactNode;
 }) {
   const byId = new Map(dots.map(n => [n.id, n]));
-  return <svg viewBox={view} className={mini ? "h-full w-full" : view === `0 0 ${W} ${H}` ? "h-[clamp(122px,36cqw,280px)] w-full" : "mx-auto block h-[clamp(122px,36cqw,280px)] w-full"} aria-hidden={onSelect ? undefined : true}>
+  return <svg viewBox={view} className={mini ? "h-full w-full" : view === `0 0 ${W} ${H}` ? "h-[clamp(122px,36cqw,280px)] w-full atlas-fade-in" : "mx-auto block h-[clamp(122px,36cqw,280px)] w-full atlas-fade-in"} aria-hidden={onSelect ? undefined : true}>
     {links.map(({ a, b, count }) => {
       const n = byId.get(a)!, m = byId.get(b)!;
       const near = !neighbors || a === active || b === active;
       return <g key={a + ":" + b}>
-        <line x1={n.x} y1={n.y} x2={m.x} y2={m.y} stroke={near ? "#64748b" : "#d5dbe1"} strokeWidth={count > 1 ? 3.5 : near ? 2 : 1.5} />
+        <line className="motion-safe:transition-[stroke,stroke-width] motion-safe:duration-200" x1={n.x} y1={n.y} x2={m.x} y2={m.y} stroke={near ? "#64748b" : "#d5dbe1"} strokeWidth={count > 1 ? 3.5 : near ? 2 : 1.5} />
         {count > 1 && <g transform={`translate(${(n.x + m.x) / 2} ${(n.y + m.y) / 2})`}>
           <rect x="-11" y="-7" width="22" height="14" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
           <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" fill="#334155">×{count}</text>
@@ -91,7 +91,7 @@ export function EgoNetworkDemo() {
   return <Frame code="NET / 01" title={t("一跳邻域", "One-hop neighborhood")}>
     <Diagram dots={dots} active={id} neighbors={new Set(adjacent)} onSelect={v => setId(v as StationId)}/>
     <div aria-live="polite" className="border-t border-slate-200 bg-white px-3 py-1.5 text-[clamp(10px,1.9cqw,14px)] leading-snug">
-      <strong className="text-xs">{t(n.zh, n.en)}</strong>
+      <strong key={id} className="atlas-fade-in text-xs">{t(n.zh, n.en)}</strong>
       <span className="ml-2 text-slate-500">{adjacent.length} {t("个直接邻居", "direct neighbors")}</span>
       <div className="text-slate-700">{adjacent.map(key => { const s = stations.get(key)!; return t(s.zh, s.en); }).join(" · ")}</div>
     </div>
@@ -110,7 +110,7 @@ export function ClusteredNetworkDemo() {
     bundles.set(key, { a: left, b: right, count: (bundles.get(key)?.count ?? 0) + 1 });
   }
   return <Frame code="NET / 02" title={t("行政区聚合", "District aggregation")}>
-    <Diagram dots={expanded ? members : groups} links={expanded ? tracks : [...bundles.values()]} />
+    <Diagram key={String(expanded)} dots={expanded ? members : groups} links={expanded ? tracks : [...bundles.values()]} />
     <div className="flex items-center justify-between gap-1 border-t border-slate-200 bg-white px-2.5 py-1">
       <span aria-live="polite" className="text-[clamp(10px,1.9cqw,14px)] leading-snug text-slate-600">{expanded ? t("8 站 · 11 条连线", "8 stops · 11 links") : t("3 区 · 2 束跨区连线", "3 districts · 2 bundles")}</span>
       <button type="button" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}
@@ -128,7 +128,7 @@ export function GraphMinimapDemo() {
   const camera = VIEWS[index];
   const regions = [t("西", "West"), t("中", "Center"), t("东", "East")];
   return <Frame code="NET / 03" title={t("全局与局部", "Overview + detail")}>
-    <div className="bg-slate-50"><Diagram dots={dots} view={`${camera.x} ${camera.y} 160 64`} /></div>
+    <div className="bg-slate-50"><Diagram key={index} dots={dots} view={`${camera.x} ${camera.y} 160 64`} /></div>
     <div className="flex items-center justify-between gap-1 border-t border-slate-200 bg-white px-2 py-1">
       <div className="h-[clamp(36px,9cqw,64px)] w-[clamp(90px,22cqw,160px)] shrink-0 rounded border border-slate-200 bg-slate-50">
         <Diagram mini dots={dots}>
