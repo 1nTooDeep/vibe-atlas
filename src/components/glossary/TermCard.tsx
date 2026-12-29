@@ -16,6 +16,8 @@ const FIELD_LABELS: Record<string, [string, string]> = {
   oneLiner: ["一句话解释", "One-liner"],
   anatomy: ["视觉特征", "Visual cues"],
   features: ["特性", "Feature"],
+  whenToUse: ["适用场景", "Use case"],
+  searchIntent: ["描述场景", "Described behavior"],
 };
 
 interface Props {

@@ -17,7 +17,7 @@ export function FeatureFilterBar({ selected, counts, onSelect, onMotion }: Props
     <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 sm:px-4" role="group" aria-label={t("特性筛选", "Feature filters")}>
         <span className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-600"><SlidersHorizontal size={14} aria-hidden="true" />{t("按特性筛选", "Filter by feature")}</span>
-        {(Object.keys(FEATURES) as FeatureId[]).filter(id => counts[id]).map(id => {
+        {(Object.keys(FEATURES) as FeatureId[]).filter(id => counts[id] || selected === id).map(id => {
           const feature = FEATURES[id];
           const active = selected === id;
           return (

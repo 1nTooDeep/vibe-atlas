@@ -5,7 +5,7 @@ import { useI18n } from "../../i18n";
 import { AnnotationBadge } from "../glossary/AnnotationBadge";
 
 /** 编辑杂志风首屏：标题 + 使用三步 + 一张「带标注的玻璃拟态卡」活样本 */
-export function HeroBanner({ onView }: { onView: (v: ViewId) => void }) {
+export function HeroBanner({ onView, onQuery }: { onView: (v: ViewId) => void; onQuery: (query: string) => void }) {
   const { locale, t } = useI18n();
   return (
     <section className="overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-white via-white to-[#f8f9fb]">
@@ -57,6 +57,17 @@ export function HeroBanner({ onView }: { onView: (v: ViewId) => void }) {
               <FlaskConical size={15} className="text-violet-500" />
               {t("易混概念对照实验室", "Confusion Lab")}
             </button>
+          </div>
+          <div className="mt-6">
+            <p className="text-xs font-semibold text-slate-500">{t("不知道术语？直接描述你想要的效果", "Don't know the term? Describe the effect")}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {[t("选中文字后弹出工具栏", "Show a toolbar when I select text"), t("滚动时顶部菜单固定", "Keep the top menu fixed while scrolling"), t("灰色占位上有光扫过", "A highlight sweeps over gray placeholders")].map(example => (
+                <button key={example} type="button" onClick={() => { onQuery(example); window.scrollTo({top: 0}); }}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-xs text-slate-600 hover:border-sky-400 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-sky-600 sm:min-h-8">
+                  <Search size={12} aria-hidden="true" />{example}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
             <span className="flex items-center gap-1.5">

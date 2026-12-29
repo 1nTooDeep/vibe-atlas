@@ -9,10 +9,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-data.mjs && tsc && vite build",
+    "build": "npm run check && tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "check": "node scripts/check-data.mjs"
+    "check": "node scripts/check-data.mjs && node scripts/check-search.mjs"
   },
   "dependencies": {
     "fuse.js": "^7.0.0",

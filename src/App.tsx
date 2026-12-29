@@ -165,14 +165,16 @@ export default function App() {
     clearMixerUrlParams();
   }, []);
 
-  const search = useMemo(() => createTermSearch(allLocalized), [allLocalized]);
-  const results = useMemo(() => query.trim() ? search(query).filter(({ term }) => !feature || term.features?.includes(feature)) : null, [query, search, feature]);
+  const search = useMemo(() => createTermSearch(allLocalized, [...ALL_TERMS, ...ALL_TERMS.map(term => localizeTerm(term, "en"))]), [allLocalized]);
+  const unfilteredResults = useMemo(() => query.trim() ? search(query) : null, [query, search]);
+  const results = useMemo(() => unfilteredResults?.filter(({ term }) => !feature || term.features?.includes(feature)) ?? null, [unfilteredResults, feature]);
   const featureCounts = useMemo(() => {
-    const candidates = query.trim() || view === "all" ? ALL_TERMS : view === "versus" ? [] : TERMS_BY_MODULE[view];
+    const candidates = unfilteredResults ? unfilteredResults.map(r => r.term) : view === "all" ? ALL_TERMS : view === "versus" ? [] : TERMS_BY_MODULE[view];
     const counts: Partial<Record<FeatureId, number>> = {};
     for (const term of candidates) for (const id of term.features ?? []) counts[id] = (counts[id] ?? 0) + 1;
+    if (feature && counts[feature] === undefined) counts[feature] = 0;
     return counts;
-  }, [query, view]);
+  }, [unfilteredResults, view, feature]);
   const visibleModules = (view === "all" ? localizedModules : localizedModules.filter(meta => meta.id === view))
     .map(meta => ({ meta, terms: localizedByModule[meta.id].filter(term => !feature || term.features?.includes(feature)) }))
     .filter(({ terms }) => terms.length > 0);
@@ -197,7 +199,7 @@ export default function App() {
 
         {Object.keys(featureCounts).length > 0 && <FeatureFilterBar selected={feature} counts={featureCounts} onSelect={selectFeature} onMotion={() => changeView("motion")} />}
 
-        {query.trim() === "" && view === "all" && !feature && <HeroBanner onView={changeView} />}
+        {query.trim() === "" && view === "all" && !feature && <HeroBanner onView={changeView} onQuery={setQuery} />}
 
         <main>
           {results ? (
@@ -209,6 +211,7 @@ export default function App() {
               onOpenDetail={openDetail}
               onToggleMixer={toggleMixer}
               onReset={() => setQuery("")}
+              onQuery={setQuery}
               activeFeature={feature}
               onFeatureSelect={selectFeature}
             />
@@ -389,20 +392,22 @@ function SearchResults({
   onOpenDetail,
   onToggleMixer,
   onReset,
+  onQuery,
   activeFeature,
   onFeatureSelect,
 }: {
   results: TermSearchMatch[];
   query: string;
   onReset: () => void;
+  onQuery: (query: string) => void;
 } & SectionHandlers) {
   const { t } = useI18n();
   return (
     <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-3 pb-5 pt-10">
-        <h2 className="text-lg font-bold text-slate-900">
-          {t(`「${query}」的搜索结果`, `Results for “${query}”`)}
-          <span className="ml-2 text-sm font-medium text-slate-400">
+      <header className="flex flex-wrap items-center justify-between gap-2 pb-3 pt-6 sm:pt-8">
+        <h2 className="flex flex-wrap items-baseline gap-2 text-lg font-bold text-slate-900">
+          {t("搜索结果", "Search results")}
+          <span className="whitespace-nowrap text-sm font-medium text-slate-500" role="status">
             {t(`${results.length} 个术语`, `${results.length} terms`)}
           </span>
         </h2>
@@ -413,15 +418,37 @@ function SearchResults({
           {t("清空搜索", "Clear search")}
         </button>
       </header>
+      {results.length > 0 && (
+        <div className="mb-4">
+          <p className="mb-2 text-xs text-slate-500">{t("按名称、描述和视觉特征匹配 · 本地搜索", "Matched by name, description and visual cues · local search")}</p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="shrink-0 text-xs font-medium text-slate-500">{t("优先查看", "Start with")}</span>
+            {results.slice(0,3).map(({term}, index) => (
+              <button key={term.id} type="button" onClick={() => onOpenDetail(term.id)}
+                className={`inline-flex min-h-11 min-w-0 max-w-full items-center gap-1.5 rounded-xl border px-3 py-1.5 text-left text-xs font-medium focus-visible:outline-2 focus-visible:outline-sky-600 sm:min-h-9 ${index === 0 ? "border-sky-200 bg-sky-50 text-sky-800" : "border-slate-200 bg-white text-slate-600 hover:border-sky-300"}`}>
+                <span className="min-w-0 break-words">{term.cnName}{term.cnName !== term.enName && <span className="ml-1.5 font-normal opacity-80">{term.enName}</span>}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {results.length === 0 ? (
-        <div className="grid place-items-center rounded-3xl border border-dashed border-slate-300 bg-white/60 py-20 text-center">
+        <div className="grid place-items-center rounded-3xl border border-dashed border-slate-300 bg-white/60 px-4 py-16 text-center">
           <SearchX size={28} className="text-slate-300" />
-          <p className="mt-3 text-sm font-medium text-slate-600">
+          <p className="mt-3 max-w-full break-all text-sm font-medium text-slate-600">
             {t(`没有匹配「${query}」的术语`, `No terms match “${query}”`)}
           </p>
           <p className="mt-1 text-xs text-slate-400">
             {t("试试大白话：毛玻璃 / 小红点 / 灰色占位 / 侧边抽屉 / 吸顶", "Try plain words: frosted glass / red dot / gray placeholder / side drawer / sticky")}
           </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            {[t("选中文字后弹出工具栏", "Show a toolbar when I select text"), t("鼠标放上去显示说明", "Show a hint on hover"), t("筛选日期后图表一起更新", "Update charts when dates change")].map(example => (
+              <button key={example} type="button" onClick={() => { onFeatureSelect(null); onQuery(example); }}
+                className="min-h-11 rounded-full border border-slate-200 bg-white px-3 text-xs text-slate-600 hover:border-sky-400 hover:text-sky-700 focus-visible:outline-2 focus-visible:outline-sky-600">
+                {example}
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
         <div className={demoGridClass(results.map(({ term }) => term))}>
