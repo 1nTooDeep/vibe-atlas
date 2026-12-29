@@ -1,10 +1,41 @@
 # VibeAtlas
 
-写给用 AI 代理构建软件、但不写前端代码的人的前端视觉术语图鉴。
+**看见效果，叫出名字，让 AI 听懂你想要的界面。**
 
-在线访问：https://1ntoodeep.github.io/vibe-atlas/
+为非前端开发者、后端工程师和 Vibe Coder 打造的交互式前端视觉术语图鉴。看 Demo、学术语、拿走可直接使用的 Prompt。
 
-English version: [README.md](./README.md)
+[**→ 在线体验**](https://1ntoodeep.github.io/vibe-atlas/) · [English](./README.md) · [对照实验室](https://1ntoodeep.github.io/vibe-atlas/?module=versus)
+
+**128 个词条** · **10 大模块** · **8 组对照实验** · **5 套场景配方** · **7 种界面语言**
+
+[![VibeAtlas 首页，展示玻璃拟态、自然语言搜索与导航](./docs/screenshots/home-zh.webp)](https://1ntoodeep.github.io/vibe-atlas/)
+
+## 看看图鉴里有什么
+
+以下是实际运行界面的截图，均使用图鉴内置示例数据。点击图片即可打开对应的互动示例。
+
+| 学会专业术语 | 分清相似组件 |
+| :--- | :--- |
+| [![间距词条的视觉特征、后端类比与 CSS 拆解](./docs/screenshots/pattern-detail.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=basics#spacing-scale) | [![Modal、Drawer、Popover 并排对照实验](./docs/screenshots/confusion-lab.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=versus) |
+| 看清视觉特征、适用场景、避坑和实现方式。 | 在同一个舞台实际操作易混组件。 |
+
+| 组合真实业务交互 | 对照原生与定制控件 |
+| :--- | :--- |
+| [![筛选联动看板，包含指标、服务筛选和折线图](./docs/screenshots/filter-dashboard.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=visualization#filtered-dashboard) | [![浏览器原生控件和定制控件对照](./docs/screenshots/native-controls.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=components#native-vs-custom-controls) |
+| 一套筛选条件，同时更新指标与图表。 | 比较选择器、悬浮提示、滚动条的交互差异。 |
+
+### 不知道叫什么？直接描述你想要的效果
+
+比如输入「选中文字后弹出工具栏」，就能找到 **浮动编辑工具栏（Floating Toolbar / Bubble Menu）** 等相关术语。搜索支持中英文，在本地完成，不需要调用大模型。
+
+[![选中文字后出现的浮动格式工具栏](./docs/screenshots/floating-toolbar.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=components#floating-toolbar)
+
+<details>
+<summary>手机端实机预览</summary>
+
+<img src="./docs/screenshots/description-search-mobile.webp" width="310" alt="手机端根据描述搜索浮动工具栏的界面" />
+
+</details>
 
 ## 为什么做这个
 
@@ -47,7 +78,7 @@ npm run preview
 npm run check
 ```
 
-构建时先跑数据检查与类型检查（`check-data && tsc && vite build`）。`npm run check` 把这些以前只能靠肉眼盯的事变成断言：每个词条都在 `src/demos/registry.tsx` 里有画布、每个词条都有英文覆盖层、没有孤儿覆盖层或孤儿注册、配方的推荐词条都真实存在。CI 在每次 push 与 PR 都会跑（`.github/workflows/ci.yml`）。
+构建时先跑数据和搜索检查，再跑类型检查与 Vite 构建（`npm run check && tsc && vite build`）。`npm run check` 把这些以前只能靠肉眼盯的事变成断言：每个词条都在 `src/demos/registry.tsx` 里有画布、每个词条都有英文覆盖层、没有孤儿覆盖层或孤儿注册、配方的推荐词条都真实存在。也会执行自然语言搜索回归测试。CI 在每次 push 与 PR 都会跑（`.github/workflows/ci.yml`）。
 
 数据、Demo、应用壳三层严格分离：词条数据在 `src/data`，逐词条画布在 `src/demos`，应用壳在 `src/components`。画布是惰性的：每个画布独立成 chunk，只在进入视口前后 400px 时才挂载（`LazyDemo`）；非默认语言的 UI 字典也是按需拉取。
 

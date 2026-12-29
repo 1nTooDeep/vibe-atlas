@@ -1,10 +1,41 @@
 # VibeAtlas
 
-A visual glossary of frontend UI terms for people who build software with AI agents but do not write frontend code.
+**See the effect. Learn its name. Tell your AI exactly what to build.**
 
-Live demo: https://1ntoodeep.github.io/vibe-atlas/
+An interactive frontend visual glossary for vibe coders and backend developers, with ready-to-copy prompts and practical implementation guidance.
 
-中文说明：[README.zh-CN.md](./README.zh-CN.md)
+[**Open the live atlas →**](https://1ntoodeep.github.io/vibe-atlas/) · [中文说明](./README.zh-CN.md) · [Confusion Lab](https://1ntoodeep.github.io/vibe-atlas/?module=versus)
+
+**128 terms** · **10 modules** · **8 comparison labs** · **5 prompt recipes** · **7 UI languages**
+
+[![VibeAtlas homepage with live glassmorphism and plain-language search examples](./docs/screenshots/home-en.webp)](https://1ntoodeep.github.io/vibe-atlas/)
+
+## Explore the atlas
+
+Each screenshot is taken from the working application, using its built-in sample data. Open a linked demo to try it yourself.
+
+| Learn the vocabulary | Compare similar patterns |
+| :--- | :--- |
+| [![Spacing Scale detail with backend analogy, visual cues and CSS](./docs/screenshots/pattern-detail.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=basics#spacing-scale) | [![Confusion Lab comparing Modal, Drawer and Popover](./docs/screenshots/confusion-lab.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=versus) |
+| Inspect visual anatomy, usage, pitfalls and implementation hints. | Try easily confused UI patterns side by side. |
+
+| Build richer dashboards | Choose the right controls |
+| :--- | :--- |
+| [![Filter-linked Dashboard with service filters, metrics and a line chart](./docs/screenshots/filter-dashboard.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=visualization#filtered-dashboard) | [![Native versus Custom Controls with two select boxes and scroll areas](./docs/screenshots/native-controls.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=components#native-vs-custom-controls) |
+| See how a shared filter drives charts and metrics together. | Compare native browser controls with custom UI behavior. |
+
+### Find a pattern even if you don't know its name
+
+Describe what you want: “Show a toolbar when I select text.” VibeAtlas highlights relevant terms, including **Floating Toolbar / Bubble Menu**. The lookup works in Chinese and English, and uses local search rather than a model API.
+
+[![Rich text editor with a floating formatting toolbar on selected text](./docs/screenshots/floating-toolbar.webp)](https://1ntoodeep.github.io/vibe-atlas/?module=components#floating-toolbar)
+
+<details>
+<summary>Mobile preview (Chinese UI)</summary>
+
+<img src="./docs/screenshots/description-search-mobile.webp" width="310" alt="Mobile VibeAtlas search results for a floating toolbar" />
+
+</details>
 
 ## Why
 
@@ -46,7 +77,7 @@ npm run preview
 npm run check
 ```
 
-The build runs the data check and the type checker first (`check-data && tsc && vite build`). `npm run check` asserts the things a human would otherwise have to eyeball across 128 terms: every term has a canvas in `src/demos/registry.tsx`, every term has an English overlay, no orphan overlays or registrations, every recipe only references terms that exist. CI runs it on every push and pull request (`.github/workflows/ci.yml`).
+The build runs data and search checks, then TypeScript and Vite (`npm run check && tsc && vite build`). `npm run check` asserts the things a human would otherwise have to eyeball across 128 terms: every term has a canvas in `src/demos/registry.tsx`, every term has an English overlay, no orphan overlays or registrations, every recipe only references terms that exist. It also exercises plain-language search regressions. CI runs it on every push and pull request (`.github/workflows/ci.yml`).
 
 The codebase separates data, demos, and the app shell: term data in `src/data`, one canvas per term in `src/demos`, the app shell in `src/components`. Canvases are lazy: each one is its own chunk, mounted only when it comes within 400px of the viewport (`LazyDemo`), and the non-default UI dictionaries are fetched on demand.
 
