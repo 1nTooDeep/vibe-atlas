@@ -6,7 +6,7 @@ An interactive frontend visual glossary for vibe coders and backend developers, 
 
 [**Open the live atlas →**](https://1ntoodeep.github.io/vibe-atlas/) · [中文说明](./README.zh-CN.md) · [Confusion Lab](https://1ntoodeep.github.io/vibe-atlas/?module=versus)
 
-**128 terms** · **10 modules** · **8 comparison labs** · **5 prompt recipes** · **7 UI languages**
+**129 terms** · **10 modules** · **8 comparison labs** · **9 prompt recipes** · **7 UI languages**
 
 [![VibeAtlas homepage with live glassmorphism and plain-language search examples](./docs/screenshots/home-en.webp)](https://1ntoodeep.github.io/vibe-atlas/)
 
@@ -45,7 +45,7 @@ VibeAtlas teaches those words with working demos instead of definitions. Every t
 
 ## What's inside
 
-- 128 terms in ten modules: basics, visual styles, layout & navigation, common components, data & workflow, motion & feedback, typography & color, AI-native UI, data visualization, and long-form content & editing. Each one has a demo you can poke at: inspect a station’s neighbors, collapse a network into districts, pan a graph with a minimap, or open a modal.
+- 129 terms in ten modules: basics, visual styles, layout & navigation, common components, data & workflow, motion & feedback, typography & color, AI-native UI, data visualization, and long-form content & editing. Each one has a demo you can poke at: inspect a station’s neighbors, collapse a network into districts, pan a graph with a minimap, or open a modal.
 - The Data & Workflow module includes graphs, metric cards, tables and an interactive Gantt timeline. AI-native UI includes streaming output, chat composer, tool-call inspector and approval card.
 - Data Visualization covers line/bar charts, heatmaps, scatter plots, gauges and a linked chart-filter dashboard. Long-form Content & Editing covers Markdown and rich text editors, code blocks, diff views and document outlines. Common Components includes a standalone floating selection toolbar (Bubble Menu) and native/custom control comparison.
 - Motion & Feedback includes enter/exit (fade, slide, scale), expandable layout, crossfade, and error shake demos. A filterable Transition animation feature tag links the five charts to motion principles.
@@ -54,7 +54,8 @@ VibeAtlas teaches those words with working demos instead of definitions. Every t
 - Plain-word search. Type "毛玻璃", "frosted glass", "the red dot", or "灰色占位" and get the term, plus a note on which field matched.
 - A backend analogy on every term: elevation is a call stack, optimistic UI is write-cache-before-commit, a combobox is a WHERE clause wearing a form field.
 - Eight confusion labs for the pairs people mix up: Modal / Drawer / Popover, Toast / Banner, Skeleton / Spinner, Sticky / Fixed, Pagination / Infinite scroll, Tabs / Segmented control, Switch / Checkbox / Radio, Dropdown menu / Combobox. Each lab is a live side-by-side stage.
-- Five scenario recipes: SaaS admin, AI tool hero, CRUD list page, AI chat workbench, indie landing. Picking one pulls its recommended terms into the prompt mixer, which composes a structured agent prompt with a Don'ts checklist at the bottom.
+- Interactive scene library: four complete, fictional product examples (shop catalog, sales dashboard, document workspace and project board), with working controls, linked glossary terms and a one-click full-scene prompt.
+- Nine scenario recipes: SaaS admin, AI tool hero, CRUD list page, AI chat workbench, indie landing, shop catalog, sales dashboard, document workspace, and project board. Picking one pulls its recommended terms into the prompt mixer, which composes a structured agent prompt with a Don'ts checklist at the bottom.
 - Bilingual glossary content (Chinese/English), with seven UI locale options. The search index rebuilds per language.
 
 ## How to use it
@@ -77,7 +78,9 @@ npm run preview
 npm run check
 ```
 
-The build runs data and search checks, then TypeScript and Vite (`npm run check && tsc && vite build`). `npm run check` asserts the things a human would otherwise have to eyeball across 128 terms: every term has a canvas in `src/demos/registry.tsx`, every term has an English overlay, no orphan overlays or registrations, every recipe only references terms that exist. It also exercises plain-language search regressions. CI runs it on every push and pull request (`.github/workflows/ci.yml`).
+Optional browser smoke test for the interactive scene library: start a local preview and run `ATLAS_BASE_URL=http://127.0.0.1:4173 node scripts/check-scenes.mjs` with Playwright and Chromium installed. Covers 1440/390/320px, real interactions, scene prompts and Chinese navigation. Set `ATLAS_SCENE_SCREENSHOTS` to a folder to collect screenshots.
+
+The build runs data and search checks, then TypeScript and Vite (`npm run check && tsc && vite build`). `npm run check` asserts the things a human would otherwise have to eyeball across 129 terms: every term has a canvas in `src/demos/registry.tsx`, every term has an English overlay, no orphan overlays or registrations, every recipe only references terms that exist. It also exercises plain-language search regressions. CI runs it on every push and pull request (`.github/workflows/ci.yml`).
 
 The codebase separates data, demos, and the app shell: term data in `src/data`, one canvas per term in `src/demos`, the app shell in `src/components`. Canvases are lazy: each one is its own chunk, mounted only when it comes within 400px of the viewport (`LazyDemo`), and the non-default UI dictionaries are fetched on demand.
 

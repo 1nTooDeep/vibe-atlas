@@ -14,7 +14,7 @@ function inline(text: string): ReactNode[] {
     piece);
 }
 
-function renderMarkdown(source: string): ReactNode[] {
+export function renderMarkdown(source: string): ReactNode[] {
   const lines = source.split(/\r?\n/);
   const result: ReactNode[] = [];
   let i = 0;

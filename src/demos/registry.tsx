@@ -8,6 +8,7 @@ const ScrollFadeMaskDemo = lazy(() => import("./basics/ScrollFadeMaskDemo"));
 const MasterDetailDemo = lazy(() => import("./layouts/MasterDetailDemo"));
 const StickyActionBarDemo = lazy(() => import("./layouts/StickyActionBarDemo"));
 const SegmentedControlDemo = lazy(() => import("./components/SegmentedControlDemo"));
+const SplitButtonDemo = lazy(() => import("./components/SplitButtonDemo"));
 const DropdownMenuDemo = lazy(() => import("./components/DropdownMenuDemo"));
 const ComboboxDemo = lazy(() => import("./components/ComboboxDemo"));
 const SwitchCheckboxDemo = lazy(() => import("./components/SwitchCheckboxDemo"));
@@ -263,6 +264,7 @@ export const DEMO_REGISTRY: Record<string, LazyExoticComponent<ComponentType>> =
 
   // —— components · 表单控件与数据选择（5）——
   "segmented-control": SegmentedControlDemo,
+  "split-button": SplitButtonDemo,
   "dropdown-menu": DropdownMenuDemo,
   combobox: ComboboxDemo,
   "switch-vs-checkbox": SwitchCheckboxDemo,

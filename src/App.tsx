@@ -21,6 +21,8 @@ import { useInWindow } from "./utils/useInWindow";
 import { ChunkBoundary } from "./components/layout/ChunkBoundary";
 
 // 对照实验室 43KB 源码 / 25 个动画舞台：挪到快被看到时再下载
+const SceneLibrary = lazy(() => import("./components/scenes/SceneLibrary"));
+
 const VersusPanel = lazy(() =>
   import("./components/glossary/VersusPanel").then((m) => ({ default: m.VersusPanel })),
 );
@@ -72,13 +74,14 @@ export default function App() {
     const params = new URLSearchParams(window.location.search);
     const m = params.get("module");
     const initialFeature = params.get("feature");
-    if (m && (m === "versus" || MODULES.some((mod) => mod.id === m))) setView(m as ViewId);
+    if (m && (m === "versus" || m === "scenes" || MODULES.some((mod) => mod.id === m))) setView(m as ViewId);
     // Direct feature links remain meaningful even with an incompatible module parameter.
     if (isFeatureId(initialFeature)) {
       setFeature(initialFeature);
       if (m && !TERMS_BY_MODULE[m as ModuleId]?.some(term => term.features?.includes(initialFeature))) {
         setView("all");
         params.delete("module");
+        params.delete("scene");
         window.history.replaceState(null, "", `${window.location.pathname}?${params}${window.location.hash}`);
       }
     }
@@ -113,6 +116,7 @@ export default function App() {
     setFeature(null);
     const params = new URLSearchParams(window.location.search);
     params.delete("feature");
+    if (v !== "scenes") params.delete("scene");
     if (v === "all") params.delete("module");
     else params.set("module", v);
     const qs = params.toString();
@@ -130,9 +134,10 @@ export default function App() {
     if (next) {
       params.set("feature", next);
       // Search is global, so selecting a search result's feature may require an All view.
-      if (view !== "all" && (view === "versus" || !TERMS_BY_MODULE[view].some(term => term.features?.includes(next)))) {
+      if (view !== "all" && (view === "versus" || view === "scenes" || !TERMS_BY_MODULE[view].some(term => term.features?.includes(next)))) {
         setView("all");
         params.delete("module");
+        params.delete("scene");
       }
     } else params.delete("feature");
     const qs = params.toString();
@@ -169,7 +174,7 @@ export default function App() {
   const unfilteredResults = useMemo(() => query.trim() ? search(query) : null, [query, search]);
   const results = useMemo(() => unfilteredResults?.filter(({ term }) => !feature || term.features?.includes(feature)) ?? null, [unfilteredResults, feature]);
   const featureCounts = useMemo(() => {
-    const candidates = unfilteredResults ? unfilteredResults.map(r => r.term) : view === "all" ? ALL_TERMS : view === "versus" ? [] : TERMS_BY_MODULE[view];
+    const candidates = unfilteredResults ? unfilteredResults.map(r => r.term) : view === "all" ? ALL_TERMS : (view === "versus" || view === "scenes") ? [] : TERMS_BY_MODULE[view];
     const counts: Partial<Record<FeatureId, number>> = {};
     for (const term of candidates) for (const id of term.features ?? []) counts[id] = (counts[id] ?? 0) + 1;
     if (feature && counts[feature] === undefined) counts[feature] = 0;
@@ -215,6 +220,8 @@ export default function App() {
               activeFeature={feature}
               onFeatureSelect={selectFeature}
             />
+          ) : view === "scenes" ? (
+            <ChunkBoundary><Suspense fallback={null}><SceneLibrary onOpenTerm={openDetail} onOpenMixer={() => setMixerOpen(true)} /></Suspense></ChunkBoundary>
           ) : view === "versus" ? (
             <VersusSection />
           ) : (
@@ -252,6 +259,7 @@ export default function App() {
 
         <PromptMixerDrawer
           open={mixerOpen}
+          inlineOnMobile={view === "scenes" && !results}
           onOpenChange={setMixerOpen}
           selectedIds={mixerIds}
           recipeId={recipeId}

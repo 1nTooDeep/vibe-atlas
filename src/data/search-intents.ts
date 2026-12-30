@@ -14,6 +14,7 @@ export const SEARCH_INTENTS: Readonly<Record<string, readonly string[]>> = {
   "native-vs-custom-controls": ["修改浏览器自带的下拉菜单悬浮提示和滚动条样式", "compare or style the native browser select tooltip and scrollbar"],
   "accordion": ["点标题展开内容再点一次收起", "click a heading to expand or collapse its content"],
   "segmented-control": ["一排连在一起的按钮中只有一个选中日周月切换", "one selected option in a connected row of buttons"],
+  "split-button": ["按钮左边直接新建右边独立下拉箭头展开更多创建方式", "primary action button with a separate dropdown arrow for alternative actions"],
   "dropdown-menu": ["点击三个点显示更多操作编辑删除", "click three dots to show edit and delete actions"],
   "context-menu": ["鼠标右键呼出位置附近的操作菜单", "right click to open an action menu at the pointer"],
   "command-palette": ["按快捷键打开全局搜索执行命令", "press a shortcut to search and execute global commands"],

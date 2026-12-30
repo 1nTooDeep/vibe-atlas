@@ -99,4 +99,24 @@ export const EN_RECIPES: Record<string, Pick<PromptRecipe, "title" | "scenario" 
     intro:
       "An indie developer's landing page: single-page narrative with a clear conversion goal (sign up / download). Bento grids showcase features; springy motion and scrolling detail signal craftsmanship.",
   },
+  "shop-catalog": {
+    title: "Shop catalog",
+    scenario: "Commerce · categories, search, filters and sorting",
+    intro: "Design a storefront catalog with category and price filters, a real result count, active conditions and resettable sorting. Collapse filters on mobile. Product images, names and prices use consistent proportions and density. Filters and results share one source; provide reset on empty results.",
+  },
+  "sales-overview": {
+    title: "Sales dashboard",
+    scenario: "Analytics · linked metrics, trends and breakdown",
+    intro: "Design a sales dashboard with shared time and region filters, three metrics, a trend line and a regional breakdown that update together. Use stable chart scales and tabular amounts; reserve semantic color for meaning. Provide an empty state without equating missing data to zero; keep transitions restrained and honor reduced motion.",
+  },
+  "document-workspace": {
+    title: "Document workspace",
+    scenario: "Editing · file list, source and live preview",
+    intro: "Design a lightweight document workspace with a master-detail file list and active document. Edit, split and preview modes preserve drafts across file changes. Stack file list and content on small screens. Provide a clear document title, live preview and local reset without redundant toolbars or decoration.",
+  },
+  "project-board": {
+    title: "Project board",
+    scenario: "Planning · status columns, owners and priorities",
+    intro: "Design a lightweight project board with To do, In progress and Done columns. Cards show title, priority and assignee and move using an explicit status menu. Counts and progress derive from cards. Include owner filtering and adding items. Stack groups on narrow screens; moving cards must not depend on dragging. Use restrained surfaces and semantic colors.",
+  },
 };

@@ -12,6 +12,7 @@ import { useToast } from "../layout/ToastNotification";
 
 interface Props {
   open: boolean;
+  inlineOnMobile?: boolean;
   onOpenChange: (open: boolean) => void;
   selectedIds: string[];
   recipeId: string | null;
@@ -31,7 +32,7 @@ type Translate = (zh: string, en: string) => string;
 const RECIPE_TERM_IDS = new Set(RECIPES.flatMap((r) => r.suggestedTermIds));
 
 /** 合成结构化 Agent Prompt：场景 + 业务实体 + 视觉词汇清单 + 全局要求 + 反向约束 */
-function buildPrompt(
+export function buildPrompt(
   selected: GlossaryTerm[],
   recipe: PromptRecipe | null,
   entity: string,
@@ -136,6 +137,7 @@ const chipClass = (active: boolean) =>
 /** Prompt 配方购物车：右下角悬浮入口 + 右侧抽屉（勾选术语 → 合成 → 导出） */
 export function PromptMixerDrawer({
   open,
+  inlineOnMobile = false,
   onOpenChange,
   selectedIds,
   recipeId,
@@ -213,7 +215,7 @@ export function PromptMixerDrawer({
       {/* 悬浮触发按钮 */}
       <button
         onClick={() => onOpenChange(true)}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 py-3 pl-4 pr-5 text-sm font-semibold text-white shadow-xl shadow-slate-900/25 transition hover:bg-slate-700"
+        className={`fixed bottom-5 right-5 z-40 items-center gap-2 rounded-full bg-slate-900 py-3 pl-4 pr-5 text-sm font-semibold text-white shadow-xl shadow-slate-900/25 transition hover:bg-slate-700 ${inlineOnMobile ? "hidden xl:flex" : "flex"}`}
       >
         <FlaskConical size={17} className="text-sky-400" />
         <span className="hidden sm:inline">{t("Prompt 配方车", "Prompt Mixer")}</span>

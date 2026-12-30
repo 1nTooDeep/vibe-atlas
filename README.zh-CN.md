@@ -6,7 +6,7 @@
 
 [**→ 在线体验**](https://1ntoodeep.github.io/vibe-atlas/) · [English](./README.md) · [对照实验室](https://1ntoodeep.github.io/vibe-atlas/?module=versus)
 
-**128 个词条** · **10 大模块** · **8 组对照实验** · **5 套场景配方** · **7 种界面语言**
+**129 个词条** · **10 大模块** · **8 组对照实验** · **9 套场景配方** · **7 种界面语言**
 
 [![VibeAtlas 首页，展示玻璃拟态、自然语言搜索与导航](./docs/screenshots/home-zh.webp)](https://1ntoodeep.github.io/vibe-atlas/)
 
@@ -45,12 +45,13 @@ VibeAtlas 用活着的 Demo 教这些词，而不是给定义。每个词条都�
 
 ## 里面有什么
 
-- 十大模块 128 个词条：基础设计、视觉风格、布局与导航、通用组件、数据与工作流、动效与反馈、字体与色彩、AI 原生交互、数据可视化、长文本与编辑。每个词条都有可以摸的 Demo：点车站看邻居、折叠网络分区、切换缩略图视窗，或打开弹窗。
+- 十大模块 129 个词条：基础设计、视觉风格、布局与导航、通用组件、数据与工作流、动效与反馈、字体与色彩、AI 原生交互、数据可视化、长文本与编辑。每个词条都有可以摸的 Demo：点车站看邻居、折叠网络分区、切换缩略图视窗，或打开弹窗。
 - 每个画布上都有呼吸标注点。导航栏可全局开关，悬停卡片可局部查看。
 - 大白话搜索。输入「毛玻璃」「小红点」「灰色占位」，命中词条并标出命中的字段。
 - 每个词条配后端类比：海拔是调用栈，乐观更新是先写缓存再落库，Combobox 是带 WHERE 的表单字段。
 - 八组易混概念对照：Modal / Drawer / Popover、Toast / Banner、Skeleton / Spinner、Sticky / Fixed、分页 / 无限滚动、Tabs / 分段控制器、Switch / Checkbox / Radio、命令菜单 / Combobox。每组都是可交互的并排舞台。
-- 五套场景配方：SaaS 后台、AI 工具首屏、CRUD 数据列表、AI 对话工作台、独立开发者 Landing。选中后自动带出推荐词条进配方车，合成结构化 Agent Prompt，底部附反向约束清单。
+- 独立场景库：四个完整的虚构商品、销售、文档与项目管理演示，真实操作、查看组成词条、一键复制整页 Prompt。
+- 九套场景配方：SaaS 后台、AI 工具首屏、CRUD 数据列表、AI 对话工作台、独立开发者 Landing、商品筛选、销售看板、文档工作台、项目看板。选中后自动带出推荐词条进配方车，合成结构化 Agent Prompt，底部附反向约束清单。
 - 词条内容中英双语，界面提供七种语言选项。搜索索引随语言重建。
 - 「05 数据与工作流」包含数据表格、指标卡、网络图和甘特时间轴；「08 AI 原生交互」包含流式输出、对话输入区、工具调用检查器和操作审批卡片。
 
@@ -77,6 +78,8 @@ npm run build
 npm run preview
 npm run check
 ```
+
+可选实机验收：安装 Playwright 与 Chromium，启动本地预览后运行 `ATLAS_BASE_URL=http://127.0.0.1:4173 node scripts/check-scenes.mjs`，覆盖 1440/390/320px、真实交互、复制 Prompt 与中文入口。设置 `ATLAS_SCENE_SCREENSHOTS` 可另存截图。
 
 构建时先跑数据和搜索检查，再跑类型检查与 Vite 构建（`npm run check && tsc && vite build`）。`npm run check` 把这些以前只能靠肉眼盯的事变成断言：每个词条都在 `src/demos/registry.tsx` 里有画布、每个词条都有英文覆盖层、没有孤儿覆盖层或孤儿注册、配方的推荐词条都真实存在。也会执行自然语言搜索回归测试。CI 在每次 push 与 PR 都会跑（`.github/workflows/ci.yml`）。
 

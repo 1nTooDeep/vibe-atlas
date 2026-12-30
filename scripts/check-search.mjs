@@ -24,6 +24,10 @@ for (const [id, cues] of Object.entries(SEARCH_INTENTS)) {
   assert(cues.length >= 2 && cues.every(cue => cue.trim()), "Empty cue: " + id);
 }
 const examples = [
+  ["Split Button", "split-button", 1],
+  ["分裂按钮", "split-button", 1],
+  ["按钮左边直接新建右边独立下拉箭头展开更多创建方式", "split-button", 1],
+  ["primary action button with a separate dropdown arrow for alternative actions", "split-button", 1],
   ["选中文字后弹出工具栏", "floating-toolbar", 1],
   ["我想找那种选中一小段文本就出现加粗链接菜单", "floating-toolbar", 3],
   ["鼠标放上去显示一小段说明", "tooltip", 1],

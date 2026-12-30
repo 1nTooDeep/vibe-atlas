@@ -248,6 +248,35 @@ export const COMPONENTS_TERMS: GlossaryTerm[] = [
     },
   },
   {
+    id: "split-button",
+    moduleId: "components",
+    group: G_FORM,
+    enName: "Split Button",
+    cnName: "分裂按钮",
+    tag: "主操作与更多操作",
+    colloquialAliases: ["拆分按钮", "分割按钮", "组合按钮", "新建加下拉箭头", "一个按钮左边直接执行右边展开菜单"],
+    oneLiner: "两个紧挨的独立按钮：左侧直接执行最常用操作，右侧箭头展开相关替代操作。不是单选分段控件，也不是整个按钮只负责打开菜单。",
+    backendAnalogy: "默认命令与可选创建策略：主入口直接调用默认动作，菜单分支分别调用其他方法。",
+    whenToUse: "新建、发送、导出等有明确默认操作，又存在少量同类替代方式的场景。",
+    pitfalls: "不要把两个点击区域合并成一个；菜单不要放无关操作；没有明确默认操作时用普通菜单按钮；移动端保留至少 44px 点击区域。",
+    anatomy: ["主按钮直接执行", "右侧独立箭头 + 分隔线", "锚定命令菜单", "键盘导航与关闭"],
+    annotations: [
+      { label: "左侧直接新建，右侧展开", positionClass: "top-3 left-3" },
+      { label: "执行结果仅为模拟", positionClass: "bottom-3 left-3" },
+    ],
+    canvasBgClass: "bg-slate-50",
+    cssSnippet: `.split-button { display: inline-flex; border-radius: 8px; }
+.split-button > button { min-height: 44px; }
+.split-button > button + button {
+  min-width: 44px;
+  border-left: 1px solid rgb(255 255 255 / .3);
+}`,
+    prompts: {
+      basic: "实现分裂按钮 Split Button：左侧新建直接执行，右侧独立下拉箭头展开从会话新建、从模板创建，点击外部关闭。",
+      pro: "实现 Split Button：主操作与菜单触发器是两个独立 button，共用圆角和背景，中间细分隔线；触发区至少 44px；右侧 aria-haspopup=menu、aria-expanded；菜单项支持上下键、Home/End、Enter/Space、Esc 关闭并归还焦点；点击外部或移走焦点关闭；150ms 淡入位移、尊重 reduced-motion；每个菜单项直接执行独立动作，不改变默认操作。",
+    },
+  },
+  {
     id: "dropdown-menu",
     moduleId: "components",
     group: G_FORM,

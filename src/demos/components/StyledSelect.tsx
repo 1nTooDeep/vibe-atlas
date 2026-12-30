@@ -7,12 +7,14 @@ export interface SelectOption {
 }
 
 /** Select-only combobox. The trigger retains DOM focus; active option is announced via aria-activedescendant. */
-export function StyledSelect({ label, options, value, onChange, placement = "bottom" }: {
+export function StyledSelect({ label, options, value, onChange, placement = "bottom", triggerText, compact = false }: {
   label: string;
   options: readonly SelectOption[];
   value: string;
   onChange: (value: string) => void;
   placement?: "top" | "bottom";
+  triggerText?: string;
+  compact?: boolean;
 }) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -89,13 +91,13 @@ export function StyledSelect({ label, options, value, onChange, placement = "bot
             if (match >= 0) {e.preventDefault(); begin(match);}
           }
         }}
-        className="flex min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-xs font-medium text-slate-800 shadow-sm hover:border-slate-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-600 disabled:opacity-50 aria-expanded:border-sky-400">
-        <span id={id + "-value"} className="min-w-0 truncate tabular-nums">{chosen?.label ?? "—"}</span>
+        className={`flex min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-lg text-left text-xs font-medium text-slate-800 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-600 disabled:opacity-50 ${compact?"px-2 py-1 hover:bg-slate-100 aria-expanded:bg-slate-100":"border border-slate-200 bg-white px-3 py-2 shadow-sm hover:border-slate-300 aria-expanded:border-sky-400"}`}>
+        <span id={id + "-value"} className={triggerText ? "sr-only" : "min-w-0 truncate tabular-nums"}>{chosen?.label ?? "—"}</span>{triggerText && <span className="min-w-0 truncate">{triggerText}</span>}
         <ChevronDown size={15} aria-hidden className={`shrink-0 text-slate-500 motion-safe:transition-transform motion-safe:duration-150 ${open ? "rotate-180" : ""}`}/>
       </button>
       {open && (
         <ul id={id + "-options"} ref={list} role="listbox" aria-label={label}
-          className={`absolute inset-x-0 z-20 max-h-40 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-1 shadow-lg shadow-slate-900/10 [scrollbar-color:#94a3b8_#f1f5f9] [scrollbar-width:thin] ${placement === "top" ? "bottom-full mb-1" : "top-full mt-1"}`}>
+          className={`absolute ${compact?"right-0 w-36":"inset-x-0"} z-20 max-h-40 min-w-0 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white p-1 shadow-lg shadow-slate-900/10 [scrollbar-color:#94a3b8_#f1f5f9] [scrollbar-width:thin] ${placement === "top" ? "bottom-full mb-1" : "top-full mt-1"}`}>
           {options.map((option, i) => (
             <li id={id + "-option-" + i} role="option" aria-selected={option.value === value} key={option.value}
               onMouseDown={event => event.preventDefault()} onPointerMove={e => {if(e.pointerType === "mouse") setActive(i);}} onClick={() => choose(option.value)}

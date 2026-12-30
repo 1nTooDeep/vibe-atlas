@@ -85,4 +85,32 @@ export const RECIPES: PromptRecipe[] = [
       "font-families",
     ],
   },
+  {
+    id: "shop-catalog",
+    title: "商品筛选",
+    scenario: "电商目录 · 分类、搜索、筛选与排序",
+    intro: "设计电商商品目录：左侧分类与价格筛选，主区显示真实结果数、当前筛选条件及可复位排序；手机端筛选区可折叠。商品卡片以图片、名称、价格为主，使用一致比例与密度。筛选和结果共享同一数据源；空结果给出清空条件入口。",
+    suggestedTermIds: ["media-card", "slider", "native-vs-custom-controls", "accordion", "empty-state", "responsive-breakpoints"],
+  },
+  {
+    id: "sales-overview",
+    title: "销售数据看板",
+    scenario: "数据分析 · 指标、趋势与明细联动",
+    intro: "设计销售分析看板：顶部时间范围和地区筛选共享状态，三项指标、趋势线与地区明细同步更新。图表尺度稳定，金额数字等宽；仅使用语义颜色区别趋势。零匹配显示空态，禁止把缺失数据当零。筛选切换采用克制的过渡并支持减弱动效。",
+    suggestedTermIds: ["filtered-dashboard", "metric-card", "line-chart", "data-table", "segmented-control", "tabular-numbers"],
+  },
+  {
+    id: "document-workspace",
+    title: "文档工作台",
+    scenario: "文档编辑 · 文件列表、编辑、实时预览",
+    intro: "设计轻量文档工作台：文件列表与当前文档主从布局，Markdown 编辑、并排和预览三种模式保留草稿。切换文件不丢失已编辑内容；手机端列表与正文纵向排列。提供清晰的文档标题、实时预览和本地重置，避免重复工具栏与不必要的装饰。",
+    suggestedTermIds: ["master-detail", "markdown-editor", "split-screen", "segmented-control", "visual-hierarchy", "crossfade"],
+  },
+  {
+    id: "project-board",
+    title: "项目管理看板",
+    scenario: "协作规划 · 状态列、负责人、优先级",
+    intro: "设计轻量项目看板：按待处理、进行中、完成三个状态分列；卡片显示标题、优先级、负责人，并可通过明确的状态菜单移动。状态计数和进度实时来源于卡片，支持按负责人筛选和添加事项。窄屏改为纵向分组；移动不依赖拖拽，使用语义色与克制的卡片布局。",
+    suggestedTermIds: ["card-anatomy", "badge", "native-vs-custom-controls", "avatar-stack", "empty-state", "semantic-colors"],
+  },
 ];

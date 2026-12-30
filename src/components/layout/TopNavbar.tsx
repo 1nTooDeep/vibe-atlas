@@ -1,4 +1,4 @@
-import { Check, ChevronDown, FlaskConical, LayoutGrid, Languages, Map, Search, Tag, X } from "lucide-react";
+import { Check, ChevronDown, FlaskConical, PanelsTopLeft, LayoutGrid, Languages, Map, Search, Tag, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ALL_TERMS } from "../../data/all-terms";
 import type { ModuleMeta, ViewId } from "../../types/glossary";
@@ -86,6 +86,7 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
   const items: { id: ViewId; label: string }[] = [
     { id: "all", label: t("全部", "All") },
     ...modules.map((m) => ({ id: m.id as ViewId, label: `${m.no} ${locale === "zh" || locale === "zh-TW" ? m.short : m.enName}` })),
+    { id: "scenes", label: t("场景库", "Scene library") },
     { id: "versus", label: t("对照实验室", "Confusion Lab") },
   ];
 
@@ -260,7 +261,7 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
                   className={`flex min-h-14 min-w-0 items-center gap-1.5 rounded-xl px-2 py-2 text-left transition-colors ${active ? "bg-slate-900 text-white" : "bg-slate-50 text-slate-700 hover:bg-sky-50"}`}
                 >
                   <span className={`shrink-0 ${active ? "text-sky-400" : "text-slate-400"}`}>
-                    {meta ? <ModuleIcon name={meta.icon} size={16} /> : item.id === "versus" ? <FlaskConical size={16} /> : <LayoutGrid size={16} />}
+                    {meta ? <ModuleIcon name={meta.icon} size={16} /> : item.id === "versus" ? <FlaskConical size={16} /> : item.id === "scenes" ? <PanelsTopLeft size={16} /> : <LayoutGrid size={16} />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block break-words text-xs min-[390px]:text-sm font-medium leading-tight">{item.label}</span>
@@ -296,6 +297,7 @@ export function TopNavbar({ modules, view, onView, query, onQuery, annotations, 
                 }`}
               >
                 {item.id === "all" && <LayoutGrid size={12} className={active ? "text-sky-400" : "text-slate-400"} />}
+                {item.id === "scenes" && <PanelsTopLeft size={12} className={active ? "text-sky-400" : "text-slate-400"} />}
                 {item.id === "versus" && (
                   <FlaskConical size={12} className={active ? "text-sky-400" : "text-slate-400"} />
                 )}

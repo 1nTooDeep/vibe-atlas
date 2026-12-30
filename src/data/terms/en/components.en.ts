@@ -135,6 +135,25 @@ export const COMPONENTS_EN: Record<string, EnTermOverlay> = {
       pro: "Implement the Segmented Control: gray pill container + horizontal selection indicator (200ms ease-out, fixed height, immediate under reduced motion); aria-pressed states; 2–5 options, dropdown beyond that; arrow-key switching; the Tabs distinction: it switches parameters/local views only, never page navigation.",
     },
   },
+  "split-button": {
+    group: "Form Controls & Data Selection",
+    cnName: "Split Button",
+    tag: "Primary and more actions",
+    colloquialAliases: ["split action button", "create button with dropdown arrow", "primary button with separate arrow"],
+    oneLiner: "Two adjacent independent buttons: the left runs the frequent default action, while the right arrow opens related alternatives. Unlike segmented controls or ordinary dropdown triggers, the main segment runs immediately.",
+    backendAnalogy: "A default command and alternative creation strategies: the primary entry invokes the default action, while menu branches invoke distinct methods.",
+    whenToUse: "Create, Send, or Export actions that have a clear default plus related alternatives.",
+    pitfalls: "Never merge the two hit areas into one; avoid unrelated menu items; use a regular menu button if there is no clear default; retain at least 44px touch targets.",
+    anatomy: ["Primary action runs directly", "Independent arrow + divider", "Anchored command menu", "Keyboard navigation and dismissal"],
+    annotations: [
+      { label: "Left runs; right opens menu", positionClass: "top-3 left-3" },
+      { label: "Simulated outcome only", positionClass: "bottom-3 left-3" },
+    ],
+    prompts: {
+      basic: "Implement a Split Button: Create new on the left runs the action directly; a separate arrow opens Create from conversation and Create from template; outside click closes the menu.",
+      pro: "Implement a Split Button with two independent buttons, shared fill and outer radius, a fine divider and 44px minimum touch targets. The menu trigger uses aria-haspopup=menu and aria-expanded. Provide Arrow Up/Down, Home/End, Enter/Space and Escape with focus restoration; dismiss on outside click or focus leaving; 150ms fade/slide respecting reduced motion. Each menu item executes its own action without changing the default.",
+    },
+  },
   "dropdown-menu": {
     group: "Form Controls & Data Selection",
     cnName: "Dropdown Menu",
